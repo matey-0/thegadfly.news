@@ -18,6 +18,10 @@ Satirical school newspaper. Jekyll static site on GitHub Pages (no custom plugin
 - Don't generate, replace or edit images.
 - Don't change fonts (Cormorant Infant, Cormorant Garamond).
 
+## Commits
+- Commit trailer format is exactly `Assisted-by: opencode (MODEL)` as the last line, where MODEL is the model name given to you in your instructions. Never write `<model-name>` or any placeholder literally. If you were not told your model name, ask the user instead of guessing (I use inkling 2 small & qwen4 35b a3b primarily, you are likely one of thoese two).
+- Never mention your model name, version, or "done by ..." anywhere else: not in the commit subject or body, and not in CSS comments. The trailer is the only place attribution goes.
+
 ### Off-limits
 - Don't touch Buttondown, Web3Forms or hCaptcha config and markup, or the consent pages' wording.
 - `_site/` is generated. Never edit it. Never touch `CNAME`.
