@@ -399,10 +399,12 @@ main {
     margin-bottom: 1rem;
 }
 
+/* Text elements fill the centered container — no separate max-width */
 .content-section > p,
 .content-section > .timeline-item,
 .content-section > .faq-item {
-    max-width: var(--measure);
+    max-width: none;
+    width: 100%;
 }
 
 .content-section p:last-child {
@@ -482,6 +484,10 @@ main {
     display: grid;
     gap: 0;
     margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.author-card:last-child {
+    margin-bottom: 2rem;
 }
 
 .author-card {
