@@ -6,9 +6,7 @@
 
 This is the website for my satirical school newspaper: The Gadfly.   
 
-A simple mostly-static website using Jekyll, with minimal amounts of vanilla JavaScript (only to make the burger menu work, and for Vim keybinds), mostly coded by myself with AI assistance in places. Of course, the content itself is certified No-AI; that means the issues and website contents are human-written.  
-
-Note: Um, well, the comics, extras, group pictures, and consent page(s) are partially `vibecoded`—they have inline JS, etc. If you want to avoid AI _code_, avoid those pages, but like always, all content, photos, text, design, etc—the creative bits that matter—are still human.
+A simple mostly-static website using Jekyll, with minimal amounts of vanilla JavaScript. Originally coded mostly by myself with AI assistance in places. December 6, 2026 refactor/major edits were done with the assistance of several models via OpenCode. Of course, the content itself is certified No-AI; that means the issues and website contents are human-written. I ensure all user-facing text is entirely human written, and that all user-facing UI is at the very least heavily influenced by myself. 
 
 Resources used:
 * Hosting - GitHub Pages
@@ -19,6 +17,6 @@ Resources used:
 * Email subscription - Buttondown (free tier) 
 * Form - Web3Forms (free tier) 
 * Captcha - hCaptcha
-* AI tools used - Claude Fable/Opus, Gemini 3.x Flash, Deepseek V4 Flash
+* AI tools used - OpenCode w/ models from OpenRouter, NVIDIA, OpenCode, and local models (like Ollama, FastFlowLM)
 
 [![License: MIT]()](https://github.com/matey-0/thegadfly.news/blob/main/LICENSE)
