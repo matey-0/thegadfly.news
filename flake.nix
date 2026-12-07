@@ -19,6 +19,12 @@
             rubyPackages.jekyll-seo-tag
             rubyPackages.webrick
 
+            # Unbundled in Ruby 3.4, still required by Jekyll 3.x deps
+            rubyPackages.base64
+            rubyPackages.bigdecimal
+            rubyPackages.csv
+            rubyPackages.logger
+
             fish
           ];
 
@@ -28,4 +34,3 @@
         };
       });
 }
-

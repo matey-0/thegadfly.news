@@ -486,8 +486,8 @@ main {
     margin-top: clamp(1.25rem, 3vw, 2rem);
 }
 
-.author-card:last-child {
-    margin-bottom: 2rem;
+.author-group-photo {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
 }
 
 .author-card {
