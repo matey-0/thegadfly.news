@@ -1,0 +1,51 @@
+# The Gadfly issue archive. Newest issue last.
+# Add a new issue here instead of editing the page HTML.
+
+- number: 1
+  date: September 2025
+  file: /assets/issues/The-Gadfly/issue-1.pdf
+  thumbnail: /assets/issues/thumbnails/gadfly/gadfly1.webp
+
+- number: 2
+  date: October 2025
+  file: /assets/issues/The-Gadfly/issue-2.pdf
+  thumbnail: /assets/issues/thumbnails/gadfly/gadfly2.webp
+
+- number: 3
+  date: November 2025
+  file: /assets/issues/The-Gadfly/issue-3.pdf
+  thumbnail: /assets/issues/thumbnails/gadfly/gadfly3.webp
+
+- number: 4
+  date: December 2025
+  file: /assets/issues/The-Gadfly/issue-4.pdf
+  thumbnail: /assets/issues/thumbnails/gadfly/gadfly4.webp
+
+- number: 5
+  date: January 2026
+  file: /assets/issues/The-Gadfly/issue-5.pdf
+  thumbnail: /assets/issues/thumbnails/gadfly/gadfly5.webp
+
+- number: 6
+  date: February 2026
+  file: /assets/issues/The-Gadfly/issue-6.pdf
+  thumbnail: /assets/issues/thumbnails/gadfly/gadfly6.webp
+
+- number: 7
+  date: March 2026
+  file: /assets/issues/The-Gadfly/issue-7.pdf
+  thumbnail: /assets/issues/thumbnails/gadfly/gadfly7.webp
+
+- number: 8
+  date: April 2026
+  file: /assets/issues/The-Gadfly/issue-8.pdf
+  thumbnail: /assets/issues/thumbnails/gadfly/gadfly8.webp
+
+- number: 9
+  date: May 2026
+  file: /assets/issues/The-Gadfly/issue-9.pdf
+  thumbnail: /assets/issues/thumbnails/gadfly/gadfly9.webp
+
+- number: 10
+  date: June 2026
+  coming_soon: true

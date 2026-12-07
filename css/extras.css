@@ -1,0 +1,266 @@
+/* ==========================================================
+   Extras page — scoped to .extras
+   Light "paper" theme. Inherits site-wide variables from
+   :root, with fallbacks.
+   ========================================================== */
+
+.extras {
+    /* ---- local variables ---- */
+    --x-paper:  var(--off-white, #fffdf4);     /* page background */
+    --x-text:   var(--ink, #2b2b26);           /* body text — set to #fff at your peril */
+    --x-green:  var(--gadfly-green, #09461d);
+    --x-ink:    var(--dark-green, #0b130c);    /* kept for shadows/accents */
+    --x-red:    var(--accent-red, #9e2b25);
+    --x-transition: var(--transition, 0.25s ease);
+
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 0;
+    overflow: hidden;
+    background: var(--x-paper);
+    color: var(--x-text);
+    font-family: var(--font-body, 'Cormorant Infant', Georgia, serif);
+}
+
+/* subtle page shake on a successful swat */
+.extras.shaking {
+    animation: x-shake 0.18s linear;
+}
+
+@keyframes x-shake {
+    0%, 100% { translate: 0 0; }
+    25%      { translate: 2px -1px; }
+    50%      { translate: -2px 1px; }
+    75%      { translate: 1px 1px; }
+}
+
+.extras > section,
+.extras > .x-hero {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- hero ---------- */
+.extras .x-hero {
+    padding: clamp(2.5rem, 8vw, 4rem) var(--gutter, 1.5rem) clamp(1.5rem, 6vw, 3rem);
+    text-align: center;
+}
+
+.extras .x-glitch {
+    margin: 0;
+    color: var(--x-green);
+    font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(2.6rem, 8vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+/* ---------- sections ---------- */
+.extras .x-section {
+    max-width: 68.75rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 2.5rem) var(--gutter, 1.5rem);
+}
+
+/* ---------- manifesto / docs blocks ---------- */
+.extras .x-doc {
+    margin: 0;
+    padding: clamp(0.9rem, 3vw, 1.1rem) 0;
+    border-top: 1px solid rgba(11, 19, 12, 0.18);
+}
+
+.extras .x-doc:first-child {
+    border-top: none;
+}
+
+.extras .x-doc h3 {
+    margin: 0 0 0.3rem;
+    color: var(--x-green);
+    font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(1.2rem, 3vw, 1.4rem);
+    font-weight: 600;
+}
+
+.extras .x-doc p {
+    max-width: var(--measure, 68ch);
+    margin: 0;
+    color: var(--x-text);
+    font-size: 1.1rem;
+}
+
+.extras .x-doc a {
+    color: var(--x-green);
+    font-weight: 600;
+    font-style: italic;
+    text-decoration: none;
+    transition: color var(--x-transition);
+}
+
+.extras .x-doc a:hover {
+    color: var(--x-ink);
+    text-decoration: underline;
+}
+
+/* ---------- bug minigame ---------- */
+.extras .x-bug {
+    position: absolute;
+    z-index: 2;
+    width: clamp(2.5rem, 8vw, 2.875rem);
+    height: auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 4px 5px rgba(11, 19, 12, 0.3));
+    animation: x-buzz 6s ease-in-out infinite;
+    transition: opacity 0.3s ease;
+}
+
+.extras .x-bug:active {
+    cursor: grabbing;
+}
+
+.extras .x-bug.x-dead-prep {
+    animation: none !important;
+}
+
+.extras .x-bug.x-dead {
+    z-index: 0;
+    animation: none !important;
+    pointer-events: none;
+    filter: grayscale(1) opacity(0.7) !important;
+    transform: scaleY(0.25) scaleX(1.3) !important;
+    transition:
+        top 1.2s cubic-bezier(0.5, 0, 1, 1),
+        transform 0.1s,
+        opacity 1s ease !important;
+}
+
+.extras .x-bug.x-fading {
+    opacity: 0 !important;
+}
+
+@keyframes x-buzz {
+    0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+    25%      { transform: translate(14px, -10px) rotate(8deg); }
+    50%      { transform: translate(-8px, 12px) rotate(-4deg); }
+    75%      { transform: translate(10px, 6px) rotate(6deg); }
+}
+
+/* ---------- flyswatter ---------- */
+.extras .x-swatter {
+    position: absolute;
+    z-index: 999;
+    width: 64px;
+    height: 152px;
+    pointer-events: none;
+    transform-origin: bottom center;
+}
+
+.extras .x-swatter.hit {
+    animation: swat-hit 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.extras .x-swatter.miss {
+    animation: swat-miss 0.7s ease-in-out forwards;
+}
+
+.extras .x-swatter-head {
+    width: 64px;
+    height: 78px;
+    border: 4px solid var(--x-red);
+    border-radius: 22px 22px 12px 12px;    /* rounded paddle */
+    background:
+        radial-gradient(circle at 50% 40%, rgba(158, 43, 37, 0.10), transparent 70%),
+        repeating-linear-gradient(0deg, transparent 0 5px, rgba(158, 43, 37, 0.45) 5px 7px),
+        repeating-linear-gradient(90deg, transparent 0 5px, rgba(158, 43, 37, 0.45) 5px 7px);
+    box-shadow: 0 4px 10px rgba(11, 19, 12, 0.25);
+}
+
+.extras .x-swatter-handle {
+    width: 9px;
+    height: 70px;
+    margin: -2px auto 0;
+    background: linear-gradient(180deg, #7a4a2b 0%, #5c3a21 60%, #4a2e1a 100%);
+    border-radius: 5px;
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+/* wind-up, whack, rebound */
+@keyframes swat-hit {
+    0%   { transform: rotate(65deg) translate(42px, -52px); opacity: 0; }
+    22%  { transform: rotate(74deg) translate(50px, -60px); opacity: 1; }
+    50%  { transform: rotate(-8deg) translate(0, 0); }        /* THE WHACK */
+    60%  { transform: rotate(3deg) translate(0, -5px); }      /* rebound */
+    70%  { transform: rotate(-5deg) translate(0, 0); }
+    85%  { opacity: 1; }
+    100% { transform: rotate(-5deg) translate(0, 0); opacity: 0; }
+}
+
+/* overswings, wobbles, finds nothing */
+@keyframes swat-miss {
+    0%   { transform: rotate(65deg) translate(42px, -52px); opacity: 0; }
+    20%  { transform: rotate(74deg) translate(50px, -60px); opacity: 1; }
+    45%  { transform: rotate(-24deg) translate(-8px, 6px); } /* whiff */
+    60%  { transform: rotate(8deg) translate(2px, 0); }
+    72%  { transform: rotate(-10deg) translate(-2px, 2px); }
+    85%  { transform: rotate(-2deg) translate(0, 0); opacity: 1; }
+    100% { transform: rotate(-2deg) translate(0, 0); opacity: 0; }
+}
+
+/* ---------- splat stain ---------- */
+.extras .x-splat {
+    position: absolute;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%,
+        rgba(158, 43, 37, 0.5) 0%,
+        rgba(158, 43, 37, 0.3) 35%,
+        transparent 60%);
+    opacity: 0.85;
+    transition: opacity 3s ease 3s;      /* lingers, then fades */
+}
+
+.extras .x-splat::before,
+.extras .x-splat::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(158, 43, 37, 0.4);
+}
+
+.extras .x-splat::before {
+    width: 7px;
+    height: 7px;
+    top: -4px;
+    left: 24px;
+}
+
+.extras .x-splat::after {
+    width: 5px;
+    height: 5px;
+    top: 28px;
+    left: -3px;
+}
+
+.extras .x-splat.fading {
+    opacity: 0;
+}
+
+/* ---------- erratic bug mode ---------- */
+.extras .x-bug.x-erratic {
+    animation: x-fast-buzz 0.08s infinite alternate !important;
+    transition:
+        top 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+        left 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+        opacity 0.3s ease;
+}
+
+@keyframes x-fast-buzz {
+    0%   { transform: rotate(-15deg) scale(1.1); }
+    100% { transform: rotate(15deg) scale(0.9); }
+}

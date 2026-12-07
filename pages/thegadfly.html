@@ -7,80 +7,26 @@ title: Read The Gadfly
     <h1>The Gadfly</h1>
     <p>Browse all issues of The Gadfly. Click any issue to read online or download (if you dare...)!</p>
     <div class="issues-grid">
-        <a href="{{ "/assets/issues/The-Gadfly/issue-1.pdf" | relative_url }}" class="issue-card">
-            <img src="{{ "/assets/issues/thumbnails/gadfly/gadfly1.webp" | relative_url }}" alt="Issue 1 Cover" class="issue-thumbnail">
-            <div class="issue-info">
-                <h2>Issue #1</h2>
-                <p class="issue-date">September 2025</p>
-            </div>
-        </a>
-        <a href="{{ "/assets/issues/The-Gadfly/issue-2.pdf" | relative_url }}" class="issue-card">
-            <img src="{{ "/assets/issues/thumbnails/gadfly/gadfly2.webp" | relative_url }}" alt="Issue 2 Cover" class="issue-thumbnail">
-            <div class="issue-info">
-                <h2>Issue #2</h2>
-                <p class="issue-date">October 2025</p>
-            </div>
-        </a>
-        <a href="{{ "/assets/issues/The-Gadfly/issue-3.pdf" | relative_url }}" class="issue-card">
-            <img src="{{ "/assets/issues/thumbnails/gadfly/gadfly3.webp" | relative_url }}" alt="Issue 3 Cover" class="issue-thumbnail">
-            <div class="issue-info">
-                <h2>Issue #3</h2>
-                <p class="issue-date">November 2025</p>
-            </div>
-        </a>
-        <a href="{{ "/assets/issues/The-Gadfly/issue-4.pdf" | relative_url }}" class="issue-card">
-            <img src="{{ "/assets/issues/thumbnails/gadfly/gadfly4.webp" | relative_url }}" alt="Issue 4 Cover" class="issue-thumbnail">
-            <div class="issue-info">
-                <h2>Issue #4</h2>
-                <p class="issue-date">December 2025</p>
-            </div>
-        </a>
-        <a href="{{ "/assets/issues/The-Gadfly/issue-5.pdf" | relative_url }}" class="issue-card">
-            <img src="{{ "/assets/issues/thumbnails/gadfly/gadfly5.webp" | relative_url }}" alt="Issue 5 Cover" class="issue-thumbnail">
-            <div class="issue-info">
-                <h2>Issue #5</h2>
-                <p class="issue-date">January 2026</p>
-            </div>
-        </a>
-        <a href="{{ "/assets/issues/The-Gadfly/issue-6.pdf" | relative_url }}" class="issue-card">
-            <img src="{{ "/assets/issues/thumbnails/gadfly/gadfly6.webp" | relative_url }}" alt="Issue 6 Cover" class="issue-thumbnail">
-            <div class="issue-info">
-                <h2>Issue #6</h2>
-                <p class="issue-date">February 2026</p>
-            </div>
-        </a>
-        <a href="{{ "/assets/issues/The-Gadfly/issue-7.pdf" | relative_url }}" class="issue-card">
-            <img src="{{ "/assets/issues/thumbnails/gadfly/gadfly7.webp" | relative_url }}" alt="Issue 7 Cover" class="issue-thumbnail">
-            <div class="issue-info">
-                <h2>Issue #7</h2>
-                <p class="issue-date">March 2026</p>
-            </div>
-        </a>
-        <a href="{{ "/assets/issues/The-Gadfly/issue-8.pdf" | relative_url }}" class="issue-card">
-            <img src="{{ "/assets/issues/thumbnails/gadfly/gadfly8.webp" | relative_url }}" alt="Issue 8 Cover" class="issue-thumbnail">
-            <div class="issue-info">
-                <h2>Issue #8</h2>
-                <p class="issue-date">April 2026</p>
-            </div>
-        </a>
-        <a href="{{ "/assets/issues/The-Gadfly/issue-9.pdf" | relative_url }}" class="issue-card">
-            <img src="{{ "/assets/issues/thumbnails/gadfly/gadfly9.webp" | relative_url }}" alt="Issue 9 Cover" class="issue-thumbnail">
-            <div class="issue-info">
-                <h2>Issue #9</h2>
-                <p class="issue-date">May 2026</p>
-            </div>
-        </a>
+        {% for issue in site.data.issues %}
+        {% if issue.coming_soon %}
         <div class="issue-card coming-soon">
             <div class="coming-soon-placeholder">
                 <span>Coming Soon</span>
             </div>
             <div class="issue-info">
-                <h2>Issue #10</h2>
-                <p class="issue-date">June 2026</p>
+                <h2>Issue #{{ issue.number }}</h2>
+                <p class="issue-date">{{ issue.date }}</p>
             </div>
         </div>
-        
+        {% else %}
+        <a href="{{ issue.file | relative_url }}" class="issue-card">
+            <img src="{{ issue.thumbnail | relative_url }}" alt="Issue {{ issue.number }} Cover" class="issue-thumbnail" loading="lazy" decoding="async">
+            <div class="issue-info">
+                <h2>Issue #{{ issue.number }}</h2>
+                <p class="issue-date">{{ issue.date }}</p>
+            </div>
+        </a>
+        {% endif %}
+        {% endfor %}
     </div>
 </section>
-
-

@@ -1,0 +1,319 @@
+/* ==========================================================
+   Comics archive — scoped to .comics
+   The Gadfly funny pages.
+
+   Structure:
+     1. Variables
+     2. Hero / masthead
+     3. Issue jump-nav
+     4. Issue sections
+     5. Comic panels (mixed aspect ratios — never cropped)
+     6. Lightbox
+     7. Small screens & motion
+   ========================================================== */
+
+/* ---------- 1. variables ---------- */
+.comics {
+    --c-paper:  var(--off-white, #fffdf4);
+    --c-text:   var(--ink, #2b2b26);
+    --c-green:  var(--gadfly-green, #09461d);
+    --c-sage:   #5d8a6b;
+    --c-mint:   var(--mint-green, #e1e7e3);
+    --c-soft:   var(--ink-soft, #55554e);
+
+    --c-line:        rgba(11, 19, 12, 0.16);   /* hairline borders */
+    --c-line-strong: rgba(11, 19, 12, 0.3);
+    --c-wash:        rgba(9, 70, 29, 0.04);    /* faint green tint */
+
+    --c-radius-sm:   var(--radius-sm, 4px);
+    --c-radius-md:   var(--radius-md, 4px);
+    --c-transition:  var(--transition, 0.25s ease);
+
+    --c-panel-w: 21.25rem;   /* ONE knob for comic size */
+
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-bottom: clamp(1.5rem, 5vw, 2.5rem);
+    background: var(--c-paper);
+    color: var(--c-text);
+    font-family: var(--font-body, 'Cormorant Infant', Georgia, serif);
+}
+
+/* ---------- 2. hero ---------- */
+.comics .c-hero {
+    padding: clamp(1.5rem, 5vw, 2.2rem) var(--gutter, 1.5rem) 0.8rem;
+    text-align: center;
+}
+
+.comics .c-hero h1 {
+    margin: 0;
+    color: var(--c-green);
+    font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(2rem, 5.5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.comics .c-sub {
+    max-width: 45ch;
+    margin: 0.5rem auto 0;
+    color: var(--c-soft);
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
+    font-style: italic;
+}
+
+.comics .c-rule {
+    max-width: min(45rem, 100%);
+    margin: 1rem auto 0;
+    border: 0;
+    border-top: 3px double var(--c-line-strong);
+}
+
+/* ---------- 3. issue jump-nav ---------- */
+.comics .c-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    max-width: 56.25rem;
+    margin: 0 auto;
+    padding: 0.9rem var(--gutter, 1.5rem) 0;
+}
+
+.comics .c-nav a {
+    padding: 0.2rem 0.85rem;
+    border: 1.5px solid var(--c-line-strong);
+    border-radius: var(--c-radius-sm);
+    background: var(--c-wash);
+    color: var(--c-green);
+    font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        border-color var(--c-transition),
+        background-color var(--c-transition);
+}
+
+.comics .c-nav a:hover,
+.comics .c-nav a:focus-visible {
+    border-color: var(--c-sage);
+    background: var(--c-mint);
+    outline: none;
+}
+
+/* ---------- 4. issue sections ---------- */
+.comics .c-issue {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: clamp(1.2rem, 4vw, 1.7rem) var(--gutter, 1.5rem) 0;
+    scroll-margin-top: 1rem;
+}
+
+.comics .c-issue-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.9rem;
+    max-width: 56.25rem;
+    margin: 0 auto 0.9rem;
+}
+
+.comics .c-issue-head h2 {
+    margin: 0;
+    color: var(--c-green);
+    font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(1.35rem, 3.5vw, 1.6rem);
+    font-weight: 600;
+}
+
+.comics .c-date {
+    color: var(--c-soft);
+    font-size: 1rem;
+    font-style: italic;
+}
+
+/* ---------- 5. comic panels ---------- */
+/* Same width for every panel; height follows the artwork.
+   Rows are centred and top-aligned, so a tall comic next to
+   a wide one still reads cleanly. Nothing is cropped. */
+.comics .c-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(0.75rem, 2.5vw, 1.1rem);
+}
+
+.comics .c-panel {
+    display: block;
+    width: min(100%, var(--c-panel-w));
+    cursor: zoom-in;
+    text-decoration: none;
+    background: #fff;
+    border: 1.5px solid var(--c-line);
+    border-radius: var(--c-radius-md);
+    padding: 7px 7px 9px;                    /* slim white mat */
+    transition: border-color var(--c-transition);
+}
+
+.comics .c-panel:hover {
+    border-color: var(--c-sage);
+}
+
+.comics .c-panel:focus-visible {
+    border-color: var(--c-sage);
+    outline: 2px solid var(--c-sage);
+    outline-offset: 3px;
+}
+
+.comics .c-panel img {
+    display: block;
+    width: 100%;
+    height: auto;                            /* natural ratio, no cropping */
+    min-height: clamp(5rem, 20vw, 7.5rem);   /* mat isn't a sliver pre-load */
+    border: 1px solid rgba(11, 19, 12, 0.1);
+    border-radius: var(--c-radius-sm);
+    background: var(--c-mint);               /* placeholder while loading */
+}
+
+.comics .c-caption {
+    margin: 0.4rem 0.2rem 0;
+    color: var(--c-soft);
+    font-size: 0.92rem;
+    font-style: italic;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.comics .c-caption strong {
+    color: var(--c-green);
+    font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+    font-style: normal;
+    font-weight: 600;
+}
+
+/* ---------- empty state ---------- */
+.comics .c-empty {
+    padding: clamp(2rem, 8vw, 3rem) var(--gutter, 1.5rem);
+    color: var(--c-soft);
+    font-style: italic;
+    text-align: center;
+}
+
+/* ---------- 6. lightbox ---------- */
+.comics .c-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.6rem, 2vw, 0.9rem);
+    padding:
+        calc(1rem + env(safe-area-inset-top, 0px))
+        calc(1rem + env(safe-area-inset-right, 0px))
+        calc(1rem + env(safe-area-inset-bottom, 0px))
+        calc(1rem + env(safe-area-inset-left, 0px));
+    background: var(--c-paper);
+    overscroll-behavior: contain;
+}
+
+.comics .c-lightbox.open {
+    display: flex;
+}
+
+.comics .c-lightbox img {
+    width: auto;
+    height: auto;                            /* whatever shape it is, show it all */
+    max-width: min(88vw, 900px);
+    max-height: 78vh;
+    max-height: 78dvh;
+    border: 1.5px solid var(--c-line-strong);
+    border-radius: var(--c-radius-md);
+    background: #fff;
+}
+
+.comics .c-lb-caption {
+    max-width: 60ch;
+    margin: 0;
+    color: var(--c-soft);
+    font-style: italic;
+    text-align: center;
+}
+
+.comics .c-lb-caption strong {
+    color: var(--c-green);
+    font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+    font-style: normal;
+}
+
+.comics .c-lb-btn {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--c-line-strong);
+    border-radius: 50%;
+    background: rgba(255, 253, 244, 0.9);
+    color: var(--c-green);
+    font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        border-color var(--c-transition),
+        background-color var(--c-transition);
+}
+
+.comics .c-lb-btn:hover {
+    border-color: var(--c-sage);
+    background: var(--c-mint);
+}
+
+.comics .c-lb-btn:focus-visible {
+    border-color: var(--c-sage);
+    background: var(--c-mint);
+    outline: 2px solid var(--c-sage);
+    outline-offset: 2px;
+}
+
+.comics .c-lb-prev  { left: 1rem; }
+.comics .c-lb-next  { right: 1rem; }
+.comics .c-lb-close { top: 1rem; right: 1rem; translate: 0 0; }
+
+/* ---------- 7. small screens ---------- */
+@media (max-width: 600px) {
+    .comics .c-lightbox {
+        padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .comics .c-lightbox img {
+        max-height: 62vh;
+        max-height: 62dvh;
+    }
+
+    .comics .c-lb-btn {
+        top: auto;
+        bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+        translate: 0 0;
+        width: 44px;
+        height: 44px;
+    }
+
+    .comics .c-lb-prev { left: calc(1rem + env(safe-area-inset-left, 0px)); }
+    .comics .c-lb-next { right: calc(1rem + env(safe-area-inset-right, 0px)); }
+
+    .comics .c-lb-close {
+        top: calc(0.75rem + env(safe-area-inset-top, 0px));
+        right: calc(0.75rem + env(safe-area-inset-right, 0px));
+        bottom: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .comics { --c-panel-w: 100%; }
+}

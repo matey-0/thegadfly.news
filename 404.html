@@ -5,14 +5,12 @@ permalink: /404.html
 ---   
 
 <div class="content-section error-page">
-    <h1 style="font-size: 6rem; margin-bottom: 0;">404</h1>
+    <h1 class="error-code">404</h1>
     <h2>Page not found</h2>
-    <p style="font-size: 1.2rem; margin: 2rem 0;">I personally looked around everywhere; I even hired an assistant to help. We together couldn't find what you're looking for.</p>
+    <p class="error-lead">I personally looked around everywhere; I even hired an assistant to help. We together couldn't find what you're looking for.</p>
     <p>Either this page never existed, or it was so controversial we had to remove it.</p>
-    <div style="margin-top: 3rem;">
-        <a href="/index" class="button">Go Back Home</a>
-        <a href="{{ "/pages/thegadfly" | relative_url }}" class="button" style="margin-left: 1rem; background: #666;">Read Something That Does Exist</a>
+    <div class="button-row">
+        <a href="{{ '/' | relative_url }}" class="button">Go Back Home</a>
+        <a href="{{ "/pages/thegadfly" | relative_url }}" class="button secondary">Read Something That Does Exist</a>
     </div>
 </div>
-
-

@@ -1,12 +1,6 @@
 /* ==========================================================
    The Gadfly — stylesheet
    ========================================================== */
-   
-/* Refactored by Claude Fable 5, with detailed human input */
-
-/* 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Cormorant+Infant:ital,wght@0,400..700;1,400..700&display=swap');
-*/ 
 
 /* ---- Self-hosted Cormorant ---- */
 @font-face {
@@ -72,35 +66,44 @@
     /* Type */
     --font-body: 'Cormorant Infant', Georgia, serif;
     --font-display: 'Cormorant Garamond', Georgia, serif;
+    --measure: 68ch;
 
     /* Shape */
-    --radius-sm: 10px;
-    --radius-md: 16px;
-    --radius-lg: 24px;
-    --radius-pill: 999px;
+    --radius-sm: 4px;
+    --radius-md: 4px;
 
-    /* Shadows */
-    --shadow-soft: 0 2px 10px rgba(11, 19, 12, 0.10);
-    --shadow-card: 0 6px 18px rgba(11, 19, 12, 0.14);
-    --shadow-lift: 0 10px 24px rgba(11, 19, 12, 0.18);
+    /* Layout
+       These scale with the viewport so the layout needs very few
+       breakpoints. Change a token here and every page follows. */
+    --container-max: 72rem;
+    --document-max: 56.25rem;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --section-pad-block: clamp(1.5rem, 2.5vw + 1rem, 3rem);
+    --section-pad: var(--section-pad-block) var(--gutter);
+    --tap-target: 2.75rem;
+    --logo-height: clamp(4rem, 13vw, 7.5rem);
+    --author-image-size: clamp(7.5rem, 20vw, 9.375rem);
+    --hero-image-size: clamp(7.5rem, 22vw, 11.25rem);
+    --mascot-size: 7.5rem;
 
-    /* Motion & spacing */
+    /* Motion */
     --transition: 0.25s ease;
-    --section-pad: 2rem 1.5rem;
 }
 
 /* ----------------------------------------------------------
    2. Base
    ---------------------------------------------------------- */
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
 html {
     height: 100%;
     background-color: var(--dark-green);
-    background-image: linear-gradient(to bottom, var(--gadfly-green) 50%, var(--dark-green) 50%);
-    background-repeat: no-repeat;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     visibility: visible !important;
     opacity: 1 !important;
 }
@@ -109,12 +112,29 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    min-height: 100svh;
     margin: 0;
     background-color: var(--gadfly-green);
     color: var(--ink);
     font-family: var(--font-body);
     font-size: 1.1rem;
     line-height: 1.65;
+    overflow-x: clip;
+    overflow-wrap: break-word;
+}
+
+/* Keep the document from scrolling underneath an open lightbox. */
+body.is-locked {
+    overflow: hidden;
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
 }
 
 h1, h2, h3, h4 {
@@ -126,11 +146,28 @@ h1, h2, h3, h4 {
 
 input, textarea, select, button {
     font-family: var(--font-body);
-    font-size: 1rem;
+    /* At least 16px stops iOS Safari from zooming focused form fields. */
+    font-size: max(1rem, 16px);
 }
 
 input, textarea {
     background-color: var(--off-white);
+    color: var(--ink);
+}
+
+::placeholder {
+    color: var(--ink-faint);
+    opacity: 1;
+}
+
+:focus-visible {
+    outline: 2px solid var(--gadfly-green);
+    outline-offset: 2px;
+}
+
+header :focus-visible,
+footer :focus-visible {
+    outline-color: var(--off-white);
 }
 
 /* ----------------------------------------------------------
@@ -138,97 +175,126 @@ input, textarea {
    ---------------------------------------------------------- */
 header {
     position: relative;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "logo burger"
+        "cta  cta";
     align-items: center;
-    flex-wrap: wrap;
-    padding: calc(1rem + env(safe-area-inset-top, 0px)) 1.5rem 1rem;
+    gap: 0.75rem 1rem;
+    padding:
+        calc(clamp(0.75rem, 2vw, 1rem) + env(safe-area-inset-top, 0px))
+        max(var(--gutter), env(safe-area-inset-right, 0px))
+        clamp(0.75rem, 2vw, 1rem)
+        max(var(--gutter), env(safe-area-inset-left, 0px));
     background-color: var(--gadfly-green);
     color: var(--off-white);
 }
 
 .logo-container {
-    transition: transform var(--transition);
+    grid-area: logo;
+    min-width: 0;
 }
 
-.logo-container img,
-.neon-wordmark img {
+.logo-container a {
+    display: inline-block;
+    max-width: 100%;
+}
+
+.logo-container img {
     display: block;
-    height: 120px;
+    height: var(--logo-height);
     width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
     filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
 }
 
 .hamburger-menu {
-    display: block;
+    grid-area: burger;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--tap-target);
+    min-height: var(--tap-target);
     background: none;
     border: none;
     border-radius: var(--radius-sm);
     color: var(--off-white);
     cursor: pointer;
     padding: 0.5rem;
-    margin-left: auto;
-    transition: transform var(--transition);
 }
 
 .hamburger-menu img {
     display: block;
-    width: 40px;
-    height: 40px;
+    width: clamp(2rem, 6vw, 2.5rem);
+    height: auto;
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
 }
 
+/* The nav's row collapses to 0fr when closed, so its height follows
+   the number of links instead of a fixed max-height. */
 .main-nav {
-    visibility: hidden;
-    opacity: 0;
-    max-height: 0;
-    overflow: hidden;
     position: absolute;
     top: 100%;
     left: 0;
-    width: 100%;
-    background-color: var(--gadfly-green);
-    border-radius: 0 0 var(--radius-md) var(--radius-md);
-    padding: 0;
-    text-align: center;
+    right: 0;
     z-index: 1000;
-    transition: opacity var(--transition), max-height var(--transition),
-                padding var(--transition), visibility 0s 0.25s;
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 0;
+    background-color: var(--gadfly-green);
+    text-align: center;
+    transition:
+        grid-template-rows var(--transition),
+        opacity var(--transition),
+        visibility 0s linear var(--transition);
 }
 
 .main-nav.active {
-    display: flex;
-    flex-direction: column;
+    grid-template-rows: 1fr;
     visibility: visible;
     opacity: 1;
-    max-height: 500px;
-    padding: 1rem 0;
-    transition: opacity var(--transition), max-height var(--transition), padding var(--transition);
+    transition:
+        grid-template-rows var(--transition),
+        opacity var(--transition);
 }
 
 .main-nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
     display: flex;
     flex-direction: column;
     width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    transition: padding var(--transition);
+}
+
+.main-nav.active ul {
+    padding: 1rem 0;
 }
 
 .main-nav ul li {
-    margin: 0 0 15px;
-    padding: 0 1rem;
     width: 100%;
+    margin: 0;
+    padding: 0 var(--gutter);
 }
 
 .main-nav ul li a {
-    display: block;
-    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap-target);
+    padding: 0.75rem 0;
     color: var(--off-white);
     text-decoration: none;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.3rem;
+    font-size: clamp(1.1rem, 3vw, 1.3rem);
     transition: color var(--transition);
 }
 
@@ -241,67 +307,66 @@ header {
    ---------------------------------------------------------- */
 .button,
 .cta-button,
-.submit-button,
 .submit-btn,
-.jump-to,
 .footer-jump,
 .newsletter-signup button,
 .embeddable-buttondown-form button,
 .contact-form button {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap-target);
+    padding: 0.65rem clamp(1.1rem, 3vw, 1.75rem);
     background-color: var(--gadfly-green);
     color: var(--off-white);
-    padding: 0.75rem 1.75rem;
     border: none;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: clamp(1rem, 2vw, 1.05rem);
+    line-height: 1.2;
+    text-align: center;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: var(--shadow-soft);
-    transition: background-color var(--transition), transform var(--transition),
-                box-shadow var(--transition);
+    transition: background-color var(--transition), color var(--transition);
 }
 
 .button:hover,
-.submit-button:hover,
-.jump-to:hover,
 .footer-jump:hover,
 .newsletter-signup button:hover,
 .embeddable-buttondown-form button:hover,
 .contact-form button:hover {
     background-color: var(--green-hover);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card);
 }
 
 /* Inverted variant for the header */
 .cta-button {
-    display: none;
+    grid-area: cta;
+    width: 100%;
     background-color: var(--off-white);
     color: var(--gadfly-green);
     white-space: nowrap;
 }
 
 .cta-button:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card);
+    background-color: var(--mint-green);
 }
 
-.jump-to {
-    padding: 0.45rem 1.1rem;
-    margin-top: 5px;
-    font-size: 0.95rem;
-    align-self: flex-start;
+.button.secondary {
+    background-color: transparent;
+    color: var(--gadfly-green);
+    border: 1.5px solid var(--gadfly-green);
+}
+
+.button.secondary:hover {
+    background-color: var(--mint-green);
+    color: var(--gadfly-green);
 }
 
 .footer-jump {
-    margin-top: 5px;
-    margin-bottom: -20px;
+    margin-top: 0.5rem;
     padding: 0.35rem 1.2rem;
     font-size: 0.9rem;
-    text-align: center;
 }
 
 /* ----------------------------------------------------------
@@ -317,6 +382,9 @@ main {
 
 .content-section {
     position: relative;
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
     padding: var(--section-pad);
     background-color: var(--off-white);
 }
@@ -331,6 +399,12 @@ main {
     margin-bottom: 1rem;
 }
 
+.content-section > p,
+.content-section > .timeline-item,
+.content-section > .faq-item {
+    max-width: var(--measure);
+}
+
 .content-section p:last-child {
     margin-bottom: 0;
 }
@@ -342,24 +416,27 @@ main {
 }
 
 .hero-section h1 {
-    font-size: 2.75rem;
+    font-size: clamp(2.75rem, 4vw, 3.25rem);
     margin-bottom: 0.75rem;
 }
 
-.fun-title {
-    text-align: center;
-    padding: var(--section-pad);
-    margin-bottom: 0;
-    color: var(--gadfly-green);
-    background-color: var(--off-white);
+.hero-mascot,
+.hero-image {
+    display: block;
+    width: auto;
+    height: var(--hero-image-size);
+    max-width: 100%;
+    margin: 0 auto 1rem;
+    object-fit: contain;
 }
 
 .intro-text {
-    font-size: 1.25rem;
+    max-width: var(--measure);
+    margin: 0 auto;
     color: var(--ink-soft);
-    text-align: center;
-    margin-bottom: 0;
+    font-size: clamp(1.1rem, 2.5vw, 1.25rem);
     font-style: italic;
+    text-align: center;
 }
 
 /* ----------------------------------------------------------
@@ -399,32 +476,68 @@ main {
 }
 
 /* ----------------------------------------------------------
-   7. Cards (authors, groupies, issues)
+   7. Editorial rows, figures, and issue covers
    ---------------------------------------------------------- */
 .authors-grid {
     display: grid;
-    gap: 2rem;
-    margin-top: 2rem;
-}
-
-.author-card,
-.groupie-card {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-    padding: 1.5rem;
-    border-radius: var(--radius-lg);
-    background-color: var(--off-white);
-    box-shadow: var(--shadow-card);
+    gap: 0;
+    margin-top: clamp(1.25rem, 3vw, 2rem);
 }
 
 .author-card {
-    border-left: 4px solid var(--gadfly-green);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 1.5rem);
+    align-items: start;
+    padding: clamp(1.1rem, 3vw, 1.5rem) 0;
+    border-top: 1px solid var(--line);
+}
+
+.author-card:first-child {
+    border-top: none;
+}
+
+.author-image {
+    display: block;
+    width: var(--author-image-size);
+    height: var(--author-image-size);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+}
+
+.author-info {
+    min-width: 0;
+}
+
+.author-info h2 {
+    margin: 0 0 0.5rem;
+}
+
+.author-info p {
+    max-width: var(--measure);
+    margin: 0;
+}
+
+.author-role {
+    margin-bottom: 0.75rem !important;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    font-style: italic;
 }
 
 .groupie-card {
+    display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1rem);
+    padding: clamp(1.1rem, 3vw, 1.5rem) 0;
     text-align: center;
+}
+
+.groupie-card h2 {
+    margin: 0;
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
 }
 
 .groupie-card img {
@@ -434,38 +547,18 @@ main {
     border-radius: var(--radius-md);
 }
 
-.author-image {
-    display: block;
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    border-radius: var(--radius-md);
-    flex-shrink: 0;
-    box-shadow: var(--shadow-soft);
-}
-
-.author-info h2 {
-    margin: 0 0 0.5rem;
-}
-
-.author-info p {
-    margin: 0;
-}
-
-.author-role {
-    font-size: 1rem;
-    color: var(--ink-soft);
-    font-style: italic;
-    margin-bottom: 0.75rem !important;
+.groupies-section {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--gutter) clamp(1.5rem, 4vw, 2rem);
 }
 
 .groupies-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    margin-top: 2rem;
-    padding: 1rem;
-    background-color: var(--off-white);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: clamp(1.25rem, 3vw, 2rem);
+    max-width: 60rem;
+    margin: clamp(1.25rem, 3vw, 2rem) auto 0;
 }
 
 .groupies {
@@ -474,35 +567,31 @@ main {
 }
 
 .groupies-section h1 {
-    margin-top: 1.5rem;
+    margin-top: clamp(1rem, 3vw, 1.5rem);
     text-align: center;
 }
 
 /* Issues */
 .issues-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-top: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+    gap: clamp(0.75rem, 2vw, 2rem);
+    margin-top: clamp(1.25rem, 3vw, 2rem);
 }
 
 .issue-card {
     display: block;
     background: var(--off-white);
     border: 1px solid var(--line);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     overflow: hidden;
     text-decoration: none;
     color: inherit;
-    box-shadow: var(--shadow-soft);
-    transition: transform var(--transition), box-shadow var(--transition),
-                border-color var(--transition);
+    transition: border-color var(--transition);
 }
 
 .issue-card:hover {
-    transform: translateY(-4px);
     border-color: var(--gadfly-green);
-    box-shadow: var(--shadow-lift);
 }
 
 .issue-thumbnail {
@@ -514,18 +603,18 @@ main {
 }
 
 .issue-info {
-    padding: 1rem;
+    padding: clamp(0.75rem, 2vw, 1rem);
 }
 
 .issue-info h2 {
     margin: 0 0 0.5rem;
-    font-size: 1.35rem;
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
 }
 
 .issue-date {
     margin: 0;
     color: var(--ink-soft);
-    font-size: 0.95rem;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
     font-style: italic;
 }
 
@@ -535,8 +624,6 @@ main {
 }
 
 .issue-card.coming-soon:hover {
-    transform: none;
-    box-shadow: var(--shadow-soft);
     border-color: var(--line);
 }
 
@@ -546,13 +633,13 @@ main {
     justify-content: center;
     width: 100%;
     aspect-ratio: 8.5 / 11;
-    background: linear-gradient(135deg, var(--mint-green) 0%, var(--off-white) 100%);
+    background: var(--mint-green);
     border-bottom: 1px solid var(--line);
 }
 
 .coming-soon-placeholder span {
     font-family: var(--font-display);
-    font-size: 1.6rem;
+    font-size: clamp(1rem, 3vw, 1.6rem);
     font-weight: 600;
     font-style: italic;
     color: var(--gadfly-green);
@@ -565,30 +652,18 @@ main {
 /* ----------------------------------------------------------
    8. Forms (contact, newsletter, buttondown)
    ---------------------------------------------------------- */
-.contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    margin-top: 2rem;
-}
-
-.contact-form h2,
-.contact-info h2 {
+.contact-form h2 {
     margin-top: 0;
 }
 
 .contact-form {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    max-width: 600px;
+    gap: clamp(0.75rem, 2vw, 1rem);
+    width: 100%;
+    max-width: 37.5rem;
 }
 
-.form-group {
-    margin-bottom: 1.5rem;
-}
-
-.form-group label,
 .contact-form label {
     display: block;
     margin-bottom: 0.35rem;
@@ -596,8 +671,6 @@ main {
     color: var(--gadfly-green);
 }
 
-.form-group input,
-.form-group textarea,
 .contact-form input,
 .contact-form textarea,
 .newsletter-signup input[type="email"],
@@ -609,8 +682,11 @@ main {
     transition: border-color var(--transition);
 }
 
-.form-group input:focus,
-.form-group textarea:focus,
+.contact-form input,
+.contact-form select {
+    min-height: var(--tap-target);
+}
+
 .contact-form input:focus,
 .contact-form textarea:focus,
 .newsletter-signup input[type="email"]:focus,
@@ -648,54 +724,56 @@ main {
 .newsletter-signup {
     width: 100%;
     margin: 0;
-    padding: 2rem 1rem;
+    padding:
+        clamp(1.5rem, 4vw, 2rem)
+        var(--gutter)
+        calc(clamp(1.5rem, 4vw, 2rem) + env(safe-area-inset-bottom, 0px));
     background-color: var(--mint-green);
     border-top: 1px solid var(--line);
     text-align: center;
 }
 
-.newsletter-signup h3 {
-    margin: 0 0 0.5rem;
-}
-
-.newsletter-signup p {
-    margin: 0 0 1rem;
-    font-size: 1rem;
-}
-
 .newsletter-signup form,
 .embeddable-buttondown-form {
     display: flex;
-    gap: 0.5rem;
-    max-width: 500px;
-    margin: 0 auto;
     flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: 31.25rem;
+    margin: 0 auto;
     justify-content: center;
 }
 
 .newsletter-signup input[type="email"],
 .embeddable-buttondown-form input[type="email"] {
-    flex: 1;
-    min-width: 200px;
+    flex: 1 1 14rem;
     width: auto;
+    min-width: 0;
+    min-height: var(--tap-target);
     border-color: var(--gadfly-green);
+}
+
+.newsletter-signup button,
+.embeddable-buttondown-form button {
+    flex: 0 0 auto;
 }
 
 /* ----------------------------------------------------------
    9. Document / article pages
    ---------------------------------------------------------- */
 .document-page {
-    max-width: 900px;
-    margin: 2rem auto;
-    padding: 3rem 2rem;
+    width: 100%;
+    max-width: var(--document-max);
+    margin: clamp(1rem, 3vw, 3rem) auto;
+    padding:
+        clamp(1.5rem, 4vw, 4rem)
+        clamp(1rem, 3vw, 3rem);
     background-color: var(--off-white);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
+    border-top: 3px double var(--line);
     line-height: 1.8;
 }
 
 .document-page h1 {
-    font-size: 2.5rem;
+    font-size: clamp(1.75rem, 4.5vw, 2.5rem);
     text-align: center;
     margin-bottom: 0.5rem;
     padding-bottom: 1rem;
@@ -704,6 +782,11 @@ main {
 
 .document-page > p:first-of-type {
     margin-bottom: 2rem;
+}
+
+.document-page p,
+.document-page li {
+    max-width: var(--measure);
 }
 
 .document-meta {
@@ -718,10 +801,10 @@ main {
 }
 
 .article-section h2 {
-    font-size: 1.85rem;
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
     margin-bottom: 1rem;
-    padding-left: 1rem;
-    border-left: 4px solid var(--gadfly-green);
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--line);
 }
 
 .article-section h3 {
@@ -735,9 +818,14 @@ main {
     color: var(--ink);
 }
 
+.article-section p,
+.article-section li {
+    max-width: var(--measure);
+}
+
 .article-section ol,
 .article-section ul {
-    margin-left: 2rem;
+    margin-left: clamp(1.25rem, 4vw, 2rem);
     margin-bottom: 1rem;
 }
 
@@ -751,82 +839,123 @@ main {
     margin-left: 1.5rem;
 }
 
+blockquote {
+    margin: 1.5rem 0;
+    padding-left: clamp(0.75rem, 3vw, 1rem);
+    border-left: 3px solid var(--line);
+    color: var(--ink-soft);
+}
+
 /* ----------------------------------------------------------
    10. Images
    ---------------------------------------------------------- */
 .inline-image {
     display: block;
-    height: 600px;
-    margin: 0 auto;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-card);
-}
-
-.image-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 0;
-}
-
-.image-grid img {
-    width: 100%;
+    width: auto;
     height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
+    max-width: 100%;
+    max-height: 37.5rem;
+    margin: 0 auto;
+    object-fit: contain;
+    border-radius: var(--radius-md);
 }
 
 /* ----------------------------------------------------------
-   11. Links & misc
+   11. Links, notices & error pages
    ---------------------------------------------------------- */
-.some-links {
-    color: var(--gadfly-green);
-    text-decoration: underline;
-    transition: color var(--transition);
-}
-
-.some-links:hover {
-    color: var(--dark-green);
-}
-
 .subtle-link,
-.subtle-link:hover,
-.fake-link,
-.fake-link:hover {
+.subtle-link:hover {
     color: inherit;
     text-decoration: none;
 }
 
-.theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    text-decoration: none;
+.text-link {
+    color: var(--gadfly-green);
 }
 
-.theme-icon { font-size: 1.2rem; }
-.theme-text { font-size: 1rem; }
+.text-link.strong {
+    font-weight: 600;
+}
+
+.text-link:hover {
+    color: var(--green-hover);
+}
 
 .x-footnote {
     text-align: center;
-    padding: 0.5rem 1.5rem;
+    padding: 0.5rem var(--gutter);
     opacity: 0.75;
     font-size: 0.9rem;
     font-style: italic;
+}
+
+.error-page {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+.error-page.is-centered {
+    text-align: center;
+}
+
+.error-page h1 {
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    margin-bottom: 0.5rem;
+}
+
+.error-page h1.error-code {
+    font-size: clamp(4rem, 20vw, 6rem);
+    line-height: 1;
+    margin-bottom: 0;
+}
+
+.error-page h2 {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.error-page .error-image {
+    display: block;
+    width: auto;
+    height: var(--mascot-size);
+    max-width: 100%;
+    margin: 0 auto 2rem;
+    object-fit: contain;
+}
+
+.error-page .error-lead {
+    max-width: 40rem;
+    margin: 2rem auto;
+    font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: center;
+    margin-top: clamp(1.5rem, 5vw, 3rem);
 }
 
 /* ----------------------------------------------------------
    12. Footer
    ---------------------------------------------------------- */
 footer {
+    padding:
+        clamp(1.5rem, 4vw, 3rem)
+        max(var(--gutter), env(safe-area-inset-right, 0px))
+        calc(clamp(1.5rem, 4vw, 3rem) + env(safe-area-inset-bottom, 0px))
+        max(var(--gutter), env(safe-area-inset-left, 0px));
     background-color: var(--dark-green);
     color: var(--mint-green);
-    padding: 2rem 1.5rem;
     text-align: center;
 }
 
 footer p {
-    margin: -10px 0 1rem;
+    margin: 0 0 0.75rem;
     line-height: 1.5;
+}
+
+footer p:last-of-type {
+    margin-bottom: 1rem;
 }
 
 footer a {
@@ -839,43 +968,32 @@ footer a:hover {
     color: var(--mint-green);
 }
 
-.footer-social {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    margin-bottom: 1rem;
-}
-
-.footer-icon,
-.footer-social img {
-    display: block;
-    width: auto;
-    height: 22px;
-}
-
 /* ----------------------------------------------------------
    13. Consent form
    ---------------------------------------------------------- */
 .consent-form {
-    max-width: 800px;
-    margin: 2.5rem auto;
+    width: 100%;
+    max-width: 50rem;
+    margin: clamp(1.5rem, 4vw, 2.5rem) auto;
 }
 
 .consent-form .field-group {
-    margin-bottom: 2rem;
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
 }
 
-.consent-form .field-group label {
+.consent-form .field-group label,
+.consent-form .field-label {
     display: block;
-    font-weight: 600;
     margin-bottom: 0.4rem;
+    font-weight: 600;
 }
 
 .consent-form .field-group input[type="text"],
+.consent-form .field-group input[type="email"],
 .consent-form .field-group input[type="date"],
 .consent-form .field-group select {
     width: 100%;
+    min-height: var(--tap-target);
     padding: 0.85rem 0.75rem;
     line-height: 1.5;
     border: 1.5px solid var(--line);
@@ -884,14 +1002,9 @@ footer a:hover {
 }
 
 .name-fields {
-    display: flex;
-    gap: 2rem;
-    flex-wrap: wrap;
-}
-
-.name-fields .field-group {
-    flex: 1;
-    min-width: 200px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
 }
 
 .signature-field {
@@ -924,7 +1037,8 @@ footer a:hover {
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
-    padding: 1rem 1.25rem;
+    min-height: var(--tap-target);
+    padding: clamp(0.75rem, 2vw, 1rem) clamp(0.9rem, 3vw, 1.25rem);
     border: 1.5px solid var(--line);
     border-radius: var(--radius-md);
     background: var(--off-white);
@@ -974,11 +1088,11 @@ footer a:hover {
 
 .circle-note {
     display: block;
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-    font-style: italic;
     margin-top: 0.2rem;
-    margin-left: 2.2rem;
+    margin-left: clamp(0.5rem, 3vw, 2.2rem);
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    font-style: italic;
 }
 
 .media-type-options {
@@ -1005,135 +1119,62 @@ footer a:hover {
 }
 
 /* ----------------------------------------------------------
-   14. Media queries
+   14. Responsive adjustments
    ---------------------------------------------------------- */
-@media (max-width: 767px) {
-    .cta-button {
-        display: block;
-        width: 100%;
-        order: 3;
-        margin-top: 1rem;
-        text-align: center;
-        padding: 0.5rem 1rem;
-        font-size: 1rem;
-    }
-
-    .logo-container img,
-    .neon-wordmark img {
-        height: 80px;
-    }
-
-    .author-card {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-
-    .author-image {
-        width: 120px;
-        height: 120px;
-    }
-
-    .issues-grid {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 1rem;
-    }
-
-    .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
-    .document-page {
-        margin: 1rem;
-        padding: 2rem 1.5rem;
-    }
-
-    .document-page h1 { font-size: 2rem; }
-    .article-section h2 { font-size: 1.5rem; }
-    .coming-soon-placeholder span { font-size: 1.2rem; }
-    .inline-image { height: 250px; }
-
-    .newsletter-signup form,
-    .embeddable-buttondown-form {
-        flex-direction: column;
-    }
-
-    .newsletter-signup input[type="email"],
-    .embeddable-buttondown-form input[type="email"] {
-        width: 100%;
-    }
-}
-
-@media (max-width: 411px) {
-    .logo-container img,
-    .neon-wordmark img { height: 75px; }
-}
-
-@media (max-width: 375px) {
-    .logo-container img,
-    .neon-wordmark img { height: 70px; }
-
-    .issues-grid {
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: 1rem;
-    }
-}
-
-@media (max-width: 360px) {
-    .logo-container img,
-    .neon-wordmark img { height: 65px; }
-}
-
 @media (min-width: 768px) {
-    .logo-container img { height: 100px; }
-
-    .cta-button {
-        display: inline-block;
-        margin-left: auto;
-        margin-right: 1rem;
+    header {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "logo cta burger";
+        gap: 1rem 1.5rem;
     }
 
-    .hamburger-menu { margin-left: 0; }
+    .cta-button {
+        width: auto;
+        justify-self: end;
+    }
 
-    .content-section,
-    .hero-section,
-    .fun-title { padding: 2.5rem 2rem; }
+    .issues-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.625rem), 1fr));
+    }
+}
 
-    .hero-section h1 { font-size: 3.25rem; }
+@media (max-width: 600px) {
+    .author-card {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
 
-    footer { padding: 2.5rem 2rem; }
+    .author-info p {
+        margin-inline: auto;
+    }
+}
 
-    .groupies-grid {
-        grid-template-columns: repeat(2, 1fr);
+@media (max-width: 480px) {
+    .contact-form button,
+    .submit-btn {
+        width: 100%;
     }
 }
 
 @media (min-width: 1410px) {
-    .logo-container img { height: 120px; }
-
     .cta-button {
         font-size: 1.15rem;
         padding: 0.85rem 2rem;
-        margin-right: 1.5rem;
-    }
-
-    .content-section,
-    .hero-section,
-    .fun-title { padding: 3rem; }
-
-    footer { padding: 3rem; }
-
-    .document-page {
-        margin: 3rem auto;
-        padding: 4rem 3rem;
     }
 }
 
-@media (min-width: 2500px) {
-    .groupies-grid {
-        margin-left: auto;
-        margin-right: auto;
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }
-

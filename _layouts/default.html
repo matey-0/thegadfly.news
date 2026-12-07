@@ -15,7 +15,7 @@
         <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" type="image/png">
         <title>{{ page.title }} | The Gadfly</title>
     </head>
-    <body>
+    <body id="top">
         {% include header.html %}
 
         <main>
@@ -23,8 +23,6 @@
         </main>
         
         <div class="newsletter-signup">
-            <h3>Stay Updated</h3>
-            <p>Get notified when new issues are published</p>
             <form action="https://buttondown.com/api/emails/embed-subscribe/thegadfly" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/thegadfly', 'popupwindow')" class="embeddable-buttondown-form">
                 <input type="email" name="email" id="bd-email" placeholder="Enter your email" required>
                 <button type="submit">Subscribe</button>
