@@ -1089,15 +1089,19 @@ footer {
     align-items: baseline;
 }
 
+/* Separator dots match the dimmed sitemap text (grey, not mint) */
 .footer-sitemap li:not(:last-child)::after {
     content: "·";
     margin: 0 0.6rem;
-    color: var(--mint-green);
-    opacity: 0.45;
+    color: #6d7670;
 }
 
+/* Darker grey than mint so the index recedes into the dark-green
+   footer background (human request: keep it subtle). Hover keeps the
+   off-white/bright treatment so the links stay discoverable.
+   Sitemap text dimming done by Qwen 3.6 (Q35B-P) */
 .footer-sitemap a {
-    color: var(--mint-green);
+    color: #6d7670;
     text-decoration: none;
     transition: color var(--transition);
 }
