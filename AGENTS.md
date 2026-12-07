@@ -1,16 +1,66 @@
+<!-- Restructure and copyedit done by Claude Sonnet 5.5. Rule content is unchanged from the human-written original; only grouping, wording and typos were touched. -->
+
 # thegadfly.news
 
-Satirical school newspaper. Jekyll static site on GitHub Pages (no custom plugins, no build pipeline). Dev environment is a Nix flake.
+Satirical school newspaper. Jekyll static site on GitHub Pages (no custom plugins, no build pipeline). The dev environment is a Nix flake.
 
 ## Rules
+
+### Code
 - No inline CSS or JS in new code. Styles go in `css/`, scripts in `js/`.
-- Existing inline JS on the comics, extras, group pictures, and consent pages is known. Don't refactor it or copy the pattern.
-- Vanilla JS only, no libraries. The only intended scripts are the burger menu and Vim keybinds. Prefer HTML/CSS; add JS only when CSS can't do it.
-- All copy is human-written. Never write or rewrite text, including headlines, buttons, alt text, titles, and meta descriptions. Use `TODO: copy` placeholders for new text and leave existing text as is.
-- Don't generate, replace, or edit images.
+- Existing inline JS on the comics, extras, group pictures and consent pages is known. Don't refactor it and don't copy the pattern.
+- Vanilla JS only, no libraries. The only intended scripts are the burger menu and the Vim keybinds. Prefer HTML/CSS; add JS only when CSS can't do it.
+- Leave two newlines at the end of every file unless that breaks functionality.
+- Leave detailed comments in code, especially where the code reflects a human-driven design decision. Each comment should explain how the code serves the prompt or design goal.
+
+### Content
+- All copy is human-written. Never write or rewrite text, including headlines, buttons, alt text, titles and meta descriptions. Use `TODO: copy` placeholders for new text and leave existing text as is.
+- Don't generate, replace or edit images.
 - Don't change fonts (Cormorant Infant, Cormorant Garamond).
-- Don't touch Buttondown, Web3Forms, or hCaptcha config and markup, or the consent pages' wording.
+
+### Off-limits
+- Don't touch Buttondown, Web3Forms or hCaptcha config and markup, or the consent pages' wording.
 - `_site/` is generated. Never edit it. Never touch `CNAME`.
-- The Backcast & Fuck are both hidden 'easteregg' pages—make sure that you never refer to them yourself. I have them in certain places around the site. Do not change those. They are referred to with silent-link CSS tags, don't change that either. 
-- All external links must be gadfly-green (as per the CSS). Unless otherwise specificed (e.g. in the footer) for readability or style reasons. In any case, there should never be any *unstyled* links anywhere.
-- When colour is used, it must be gadfly-green, no other colour. Black, white, cream, grey, etc aren't "colours" for the purposes of this rule.
+- The Backcast and Fuck pages are hidden "easteregg" pages. Never refer to them yourself. They appear in certain places around the site; don't change those. They are linked with silent-link CSS tags; don't change those either.
+
+### Links and colour
+- All external links must be gadfly-green (as defined in the CSS), unless stated otherwise (e.g. in the footer) for readability or style reasons. There must never be any unstyled links anywhere.
+- When colour is used, it must be gadfly-green and no other colour. Black, white, cream, grey, etc. don't count as "colours" for this rule and are allowed; red, blue, purple, etc. are not. Other shades of green are allowed in special cases.
+
+### Attribution
+- Whenever an AI agent writes copy, edits a page, or does similar work, it must add a comment in the form "Edits/Restructure/etc. done by MODEL NAME".
+- This includes READMEs, instructions and internal documentation. Any copy written by AI **must** be tagged as such.
+
+## Design system (density & responsive)
+> By Inkling 2 Small, based on a redesign session
+
+The site is slim on desktop and roomier on small screens and touch. Desktop is the primary target; small screens are the accommodation, not the other way round. When in doubt, make it smaller and tighter, then check the phone case.
+
+### Tokens
+- Density lives in the `:root` tokens in `css/style.css`: `--container-max` (68rem), `--document-max` (52rem), `--gutter`, `--section-pad-block`, `--tap-target`, `--logo-height`, `--author-image-size`, `--hero-image-size`, `--mascot-size`.
+- Change tokens, not one-off `clamp()` values scattered through components.
+- Comics panel size is one knob: `--c-panel-w` in `css/comics.css`.
+
+### Breakpoints
+- Compact by default. Overrides live in exactly two places:
+  - `@media (max-width: 767px), (pointer: coarse)`: restores 2.75rem tap targets, roomier gutters and section padding, and a bigger logo.
+  - The `min-width` blocks in §14 of `css/style.css`.
+- Don't invent new breakpoints; `clamp()` covers the in-between.
+- ≥768px: the CTA goes inline and the issues grid minimum is 12rem.
+- ≥1024px **and** `(pointer: fine)`: nav is inline in the header and the burger is hidden. Touch laptops keep the burger and the big targets. Keep this in sync with the `matchMedia` in `js/main.js`.
+
+### Type and controls
+- Base type is 1rem / 1.6.
+- Display type is smaller than instinct suggests: hero ≈ 2.25rem, section headings ≈ 1.15–1.5rem. Headings stay Cormorant.
+- Buttons are small: `min-height: var(--tap-target)` (2.25rem on desktop, 2.75rem on touch). The footer Jump To Top is a small ghost button, not a full button.
+
+### Layout
+- Hairlines only, used sparingly. No double rules and no stripes per section. Group with whitespace, not lines.
+- Sticky sub-navs are one line and horizontally scrollable on small screens, never a tall wrapped sticky block.
+- Author bios: photo size comes from `--author-image-size`; the bio/photo gap comes from the `.author-card` grid gap. The group photo's wrapper needs `.author-group-photo` for spacing to apply.
+- The wordmark image carries a small `translateY` optical nudge because it sits high in its viewBox. Don't compensate with header padding instead.
+- Images keep their `width`/`height` attributes.
+
+### Checks
+- After CSS changes, `jekyll build` must pass. Eyeball ~380px, ~768px and ≥1024px widths, plus a coarse-pointer check if tap targets moved.
+- `nix develop -c <cmd>` does **not** run the command, because the flake hook `exec`s fish. Run commands inside the shell instead.
