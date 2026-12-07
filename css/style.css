@@ -515,7 +515,6 @@ main {
 }
 
 .author-info p {
-    max-width: var(--measure);
     margin: 0;
 }
 
