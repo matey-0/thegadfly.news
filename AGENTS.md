@@ -25,6 +25,7 @@ Satirical school newspaper. Jekyll static site on GitHub Pages (no custom plugin
 ### Off-limits
 - Don't touch Buttondown, Web3Forms or hCaptcha config and markup, or the consent pages' wording.
 - `_site/` is generated. Never edit it. Never touch `CNAME`.
+- NEVER EDIT ANY PDF, EVER
 - The Backcast and Fuck pages are hidden "easteregg" pages. Never refer to them yourself. They appear in certain places around the site; don't change those. They are linked with silent-link CSS tags; don't change those either.
 
 ### Links and colour
