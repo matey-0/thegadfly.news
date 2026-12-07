@@ -1,0 +1,14 @@
+# thegadfly.news
+
+Satirical school newspaper. Jekyll static site on GitHub Pages (no custom plugins, no build pipeline). Dev environment is a Nix flake.
+
+## Rules
+- No inline CSS or JS in new code. Styles go in `css/`, scripts in `js/`.
+- Existing inline JS on the comics, extras, group pictures, and consent pages is known. Don't refactor it or copy the pattern.
+- Vanilla JS only, no libraries. The only intended scripts are the burger menu and Vim keybinds. Prefer HTML/CSS; add JS only when CSS can't do it.
+- All copy is human-written. Never write or rewrite text, including headlines, buttons, alt text, titles, and meta descriptions. Use `TODO: copy` placeholders for new text and leave existing text as is.
+- Don't generate, replace, or edit images.
+- Don't change fonts (Cormorant Infant, Cormorant Garamond).
+- Don't touch Buttondown, Web3Forms, or hCaptcha config and markup, or the consent pages' wording.
+- `_site/` is generated. Never edit it. Never touch `CNAME`.
+
