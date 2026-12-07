@@ -10,7 +10,6 @@
     --x-text:   var(--ink, #2b2b26);           /* body text — set to #fff at your peril */
     --x-green:  var(--gadfly-green, #09461d);
     --x-ink:    var(--dark-green, #0b130c);    /* kept for shadows/accents */
-    --x-red:    var(--accent-red, #9e2b25);
     --x-transition: var(--transition, 0.25s ease);
 
     position: relative;
@@ -43,7 +42,7 @@
 
 /* ---------- hero ---------- */
 .extras .x-hero {
-    padding: clamp(2.5rem, 8vw, 4rem) var(--gutter, 1.5rem) clamp(1.5rem, 6vw, 3rem);
+    padding: clamp(1.5rem, 6vw, 2.5rem) var(--gutter, 1.5rem) clamp(1.25rem, 4vw, 2rem);
     text-align: center;
 }
 
@@ -51,7 +50,7 @@
     margin: 0;
     color: var(--x-green);
     font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
-    font-size: clamp(2.6rem, 8vw, 5.5rem);
+    font-size: clamp(2rem, 6.5vw, 3.75rem);
     font-weight: 700;
     line-height: 1.05;
 }
@@ -60,7 +59,7 @@
 .extras .x-section {
     max-width: 68.75rem;
     margin: 0 auto;
-    padding: clamp(1.5rem, 5vw, 2.5rem) var(--gutter, 1.5rem);
+    padding: clamp(1.25rem, 4vw, 1.75rem) var(--gutter, 1.5rem);
 }
 
 /* ---------- manifesto / docs blocks ---------- */
@@ -85,7 +84,7 @@
 .extras .x-doc p {
     margin: 0;
     color: var(--x-text);
-    font-size: 1.1rem;
+    font-size: 1rem;
 }
 
 .extras .x-doc a {
@@ -104,7 +103,7 @@
 /* ---------- bug minigame ---------- */
 .extras .x-bug {
     position: absolute;
-    z-index: 2;
+    z-index: 3;
     width: clamp(2.5rem, 8vw, 2.875rem);
     height: auto;
     cursor: grab;
@@ -125,15 +124,26 @@
 }
 
 .extras .x-bug.x-dead {
-    z-index: 0;
-    animation: none !important;
+    z-index: 3;
     pointer-events: none;
-    filter: grayscale(1) opacity(0.7) !important;
-    transform: scaleY(0.25) scaleX(1.3) !important;
+    animation: none !important;
+}
+
+/* crumpled carcass that drops to the bottom — random spin & squash */
+.extras .x-bug.x-fall {
+    transform: rotate(var(--dead-rot, -160deg)) scale(var(--dead-sx, 1.3), var(--dead-sy, 0.3));
     transition:
         top 1.2s cubic-bezier(0.5, 0, 1, 1),
-        transform 0.1s,
-        opacity 1s ease !important;
+        transform 1.1s cubic-bezier(0.34, 1.3, 0.64, 1),
+        opacity 1s ease;
+}
+
+/* stamped flat into the page where it died */
+.extras .x-bug.x-smooshed {
+    transform: rotate(var(--dead-rot, -12deg)) scale(1.7, 0.32);
+    transition:
+        transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1),
+        opacity 1s ease;
 }
 
 .extras .x-bug.x-fading {
@@ -168,12 +178,12 @@
 .extras .x-swatter-head {
     width: 64px;
     height: 78px;
-    border: 4px solid var(--x-red);
+    border: 4px solid var(--x-green);
     border-radius: 22px 22px 12px 12px;    /* rounded paddle */
     background:
-        radial-gradient(circle at 50% 40%, rgba(158, 43, 37, 0.10), transparent 70%),
-        repeating-linear-gradient(0deg, transparent 0 5px, rgba(158, 43, 37, 0.45) 5px 7px),
-        repeating-linear-gradient(90deg, transparent 0 5px, rgba(158, 43, 37, 0.45) 5px 7px);
+        radial-gradient(circle at 50% 40%, rgba(9, 70, 29, 0.10), transparent 70%),
+        repeating-linear-gradient(0deg, transparent 0 5px, rgba(9, 70, 29, 0.45) 5px 7px),
+        repeating-linear-gradient(90deg, transparent 0 5px, rgba(9, 70, 29, 0.45) 5px 7px);
     box-shadow: 0 4px 10px rgba(11, 19, 12, 0.25);
 }
 
@@ -181,9 +191,9 @@
     width: 9px;
     height: 70px;
     margin: -2px auto 0;
-    background: linear-gradient(180deg, #7a4a2b 0%, #5c3a21 60%, #4a2e1a 100%);
+    background: linear-gradient(180deg, #2b2b2b 0%, #161616 60%, #000000 100%);
     border-radius: 5px;
-    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.15);
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.18);
 }
 
 /* wind-up, whack, rebound */
@@ -208,58 +218,54 @@
     100% { transform: rotate(-2deg) translate(0, 0); opacity: 0; }
 }
 
-/* ---------- splat stain ---------- */
+/* ---------- splat stain (SVG generated per splat in JS) ---------- */
 .extras .x-splat {
     position: absolute;
-    z-index: 1;
-    width: 36px;
-    height: 36px;
+    z-index: 2;
+    width: 64px;
+    height: 64px;
     pointer-events: none;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 50%,
-        rgba(158, 43, 37, 0.5) 0%,
-        rgba(158, 43, 37, 0.3) 35%,
-        transparent 60%);
-    opacity: 0.85;
-    transition: opacity 3s ease 3s;      /* lingers, then fades */
+    opacity: 0.95;
+    transition: opacity 30s ease 2s;    /* linger 2s, then slowly sink into a stain */
 }
 
-.extras .x-splat::before,
-.extras .x-splat::after {
-    content: '';
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(158, 43, 37, 0.4);
-}
-
-.extras .x-splat::before {
-    width: 7px;
-    height: 7px;
-    top: -4px;
-    left: 24px;
-}
-
-.extras .x-splat::after {
-    width: 5px;
-    height: 5px;
-    top: 28px;
-    left: -3px;
+.extras .x-splat svg {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .extras .x-splat.fading {
-    opacity: 0;
+    opacity: 0.28;                      /* never fully gone — a permanent stain */
 }
 
 /* ---------- erratic bug mode ---------- */
 .extras .x-bug.x-erratic {
-    animation: x-fast-buzz 0.08s infinite alternate !important;
+    animation: x-fast-buzz 0.5s ease-in-out infinite alternate !important;
     transition:
-        top 0.4s cubic-bezier(0.25, 1, 0.5, 1),
-        left 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+        top 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+        left 0.45s cubic-bezier(0.25, 1, 0.5, 1),
         opacity 0.3s ease;
 }
 
 @keyframes x-fast-buzz {
-    0%   { transform: rotate(-15deg) scale(1.1); }
-    100% { transform: rotate(15deg) scale(0.9); }
+    0%   { transform: rotate(-12deg) scale(1.08); }
+    100% { transform: rotate(12deg) scale(0.94); }
+}
+
+/* honour reduced-motion: no jitter, no shake; flies just sit still */
+@media (prefers-reduced-motion: reduce) {
+    .extras .x-bug,
+    .extras .x-bug.x-erratic,
+    .extras.shaking {
+        animation: none !important;
+    }
+
+    .extras .x-swatter.hit,
+    .extras .x-swatter.miss,
+    .extras .x-bug.x-dead,
+    .extras .x-splat {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }

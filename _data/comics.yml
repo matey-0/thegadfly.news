@@ -1,4 +1,6 @@
-# Newest issue first — the page renders in opposite order.
+# Newest issue first — the page renders in this order, newest at the top.
+# width/height are the intrinsic pixel dimensions of each PNG
+# (used for width/height attributes so the browser can reserve space).
 
 - issue: "Issue 9"
   date: "May 2026"
@@ -6,23 +8,31 @@
     - file: /assets/comics/issue9.png
       title: "Generational Fall-Off"
       artist: "Hassan Ahmed"
-      
+      width: 900
+      height: 899
+
 - issue: "Issue 8"
   date: "April 2026"
   comics:
     - file: /assets/comics/issue8.png
       title: "Liberty Desecrated"
       artist: "Hassan Ahmed"
-      
+      width: 632
+      height: 632
+
 - issue: "Issue 7"
   date: "March 2026"
   comics:
     - file: /assets/comics/issue7-1.png
       title: "Space F(L)ight"
       artist: "Hassan Ahmed"
+      width: 900
+      height: 900
     - file: /assets/comics/issue7-2.png
       title: "Frogs Desiring a King "
       artist: "Hassan Ahmed"
+      width: 900
+      height: 900
 
 - issue: "Issue 6"
   date: "February 2026"
@@ -30,9 +40,13 @@
     - file: /assets/comics/issue6-1.png
       title: "Two Travellers & The Bear"
       artist: "Hassan Ahmed"
+      width: 901
+      height: 900
     - file: /assets/comics/issue6-2.png
       title: "Kicked Out"
       artist: "Hassan Ahmed"
+      width: 901
+      height: 900
 
 - issue: "Issue 5"
   date: "January 2026"
@@ -40,16 +54,22 @@
     - file: /assets/comics/issue5-1.png
       title: "Gerb’s Inn"
       artist: "Hassan Ahmed"
+      width: 776
+      height: 696
     - file: /assets/comics/issue5-2.png
       title: "Farm of Animals"
-      artist: "Hassan Ahmed"      
-      
+      artist: "Hassan Ahmed"
+      width: 900
+      height: 789
+
 - issue: "Issue 4"
   date: "December 2025"
   comics:
     - file: /assets/comics/issue4.png
       title: "Important Figures"
       artist: "Hassan Ahmed"
+      width: 880
+      height: 673
 
 - issue: "Issue 3"
   date: "November 2025"
@@ -57,17 +77,23 @@
     - file: /assets/comics/issue3.png
       title: "Funny Prank"
       artist: "Hassan Ahmed"
-      
+      width: 951
+      height: 865
+
 - issue: "Issue 2"
   date: "October 2025"
   comics:
     - file: /assets/comics/issue2.png
       title: "Elizabeth's Revenge"
       artist: "Hassan Ahmed"
-      
+      width: 953
+      height: 954
+
 - issue: "Issue 1"
   date: "September 2025"
   comics:
     - file: /assets/comics/issue1.png
       title: "The Gadfly V.S. Ancient Greek Guy "
-      artist: "Lianne Elkadri"   
+      artist: "Lianne Elkadri"
+      width: 1028
+      height: 931

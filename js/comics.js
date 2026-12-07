@@ -4,12 +4,13 @@
     var root = document.getElementById('comics');
     if (!root) return;
 
-    var panels = Array.prototype.slice.call(root.querySelectorAll('.c-panel'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('.c-panel-link'));
     if (!panels.length) return;
 
     var lightbox = document.getElementById('c-lightbox');
     var lbImg = document.getElementById('c-lb-img');
     var lbCap = document.getElementById('c-lb-caption');
+    var lbCount = document.getElementById('c-lb-count');
     var closeBtn = document.getElementById('c-lb-close');
     var prevBtn = document.getElementById('c-lb-prev');
     var nextBtn = document.getElementById('c-lb-next');
@@ -30,6 +31,8 @@
         lbCap.appendChild(cap);
         if (panel.dataset.title) lbCap.appendChild(document.createTextNode(' — ' + panel.dataset.title));
         if (panel.dataset.artist) lbCap.appendChild(document.createTextNode(' — by ' + panel.dataset.artist));
+
+        if (lbCount) lbCount.textContent = (current + 1) + ' / ' + panels.length;
     }
 
     function open(index) {

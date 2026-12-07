@@ -10,40 +10,26 @@ title: Comics
     <section class="c-hero">
         <h1>Comics</h1>
         <p class="c-sub">Every Gadfly comic. Ever</p>
-        <hr class="c-rule">
     </section>
 
     {% if site.data.comics and site.data.comics.size > 0 %}
-    {% assign issues = site.data.comics | reverse %}
+    {% assign issues = site.data.comics %}
 
     <nav class="c-nav" aria-label="Jump to issue">
-        {% for entry in issues %}
-        <a href="#{{ entry.issue | slugify }}">{{ entry.issue }}</a>
-        {% endfor %}
+        {% for entry in issues %}<a href="#{{ entry.issue | slugify }}">{{ entry.issue }}</a>{% unless forloop.last %}<span class="c-nav-sep" aria-hidden="true">·</span>{% endunless %}{% endfor %}
     </nav>
 
     {% for entry in issues %}
-    <section class="c-issue" id="{{ entry.issue | slugify }}">
+    {% assign is_lead = false %}
+    {% if forloop.first %}{% assign is_lead = true %}{% endif %}
+    <section class="c-issue{% if is_lead %} c-issue--lead{% endif %}" id="{{ entry.issue | slugify }}" aria-labelledby="c-heading-{{ entry.issue | slugify }}">
         <div class="c-issue-head">
-            <h2>{{ entry.issue }}</h2>
+            <h2 id="c-heading-{{ entry.issue | slugify }}">{{ entry.issue }}</h2>
             {% if entry.date %}<span class="c-date">{{ entry.date }}</span>{% endif %}
         </div>
         <div class="c-grid">
             {% for comic in entry.comics %}
-            <a class="c-panel" href="{{ comic.file | relative_url }}"
-               data-issue="{{ entry.issue }}"
-               data-title="{{ comic.title }}"
-               data-artist="{{ comic.artist }}">
-                <img src="{{ comic.file | relative_url }}"
-                     alt="{% if comic.title != '' %}{{ comic.title }} — {% endif %}comic from {{ entry.issue }}"
-                     loading="lazy">
-                {% if comic.title != '' or comic.artist != '' %}
-                <p class="c-caption">
-                    {% if comic.title != '' %}<strong>{{ comic.title }}</strong>{% endif %}
-                    {% if comic.artist != '' %}<br>by {{ comic.artist }}{% endif %}
-                </p>
-                {% endif %}
-            </a>
+            {% include comic-panel.html issue=entry.issue comic=comic eager=is_lead %}
             {% endfor %}
         </div>
     </section>
@@ -59,10 +45,10 @@ title: Comics
         <button class="c-lb-btn c-lb-prev"  id="c-lb-prev"  aria-label="Previous comic">‹</button>
         <img id="c-lb-img" src="" alt="">
         <p class="c-lb-caption" id="c-lb-caption" aria-live="polite"></p>
+        <span class="c-lb-count" id="c-lb-count" aria-hidden="true"></span>
         <button class="c-lb-btn c-lb-next"  id="c-lb-next"  aria-label="Next comic">›</button>
     </div>
 
 </div>
 
 <script src="{{ '/js/comics.js' | relative_url }}" defer></script>
-

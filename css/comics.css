@@ -4,12 +4,12 @@
 
    Structure:
      1. Variables
-     2. Hero / masthead
-     3. Issue jump-nav
-     4. Issue sections
+     2. Masthead hero
+     3. Issue jump-nav (sticky contents line)
+     4. Issue sections (newspaper section heads)
      5. Comic panels (mixed aspect ratios — never cropped)
      6. Lightbox
-     7. Small screens & motion
+     7. Small screens, motion & reduced motion
    ========================================================== */
 
 /* ---------- 1. variables ---------- */
@@ -29,7 +29,7 @@
     --c-radius-md:   var(--radius-md, 4px);
     --c-transition:  var(--transition, 0.25s ease);
 
-    --c-panel-w: 21.25rem;   /* ONE knob for comic size */
+    --c-panel-w: 18rem;      /* ONE knob for comic size */
 
     min-height: 100vh;
     min-height: 100svh;
@@ -39,9 +39,9 @@
     font-family: var(--font-body, 'Cormorant Infant', Georgia, serif);
 }
 
-/* ---------- 2. hero ---------- */
+/* ---------- 2. masthead hero ---------- */
 .comics .c-hero {
-    padding: clamp(1.5rem, 5vw, 2.2rem) var(--gutter, 1.5rem) 0.8rem;
+    padding: clamp(1.25rem, 4vw, 1.75rem) var(--gutter, 1.5rem) 0.6rem;
     text-align: center;
 }
 
@@ -49,9 +49,10 @@
     margin: 0;
     color: var(--c-green);
     font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
-    font-size: clamp(2rem, 5.5vw, 3.6rem);
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
     font-weight: 700;
     line-height: 1.05;
+    letter-spacing: 0.01em;
 }
 
 .comics .c-sub {
@@ -62,75 +63,76 @@
     font-style: italic;
 }
 
-.comics .c-rule {
-    max-width: min(45rem, 100%);
-    margin: 1rem auto 0;
-    border: 0;
-    border-top: 3px double var(--c-line-strong);
-}
-
-/* ---------- 3. issue jump-nav ---------- */
+/* ---------- 3. issue jump-nav (sticky contents line) ---------- */
 .comics .c-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.45rem;
-    max-width: 56.25rem;
-    margin: 0 auto;
-    padding: 0.9rem var(--gutter, 1.5rem) 0;
+    align-items: baseline;
+    gap: 0.1rem 0.6rem;
+    max-width: 100%;
+    margin: 0;
+    padding: 0.55rem var(--gutter, 1.5rem);
+    border-bottom: 1.5px solid var(--c-line-strong);
+    background: var(--c-paper);
 }
 
 .comics .c-nav a {
-    padding: 0.2rem 0.85rem;
-    border: 1.5px solid var(--c-line-strong);
-    border-radius: var(--c-radius-sm);
-    background: var(--c-wash);
+    padding: 0.35rem 0.15rem;
     color: var(--c-green);
     font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
-    font-size: 0.95rem;
+    font-size: 0.98rem;
     font-weight: 600;
     text-decoration: none;
-    transition:
-        border-color var(--c-transition),
-        background-color var(--c-transition);
+    border-bottom: 2px solid transparent;
+    transition: border-color var(--c-transition);
 }
 
 .comics .c-nav a:hover,
 .comics .c-nav a:focus-visible {
-    border-color: var(--c-sage);
-    background: var(--c-mint);
+    border-bottom-color: var(--c-green);
     outline: none;
+}
+
+.comics .c-nav-sep {
+    color: var(--c-soft);
+    user-select: none;
 }
 
 /* ---------- 4. issue sections ---------- */
 .comics .c-issue {
     max-width: 75rem;
     margin: 0 auto;
-    padding: clamp(1.2rem, 4vw, 1.7rem) var(--gutter, 1.5rem) 0;
-    scroll-margin-top: 1rem;
+    padding: clamp(1.1rem, 3vw, 1.5rem) var(--gutter, 1.5rem) 0;
+    scroll-margin-top: 3.5rem;
 }
 
 .comics .c-issue-head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    justify-content: center;
-    gap: 0.9rem;
-    max-width: 56.25rem;
-    margin: 0 auto 0.9rem;
+    justify-content: space-between;
+    gap: 0.4rem 1.5rem;
+    border-bottom: 1px solid var(--c-line-strong);
+    padding-bottom: 0.55rem;
+    margin-bottom: 1.1rem;
 }
 
 .comics .c-issue-head h2 {
     margin: 0;
     color: var(--c-green);
     font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
-    font-size: clamp(1.35rem, 3.5vw, 1.6rem);
-    font-weight: 600;
+    font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+    font-weight: 700;
+    line-height: 1.1;
 }
 
 .comics .c-date {
     color: var(--c-soft);
-    font-size: 1rem;
+    font-size: clamp(0.95rem, 2.4vw, 1.1rem);
     font-style: italic;
 }
 
@@ -143,27 +145,34 @@
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: center;
-    gap: clamp(0.75rem, 2.5vw, 1.1rem);
+    gap: clamp(1rem, 3vw, 1.5rem);
 }
 
 .comics .c-panel {
-    display: block;
     width: min(100%, var(--c-panel-w));
-    cursor: zoom-in;
-    text-decoration: none;
+    margin: 0;                               /* figure default */
     background: #fff;
     border: 1.5px solid var(--c-line);
     border-radius: var(--c-radius-md);
-    padding: 7px 7px 9px;                    /* slim white mat */
-    transition: border-color var(--c-transition);
+    padding: 8px 8px 10px;                   /* slim white mat */
+    transition: border-color var(--c-transition),
+                transform var(--c-transition),
+                box-shadow var(--c-transition);
 }
 
-.comics .c-panel:hover {
+.comics .c-panel:hover,
+.comics .c-panel:focus-within {
     border-color: var(--c-sage);
 }
 
-.comics .c-panel:focus-visible {
-    border-color: var(--c-sage);
+.comics .c-panel-link {
+    display: block;
+    cursor: zoom-in;
+    text-decoration: none;
+    border-radius: var(--c-radius-sm);
+}
+
+.comics .c-panel-link:focus-visible {
     outline: 2px solid var(--c-sage);
     outline-offset: 3px;
 }
@@ -172,18 +181,16 @@
     display: block;
     width: 100%;
     height: auto;                            /* natural ratio, no cropping */
-    min-height: clamp(5rem, 20vw, 7.5rem);   /* mat isn't a sliver pre-load */
     border: 1px solid rgba(11, 19, 12, 0.1);
     border-radius: var(--c-radius-sm);
     background: var(--c-mint);               /* placeholder while loading */
 }
 
 .comics .c-caption {
-    margin: 0.4rem 0.2rem 0;
+    margin: 0.5rem 0.2rem 0.1rem;
     color: var(--c-soft);
-    font-size: 0.92rem;
-    font-style: italic;
-    line-height: 1.3;
+    font-size: 0.95rem;
+    line-height: 1.35;
     text-align: center;
 }
 
@@ -194,9 +201,39 @@
     font-weight: 600;
 }
 
+.comics .c-caption-artist {
+    display: block;
+    font-style: italic;
+    font-size: 0.88em;
+}
+
+/* Lead panel: the newest issue gets the big treatment */
+.comics .c-issue--lead .c-panel {
+    width: min(100%, 30rem);
+}
+
+.comics .c-issue--lead .c-caption {
+    font-size: 1.05rem;
+}
+
+/* Editorial rhythm: the first comic of an ordinary issue runs slightly wide */
+@media (min-width: 64rem) {
+    .comics .c-issue:not(.c-issue--lead) .c-grid > .c-panel:first-child {
+        width: 22rem;
+    }
+}
+
+/* Hover lift — only when the user is fine with motion */
+@media (prefers-reduced-motion: no-preference) {
+    .comics .c-panel:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(11, 19, 12, 0.18);
+    }
+}
+
 /* ---------- empty state ---------- */
 .comics .c-empty {
-    padding: clamp(2rem, 8vw, 3rem) var(--gutter, 1.5rem);
+    padding: clamp(1.5rem, 6vw, 2.5rem) var(--gutter, 1.5rem);
     color: var(--c-soft);
     font-style: italic;
     text-align: center;
@@ -229,8 +266,8 @@
     width: auto;
     height: auto;                            /* whatever shape it is, show it all */
     max-width: min(88vw, 900px);
-    max-height: 78vh;
-    max-height: 78dvh;
+    max-height: 76vh;
+    max-height: 76dvh;
     border: 1.5px solid var(--c-line-strong);
     border-radius: var(--c-radius-md);
     background: #fff;
@@ -248,6 +285,13 @@
     color: var(--c-green);
     font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
     font-style: normal;
+}
+
+.comics .c-lb-count {
+    color: var(--c-soft);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
 }
 
 .comics .c-lb-btn {
@@ -286,14 +330,36 @@
 .comics .c-lb-close { top: 1rem; right: 1rem; translate: 0 0; }
 
 /* ---------- 7. small screens ---------- */
+@media (max-width: 767px) {
+    /* single scrollable row instead of a tall wrapped sticky block */
+    .comics .c-nav {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        scroll-padding-inline: var(--gutter, 1.5rem);
+    }
+
+    .comics .c-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .comics .c-nav a,
+    .comics .c-nav-sep {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+}
+
 @media (max-width: 600px) {
     .comics .c-lightbox {
         padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
     }
 
     .comics .c-lightbox img {
-        max-height: 62vh;
-        max-height: 62dvh;
+        max-height: 60vh;
+        max-height: 60dvh;
     }
 
     .comics .c-lb-btn {
@@ -316,4 +382,13 @@
 
 @media (max-width: 480px) {
     .comics { --c-panel-w: 100%; }
+}
+
+/* ---------- 8. reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .comics .c-panel,
+    .comics .c-nav a,
+    .comics .c-lb-btn {
+        transition: none;
+    }
 }

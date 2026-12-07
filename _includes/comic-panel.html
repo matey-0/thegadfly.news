@@ -1,0 +1,20 @@
+<figure class="c-panel">
+    <a class="c-panel-link" href="{{ include.comic.file | relative_url }}"
+       data-issue="{{ include.issue }}"
+       data-title="{{ include.comic.title }}"
+       data-artist="{{ include.comic.artist }}"
+       aria-label="View {% if include.comic.title != '' %}{{ include.comic.title | strip }}{% else %}comic{% endif %} from {{ include.issue }} full screen">
+        <img src="{{ include.comic.file | relative_url }}"
+             alt="{% if include.comic.title != '' %}{{ include.comic.title | strip }} — {% endif %}comic from {{ include.issue }}"
+             width="{{ include.comic.width }}"
+             height="{{ include.comic.height }}"
+             decoding="async"
+             {% if include.eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+    </a>
+    {% if include.comic.title != '' or include.comic.artist != '' %}
+    <figcaption class="c-caption">
+        {% if include.comic.title != '' %}<strong>{{ include.comic.title }}</strong>{% endif %}
+        {% if include.comic.artist != '' %}<span class="c-caption-artist">by {{ include.comic.artist }}</span>{% endif %}
+    </figcaption>
+    {% endif %}
+</figure>

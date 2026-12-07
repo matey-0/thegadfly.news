@@ -33,7 +33,8 @@
     });
 
     // Close the menu when a rotation or resize makes it unnecessary.
-    var desktop = window.matchMedia('(min-width: 768px)');
+    // Keep this in sync with the inline-nav breakpoint in css/style.css.
+    var desktop = window.matchMedia('(min-width: 1024px) and (pointer: fine)');
     function handleViewportChange(event) {
         if (event.matches) setOpen(false);
     }
