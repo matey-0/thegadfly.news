@@ -1,16 +1,9 @@
 ---
 layout: default
-title: Coming Soon
----  
-
+---
 <div class="content-section error-page is-centered">
     <img src="{{ '/assets/misc/gadfly.png' | relative_url }}" alt="The Gadfly Character" class="error-image" width="296" height="296">
-    
     <h1>Coming Soon-ish</h1>
     <h2>This page is currently being written</h2>
-    
-    <p class="error-lead">
-        Hassan is making a new manifesto. Again.
-    </p>
-    
+    <p class="error-lead">{{ content | strip_html | strip }}</p>
 </div>

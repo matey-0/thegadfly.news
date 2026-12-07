@@ -849,6 +849,47 @@ blockquote {
     color: var(--ink-soft);
 }
 
+/* 9b. Markdown document pages (no section wrappers) */
+.document-page > h2 {
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.35rem;
+}
+
+.document-page > h2:first-of-type {
+    margin-top: 0;
+}
+
+.document-page h3 {
+    color: var(--ink);
+    font-size: 1.4rem;
+    margin: 1.5rem 0 0.75rem;
+}
+
+.document-page p {
+    margin-bottom: 1rem;
+}
+
+.document-page ul,
+.document-page ol {
+    margin-left: clamp(1.25rem, 4vw, 2rem);
+    margin-bottom: 1rem;
+}
+
+.document-page li {
+    margin-bottom: 0.75rem;
+}
+
+.document-page ul ul,
+.document-page ol ol {
+    margin-top: 0.5rem;
+    margin-left: 1.5rem;
+}
+
+.document-page > :last-child {
+    margin-bottom: 2.5rem;
+}
+
 /* ----------------------------------------------------------
    10. Images
    ---------------------------------------------------------- */
