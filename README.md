@@ -1,6 +1,6 @@
 # The Gadfly Website
 
-<img width="2880" height="1714" alt="image" src="https://github.com/user-attachments/assets/3c7dd08f-5c5c-4995-8345-e0c5bfb6f49b" />  
+<img width="2880" height="home page image" src="https://github.com/user-attachments/assets/2588bf83-0529-4584-b904-37ebc76f378a" />  
 
 [Archived Site (Wayback Machine)](https://web.archive.org/web/20260000000000*/https://thegadfly.news/pages/thegadfly)  
 
