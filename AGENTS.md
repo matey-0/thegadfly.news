@@ -12,4 +12,5 @@ Satirical school newspaper. Jekyll static site on GitHub Pages (no custom plugin
 - Don't touch Buttondown, Web3Forms, or hCaptcha config and markup, or the consent pages' wording.
 - `_site/` is generated. Never edit it. Never touch `CNAME`.
 - The Backcast & Fuck are both hidden 'easteregg' pages—make sure that you never refer to them yourself. I have them in certain places around the site. Do not change those. They are referred to with silent-link CSS tags, don't change that either. 
-- All links must be green (as per the CSS)
+- All external links must be gadfly-green (as per the CSS). Unless otherwise specificed (e.g. in the footer) for readability or style reasons. In any case, there should never be any *unstyled* links anywhere.
+- When colour is used, it must be gadfly-green, no other colour. Black, white, cream, grey, etc aren't "colours" for the purposes of this rule.
