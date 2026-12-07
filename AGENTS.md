@@ -32,8 +32,9 @@ Satirical school newspaper. Jekyll static site on GitHub Pages (no custom plugin
 - When colour is used, it must be gadfly-green and no other colour. Black, white, cream, grey, etc. don't count as "colours" for this rule and are allowed; red, blue, purple, etc. are not. Other shades of green are allowed in special cases.
 
 ### Attribution
-- Whenever an AI agent writes copy, edits a page, or does similar work, it must add a comment in the form "Edits/Restructure/etc. done by MODEL NAME".
+- Whenever an AI agent writes copy it must add a comment in the form "Copy/Documentation/etc done by MODEL NAME".
 - This includes READMEs, instructions and internal documentation. Any copy written by AI **must** be tagged as such.
+- Whenever an AI agent makes _major_ changes to code or structure, it must also attribute itself and its role
 
 ## Design system (density & responsive)
 > By Inkling 2 Small, based on a redesign session
