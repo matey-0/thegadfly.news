@@ -773,7 +773,6 @@ main {
         clamp(1.5rem, 4vw, 4rem)
         clamp(1rem, 3vw, 3rem);
     background-color: var(--off-white);
-    border-top: 3px double var(--line);
     line-height: 1.8;
 }
 
@@ -791,7 +790,7 @@ main {
 
 .document-page p,
 .document-page li {
-    max-width: var(--measure);
+    max-width: 100%;
 }
 
 .document-meta {
@@ -809,7 +808,6 @@ main {
     font-size: clamp(1.35rem, 3vw, 1.85rem);
     margin-bottom: 1rem;
     padding-bottom: 0.35rem;
-    border-bottom: 1px solid var(--line);
 }
 
 .article-section h3 {
@@ -825,7 +823,7 @@ main {
 
 .article-section p,
 .article-section li {
-    max-width: var(--measure);
+    max-width: 100%;
 }
 
 .article-section ol,
