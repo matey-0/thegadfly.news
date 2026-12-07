@@ -18,5 +18,6 @@ Resources used:
 * Form - Web3Forms (free tier) 
 * Captcha - hCaptcha
 * AI tools used - OpenCode w/ models from OpenRouter, NVIDIA, OpenCode, and local models (like Ollama, FastFlowLM)
+    * Laguna XS 2.1; DeepSeek 4.1 Flash 1017; Qwen 4 35b a3b; Inkling 2 Small; Openrouter Free Models Router
 
 [![License: MIT]()](https://github.com/matey-0/thegadfly.news/blob/main/LICENSE)
