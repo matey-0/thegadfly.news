@@ -909,6 +909,15 @@ blockquote {
     text-decoration: none;
 }
 
+/* Plain body links (e.g. markdown pages) default to green */
+main a:not([class]) {
+    color: var(--gadfly-green);
+}
+
+main a:not([class]):hover {
+    color: var(--green-hover);
+}
+
 .text-link {
     color: var(--gadfly-green);
 }
@@ -980,10 +989,8 @@ blockquote {
    ---------------------------------------------------------- */
 footer {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem 2rem;
+    flex-direction: column;
+    gap: 0.6rem;
     padding:
         0.875rem
         max(var(--gutter), env(safe-area-inset-right, 0px))
@@ -992,6 +999,14 @@ footer {
     background-color: var(--dark-green);
     color: var(--mint-green);
     font-size: 0.85rem;
+}
+
+.footer-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 2rem;
 }
 
 .footer-copy {
@@ -1004,9 +1019,16 @@ footer {
 .footer-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 1.5rem;
+    align-items: center;
+    gap: 0.35rem 0.9rem;
     margin: 0;
     line-height: 1.4;
+}
+
+.footer-sep {
+    color: var(--mint-green);
+    opacity: 0.4;
+    user-select: none;
 }
 
 .footer-links a {
@@ -1025,7 +1047,6 @@ footer {
 .footer-jump {
     display: inline-flex;
     align-items: center;
-    gap: 0.15rem;
     margin: 0;
     padding: 0.35rem 0.7rem;
     background: transparent;
@@ -1041,29 +1062,63 @@ footer {
     transition: color var(--transition), border-color var(--transition), background-color var(--transition);
 }
 
-.footer-jump::before {
-    content: "";
-    width: 0.38em;
-    height: 0.38em;
-    margin-top: 0.14em;
-    border-left: 1.5px solid currentColor;
-    border-top: 1.5px solid currentColor;
-    transform: rotate(45deg);
-}
-
 .footer-jump:hover {
     color: var(--off-white);
     border-color: rgba(255, 255, 255, 0.55);
     background: rgba(255, 255, 255, 0.06);
 }
 
+/* Full index of pages, set small and quiet below the main bar */
+.footer-sitemap {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 0.6rem;
+}
+
+.footer-sitemap ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.78rem;
+}
+
+.footer-sitemap li {
+    display: flex;
+    align-items: baseline;
+}
+
+.footer-sitemap li:not(:last-child)::after {
+    content: "·";
+    margin: 0 0.6rem;
+    color: var(--mint-green);
+    opacity: 0.45;
+}
+
+.footer-sitemap a {
+    color: var(--mint-green);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.footer-sitemap a:hover {
+    color: var(--off-white);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
 @media (max-width: 600px) {
     footer {
-        flex-direction: column;
-        justify-content: center;
         text-align: center;
         gap: 0.5rem;
         padding-block: 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .footer-main {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.5rem;
     }
 
     .footer-links {

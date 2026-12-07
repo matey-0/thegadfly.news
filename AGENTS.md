@@ -11,4 +11,5 @@ Satirical school newspaper. Jekyll static site on GitHub Pages (no custom plugin
 - Don't change fonts (Cormorant Infant, Cormorant Garamond).
 - Don't touch Buttondown, Web3Forms, or hCaptcha config and markup, or the consent pages' wording.
 - `_site/` is generated. Never edit it. Never touch `CNAME`.
-
+- The Backcast & Fuck are both hidden 'easteregg' pages—make sure that you never refer to them yourself. I have them in certain places around the site. Do not change those. They are referred to with silent-link CSS tags, don't change that either. 
+- All links must be green (as per the CSS)
