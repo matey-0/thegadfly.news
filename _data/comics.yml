@@ -7,7 +7,7 @@
   comics:
     - file: /assets/comics/issue9.png
       title: "Generational Fall-Off"
-      artist: "Hassan Ahmed"
+      artist: "Amina Ahmed"
       width: 900
       height: 899
 
@@ -16,7 +16,7 @@
   comics:
     - file: /assets/comics/issue8.png
       title: "Liberty Desecrated"
-      artist: "Hassan Ahmed"
+      artist: "Amina Ahmed"
       width: 632
       height: 632
 
@@ -25,12 +25,12 @@
   comics:
     - file: /assets/comics/issue7-1.png
       title: "Space F(L)ight"
-      artist: "Hassan Ahmed"
+      artist: "Amina Ahmed"
       width: 900
       height: 900
     - file: /assets/comics/issue7-2.png
       title: "Frogs Desiring a King "
-      artist: "Hassan Ahmed"
+      artist: "Amina Ahmed"
       width: 900
       height: 900
 
@@ -39,12 +39,12 @@
   comics:
     - file: /assets/comics/issue6-1.png
       title: "Two Travellers & The Bear"
-      artist: "Hassan Ahmed"
+      artist: "Amina Ahmed"
       width: 901
       height: 900
     - file: /assets/comics/issue6-2.png
       title: "Kicked Out"
-      artist: "Hassan Ahmed"
+      artist: "Amina Ahmed"
       width: 901
       height: 900
 
@@ -53,12 +53,12 @@
   comics:
     - file: /assets/comics/issue5-1.png
       title: "Gerb’s Inn"
-      artist: "Hassan Ahmed"
+      artist: "Amina Ahmed"
       width: 776
       height: 696
     - file: /assets/comics/issue5-2.png
       title: "Farm of Animals"
-      artist: "Hassan Ahmed"
+      artist: "Amina Ahmed"
       width: 900
       height: 789
 
@@ -67,7 +67,7 @@
   comics:
     - file: /assets/comics/issue4.png
       title: "Important Figures"
-      artist: "Hassan Ahmed"
+      artist: "Amina Ahmed"
       width: 880
       height: 673
 
@@ -76,7 +76,7 @@
   comics:
     - file: /assets/comics/issue3.png
       title: "Funny Prank"
-      artist: "Hassan Ahmed"
+      artist: "Amina Ahmed"
       width: 951
       height: 865
 
@@ -85,7 +85,7 @@
   comics:
     - file: /assets/comics/issue2.png
       title: "Elizabeth's Revenge"
-      artist: "Hassan Ahmed"
+      artist: "Amina Ahmed"
       width: 953
       height: 954
 
