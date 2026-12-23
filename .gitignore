@@ -3,3 +3,11 @@
 *~
 _site/
 .jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+result
+result-*
+.direnv/
+.codex/
+.opencode/
+.impeccable/
