@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "human-guidelines": {
+      "commit": "a2faf6d045a9420a62b0f96a2758eb289135d013",
+      "computedHash": "18ed1aec244ff894655adf20e384e6b6a3051a4a40e6de35915d37f4ad11e584",
+      "skillPath": "SKILL.md",
+      "source": "heyimjames/human-guidelines",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
