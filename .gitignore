@@ -8,6 +8,5 @@ _site/
 result
 result-*
 .direnv/
-.codex/
 .opencode/
 .impeccable/
