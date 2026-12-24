@@ -21,13 +21,15 @@
     --c-mint:   var(--mint-green, #e1e7e3);
     --c-soft:   var(--ink-soft, #55554e);
 
-    --c-line:        rgba(11, 19, 12, 0.16);   /* hairline borders */
-    --c-line-strong: rgba(11, 19, 12, 0.3);
-    --c-wash:        rgba(9, 70, 29, 0.04);    /* faint green tint */
+    /* One quiet hairline for the sticky nav and lightbox controls.
+       The page carries no other rules: section heads and panels are
+       grouped by whitespace so the art leads instead of boxes. */
+    --c-line: rgba(11, 19, 12, 0.14);
 
     --c-radius-sm:   var(--radius-sm, 4px);
     --c-radius-md:   var(--radius-md, 4px);
     --c-transition:  var(--transition, 0.25s ease);
+    --c-ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
 
     --c-panel-w: 18rem;      /* ONE knob for comic size */
 
@@ -41,7 +43,7 @@
 
 /* ---------- 2. masthead hero ---------- */
 .comics .c-hero {
-    padding: clamp(1.25rem, 4vw, 1.75rem) var(--gutter, 1.5rem) 0.6rem;
+    padding: clamp(1.25rem, 4vw, 1.75rem) var(--gutter, 1.5rem) 0.35rem;
     text-align: center;
 }
 
@@ -64,50 +66,67 @@
 }
 
 /* ---------- 3. issue jump-nav (sticky contents line) ---------- */
+/* Links behave like quiet tabs: mint wash on hover, solid green for the
+   issue currently in view. The old dot separators and underline rules
+   are gone; spacing and the rounded hit areas do the grouping. */
 .comics .c-nav {
     position: sticky;
     top: 0;
     z-index: 50;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
-    align-items: baseline;
-    gap: 0.1rem 0.6rem;
+    align-items: center;
+    gap: 0.15rem;
     max-width: 100%;
     margin: 0;
-    padding: 0.55rem var(--gutter, 1.5rem);
-    border-bottom: 1.5px solid var(--c-line-strong);
+    padding: 0.4rem var(--gutter, 1.5rem);
+    border-bottom: 1px solid var(--c-line);
     background: var(--c-paper);
 }
 
 .comics .c-nav a {
-    padding: 0.35rem 0.15rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: var(--tap-target, 2.25rem);
+    padding: 0.3rem 0.7rem;
     color: var(--c-green);
     font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
-    font-size: 0.98rem;
+    font-size: 0.95rem;
     font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
     text-decoration: none;
-    border-bottom: 2px solid transparent;
-    transition: border-color var(--c-transition);
+    border-radius: var(--c-radius-sm);
+    transition: background-color var(--c-transition), color var(--c-transition);
 }
 
-.comics .c-nav a:hover,
+@media (hover: hover) {
+    .comics .c-nav a:hover {
+        background: var(--c-mint);
+    }
+}
+
+.comics .c-nav a[aria-current="location"] {
+    background: var(--c-green);
+    color: var(--c-paper);
+}
+
 .comics .c-nav a:focus-visible {
-    border-bottom-color: var(--c-green);
-    outline: none;
-}
-
-.comics .c-nav-sep {
-    color: var(--c-soft);
-    user-select: none;
+    outline: 2px solid var(--c-green);
+    outline-offset: 2px;
 }
 
 /* ---------- 4. issue sections ---------- */
+/* No rule under the head: whitespace above each issue and the pairing
+   of green title with italic date carry the hierarchy on their own. */
 .comics .c-issue {
     max-width: 75rem;
     margin: 0 auto;
-    padding: clamp(1.1rem, 3vw, 1.5rem) var(--gutter, 1.5rem) 0;
-    scroll-margin-top: 3.5rem;
+    padding: clamp(1.75rem, 4vw, 2.5rem) var(--gutter, 1.5rem) 0;
+    scroll-margin-top: 4rem;
 }
 
 .comics .c-issue-head {
@@ -115,10 +134,8 @@
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.4rem 1.5rem;
-    border-bottom: 1px solid var(--c-line-strong);
-    padding-bottom: 0.55rem;
-    margin-bottom: 1.1rem;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: 1rem;
 }
 
 .comics .c-issue-head h2 {
@@ -139,30 +156,40 @@
 /* ---------- 5. comic panels ---------- */
 /* Same width for every panel; height follows the artwork.
    Rows are centred and top-aligned, so a tall comic next to
-   a wide one still reads cleanly. Nothing is cropped. */
+   a wide one still reads cleanly. Nothing is cropped.
+
+   The white mat replaces the old double border (panel border +
+   image border): the frame is transparent at rest so nothing draws
+   boxes around the art — only a faint white print margin — and
+   sage appears on hover/focus. */
 .comics .c-grid {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: center;
-    gap: clamp(1rem, 3vw, 1.5rem);
+    gap: clamp(1.25rem, 3vw, 1.75rem) clamp(1rem, 3vw, 1.5rem);
 }
 
 .comics .c-panel {
     width: min(100%, var(--c-panel-w));
     margin: 0;                               /* figure default */
     background: #fff;
-    border: 1.5px solid var(--c-line);
+    border: 1px solid transparent;
     border-radius: var(--c-radius-md);
     padding: 8px 8px 10px;                   /* slim white mat */
     transition: border-color var(--c-transition),
-                transform var(--c-transition),
-                box-shadow var(--c-transition);
+                transform 0.3s var(--c-ease-out),
+                box-shadow 0.3s var(--c-ease-out);
 }
 
-.comics .c-panel:hover,
 .comics .c-panel:focus-within {
     border-color: var(--c-sage);
+}
+
+@media (hover: hover) {
+    .comics .c-panel:hover {
+        border-color: var(--c-sage);
+    }
 }
 
 .comics .c-panel-link {
@@ -173,7 +200,7 @@
 }
 
 .comics .c-panel-link:focus-visible {
-    outline: 2px solid var(--c-sage);
+    outline: 2px solid var(--c-green);
     outline-offset: 3px;
 }
 
@@ -181,16 +208,15 @@
     display: block;
     width: 100%;
     height: auto;                            /* natural ratio, no cropping */
-    border: 1px solid rgba(11, 19, 12, 0.1);
     border-radius: var(--c-radius-sm);
     background: var(--c-mint);               /* placeholder while loading */
 }
 
 .comics .c-caption {
-    margin: 0.5rem 0.2rem 0.1rem;
+    margin: 0.65rem 0.15rem 0.05rem;
     color: var(--c-soft);
     font-size: 0.95rem;
-    line-height: 1.35;
+    line-height: 1.4;
     text-align: center;
 }
 
@@ -223,8 +249,8 @@
     }
 }
 
-/* Hover lift — only when the user is fine with motion */
-@media (prefers-reduced-motion: no-preference) {
+/* Hover lift — only where a real pointer can hover and motion is allowed */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .comics .c-panel:hover {
         transform: translateY(-3px);
         box-shadow: 0 12px 28px rgba(11, 19, 12, 0.18);
@@ -240,15 +266,17 @@
 }
 
 /* ---------- 6. lightbox ---------- */
+/* Hidden via opacity/visibility (and inert in markup) so opening and
+   closing can ease instead of snapping in and out of display: none. */
 .comics .c-lightbox {
     position: fixed;
     inset: 0;
     z-index: 2000;
-    display: none;
+    display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: clamp(0.6rem, 2vw, 0.9rem);
+    gap: clamp(0.6rem, 2vw, 0.85rem);
     padding:
         calc(1rem + env(safe-area-inset-top, 0px))
         calc(1rem + env(safe-area-inset-right, 0px))
@@ -256,26 +284,45 @@
         calc(1rem + env(safe-area-inset-left, 0px));
     background: var(--c-paper);
     overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.22s ease,
+        visibility 0s linear 0.22s;
 }
 
 .comics .c-lightbox.open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+        opacity 0.22s ease,
+        visibility 0s linear 0s;
 }
 
 .comics .c-lightbox img {
+    display: block;
     width: auto;
     height: auto;                            /* whatever shape it is, show it all */
     max-width: min(88vw, 900px);
-    max-height: 76vh;
-    max-height: 76dvh;
-    border: 1.5px solid var(--c-line-strong);
+    max-height: 72vh;
+    max-height: 72dvh;
+    border: 1px solid var(--c-line);
     border-radius: var(--c-radius-md);
     background: #fff;
+    transform: scale(0.985);
+    transition: transform 0.32s var(--c-ease-out);
+}
+
+.comics .c-lightbox.open img {
+    transform: none;
 }
 
 .comics .c-lb-caption {
     max-width: 60ch;
     margin: 0;
+    padding: 0 0.25rem;
     color: var(--c-soft);
     font-style: italic;
     text-align: center;
@@ -287,53 +334,86 @@
     font-style: normal;
 }
 
+/* Prev / counter / next now sit together under the caption, so the
+   viewer reads as one centred object instead of buttons floating at
+   the four corners of the viewport. */
+.comics .c-lb-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.75rem, 3vw, 1.25rem);
+    margin-top: 0.15rem;
+}
+
 .comics .c-lb-count {
+    min-width: 4.5rem;
     color: var(--c-soft);
     font-size: 0.85rem;
     letter-spacing: 0.12em;
     font-variant-numeric: tabular-nums;
+    text-align: center;
 }
 
 .comics .c-lb-btn {
-    position: absolute;
-    top: 50%;
-    translate: 0 -50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 48px;
     height: 48px;
-    border: 1.5px solid var(--c-line-strong);
+    padding: 0;
+    border: 1px solid var(--c-line);
     border-radius: 50%;
-    background: rgba(255, 253, 244, 0.9);
+    background: transparent;
     color: var(--c-green);
-    font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
-    font-size: 1.6rem;
-    line-height: 1;
     cursor: pointer;
     transition:
         border-color var(--c-transition),
-        background-color var(--c-transition);
+        background-color var(--c-transition),
+        color var(--c-transition),
+        transform 0.15s ease;
 }
 
-.comics .c-lb-btn:hover {
-    border-color: var(--c-sage);
-    background: var(--c-mint);
+/* Authored stroke icons in one weight; the old text glyphs rendered at
+   different sizes/weights across platforms. */
+.comics .c-lb-icon {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+    .comics .c-lb-btn:hover {
+        border-color: var(--c-sage);
+        background: var(--c-mint);
+    }
+}
+
+.comics .c-lb-btn:active {
+    transform: scale(0.94);
 }
 
 .comics .c-lb-btn:focus-visible {
-    border-color: var(--c-sage);
+    border-color: var(--c-green);
     background: var(--c-mint);
-    outline: 2px solid var(--c-sage);
+    outline: 2px solid var(--c-green);
     outline-offset: 2px;
 }
 
-.comics .c-lb-prev  { left: 1rem; }
-.comics .c-lb-next  { right: 1rem; }
-.comics .c-lb-close { top: 1rem; right: 1rem; translate: 0 0; }
+.comics .c-lb-close {
+    position: absolute;
+    top: calc(1rem + env(safe-area-inset-top, 0px));
+    right: calc(1rem + env(safe-area-inset-right, 0px));
+}
 
 /* ---------- 7. small screens ---------- */
 @media (max-width: 767px) {
     /* single scrollable row instead of a tall wrapped sticky block */
     .comics .c-nav {
-        flex-wrap: nowrap;
         justify-content: flex-start;
         overflow-x: auto;
         overscroll-behavior-x: contain;
@@ -344,39 +424,22 @@
     .comics .c-nav::-webkit-scrollbar {
         display: none;
     }
-
-    .comics .c-nav a,
-    .comics .c-nav-sep {
-        flex: 0 0 auto;
-        white-space: nowrap;
-    }
 }
 
 @media (max-width: 600px) {
-    .comics .c-lightbox {
-        padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
-    }
-
     .comics .c-lightbox img {
         max-height: 60vh;
         max-height: 60dvh;
     }
 
     .comics .c-lb-btn {
-        top: auto;
-        bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-        translate: 0 0;
         width: 44px;
         height: 44px;
     }
 
-    .comics .c-lb-prev { left: calc(1rem + env(safe-area-inset-left, 0px)); }
-    .comics .c-lb-next { right: calc(1rem + env(safe-area-inset-right, 0px)); }
-
     .comics .c-lb-close {
         top: calc(0.75rem + env(safe-area-inset-top, 0px));
         right: calc(0.75rem + env(safe-area-inset-right, 0px));
-        bottom: auto;
     }
 }
 
@@ -388,7 +451,17 @@
 @media (prefers-reduced-motion: reduce) {
     .comics .c-panel,
     .comics .c-nav a,
-    .comics .c-lb-btn {
+    .comics .c-lb-btn,
+    .comics .c-lightbox,
+    .comics .c-lightbox img {
         transition: none;
+    }
+
+    .comics .c-lightbox img {
+        transform: none;
+    }
+
+    .comics .c-lb-btn:active {
+        transform: none;
     }
 }

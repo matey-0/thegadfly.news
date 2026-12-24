@@ -73,7 +73,7 @@
     border-top: none;
 }
 
-.extras .x-doc h3 {
+.extras .x-doc h2 {
     margin: 0 0 0.3rem;
     color: var(--x-green);
     font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
@@ -269,3 +269,4 @@
         transition-duration: 0.01ms !important;
     }
 }
+

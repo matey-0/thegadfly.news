@@ -5,6 +5,8 @@ title: Comics
 
 <link rel="stylesheet" href="{{ '/css/comics.css' | relative_url }}">
 
+<!-- Comics page polish (jump-nav, panels, lightbox and motion) done by DeepSeek V4.1 Flash 1214 Free -->
+
 <div class="comics" id="comics">
 
     <section class="c-hero">
@@ -16,7 +18,7 @@ title: Comics
     {% assign issues = site.data.comics %}
 
     <nav class="c-nav" aria-label="Jump to issue">
-        {% for entry in issues %}<a href="#{{ entry.issue | slugify }}">{{ entry.issue }}</a>{% unless forloop.last %}<span class="c-nav-sep" aria-hidden="true">·</span>{% endunless %}{% endfor %}
+        {% for entry in issues %}<a href="#{{ entry.issue | slugify }}"{% if forloop.first %} aria-current="location"{% endif %}>{{ entry.issue }}</a>{% endfor %}
     </nav>
 
     {% for entry in issues %}
@@ -39,14 +41,21 @@ title: Comics
     <p class="c-empty">No comics yet. The artists are, presumably, on deadline.</p>
     {% endif %}
 
-    <!-- lightbox -->
-    <div class="c-lightbox" id="c-lightbox" role="dialog" aria-modal="true" aria-label="Comic viewer" hidden>
-        <button class="c-lb-btn c-lb-close" id="c-lb-close" aria-label="Close viewer">×</button>
-        <button class="c-lb-btn c-lb-prev"  id="c-lb-prev"  aria-label="Previous comic">‹</button>
-        <img id="c-lb-img" src="" alt="">
+    <!-- lightbox: kept in the DOM but hidden and inert until opened by js/comics.js -->
+    <div class="c-lightbox" id="c-lightbox" role="dialog" aria-modal="true" aria-label="Comic viewer" aria-hidden="true" inert>
+        <button class="c-lb-btn c-lb-close" id="c-lb-close" type="button" aria-label="Close viewer">
+            <svg class="c-lb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
         <p class="c-lb-caption" id="c-lb-caption" aria-live="polite"></p>
-        <span class="c-lb-count" id="c-lb-count" aria-hidden="true"></span>
-        <button class="c-lb-btn c-lb-next"  id="c-lb-next"  aria-label="Next comic">›</button>
+        <div class="c-lb-controls">
+            <button class="c-lb-btn c-lb-prev" id="c-lb-prev" type="button" aria-label="Previous comic">
+                <svg class="c-lb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <span class="c-lb-count" id="c-lb-count" aria-hidden="true"></span>
+            <button class="c-lb-btn c-lb-next" id="c-lb-next" type="button" aria-label="Next comic">
+                <svg class="c-lb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+        </div>
     </div>
 
 </div>

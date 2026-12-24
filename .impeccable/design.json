@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-24T20:12:50Z",
+  "generatedAt": "2026-12-24T21:02:31Z",
   "title": "Design System: The Gadfly",
-  "attribution": "Documentation done by DeepSeek V4.1 Flash 1214 Free",
+  "attribution": "Documentation, polish pass, and reading-width revision done by DeepSeek V4.1 Flash 1214 Free",
   "extensions": {
     "colorMeta": {
       "gadfly-green": {
@@ -173,16 +173,16 @@
       "ink-faint": {
         "role": "neutral",
         "displayName": "Ink Faint",
-        "canonical": "#77776e",
+        "canonical": "#74746b",
         "tonalRamp": [
-          "#0b0b09",
-          "#252521",
-          "#42423b",
-          "#626259",
-          "#83837a",
-          "#a6a69d",
-          "#c9cac3",
-          "#efefeb"
+          "#080806",
+          "#22221e",
+          "#3f3f38",
+          "#5f5f56",
+          "#808077",
+          "#a3a39a",
+          "#c6c7c0",
+          "#ecece8"
         ]
       },
       "line": {
@@ -203,16 +203,16 @@
       "sitemap-grey": {
         "role": "neutral",
         "displayName": "Sitemap Grey",
-        "canonical": "#6d7670",
+        "canonical": "#768079",
         "tonalRamp": [
-          "#0a0c0a",
-          "#222623",
-          "#3d443f",
-          "#5b645e",
-          "#7c857f",
-          "#9fa7a2",
-          "#c5cbc7",
-          "#ecefed"
+          "#131613",
+          "#2b302c",
+          "#464e48",
+          "#646e67",
+          "#858f88",
+          "#a8b1ab",
+          "#ced5d0",
+          "#f5f9f6"
         ]
       }
     },
@@ -385,14 +385,14 @@
       "refersTo": "input",
       "description": "Email capture field in the mint newsletter band: off-white field, 1.5px gadfly-green border, 4px radius, 16px floor for iOS.",
       "html": "<div class=\"ds-newsletter\">\n  <input class=\"ds-email-input\" type=\"email\" placeholder=\"Enter your email\" aria-label=\"Email\">\n</div>",
-      "css": ".ds-newsletter {\n  background: #e1e7e3;\n  border-top: 1px solid #cfcdc2;\n  padding: 1.5rem 1.75rem;\n}\n.ds-email-input {\n  display: block;\n  width: 100%;\n  min-height: 2.25rem;\n  padding: 0.5rem 0.75rem;\n  background-color: #fffdf4;\n  color: #2b2b26;\n  border: 1.5px solid #09461d;\n  border-radius: 4px;\n  font-family: 'Cormorant Infant', Georgia, serif;\n  font-size: max(1rem, 16px);\n  transition: border-color 0.25s ease;\n}\n.ds-email-input::placeholder { color: #77776e; opacity: 1; }\n.ds-email-input:hover { border-color: #09461d; }\n.ds-email-input:focus { outline: none; border-color: #09461d; }\n.ds-email-input:focus-visible { outline: 2px solid #09461d; outline-offset: 2px; }\n.ds-email-input:active { border-color: #09461d; }"
+      "css": ".ds-newsletter {\n  background: #e1e7e3;\n  border-top: 1px solid #cfcdc2;\n  padding: 1.5rem 1.75rem;\n}\n.ds-email-input {\n  display: block;\n  width: 100%;\n  min-height: 2.25rem;\n  padding: 0.5rem 0.75rem;\n  background-color: #fffdf4;\n  color: #2b2b26;\n  caret-color: #09461d;\n  border: 1.5px solid #09461d;\n  border-radius: 4px;\n  font-family: 'Cormorant Infant', Georgia, serif;\n  font-size: max(1rem, 16px);\n  transition: border-color 0.25s ease;\n}\n.ds-email-input::placeholder { color: #74746b; opacity: 1; }\n.ds-email-input:hover { border-color: #09461d; }\n.ds-email-input:focus { border-color: #09461d; }\n.ds-email-input:focus-visible { outline: 2px solid #09461d; outline-offset: 2px; }\n.ds-email-input:active { border-color: #09461d; }"
     },
     {
       "name": "Consent Circle Option",
       "kind": "custom",
       "description": "Consent form circle-able option: paper card with 1.5px line border; checked state uses Gadfly red border, tint, and filled marker.",
       "html": "<div class=\"ds-circle-options\">\n  <label class=\"ds-circle-option\">\n    <input class=\"ds-circle-radio\" type=\"radio\" name=\"ds-media\" checked>\n    <span class=\"ds-circle-label\">Article</span>\n  </label>\n  <label class=\"ds-circle-option\">\n    <input class=\"ds-circle-radio\" type=\"radio\" name=\"ds-media\">\n    <span class=\"ds-circle-label\">Photograph</span>\n  </label>\n</div>",
-      "css": ".ds-circle-options {\n  display: flex;\n  flex-direction: column;\n  gap: 0.75rem;\n  margin: 1.25rem 0;\n}\n.ds-circle-option {\n  position: relative;\n  display: flex;\n  align-items: flex-start;\n  gap: 0.75rem;\n  min-height: 2.25rem;\n  padding: 0.6rem 0.9rem;\n  border: 1.5px solid #cfcdc2;\n  border-radius: 4px;\n  background: #fffdf4;\n  color: #2b2b26;\n  font-family: 'Cormorant Infant', Georgia, serif;\n  cursor: pointer;\n  user-select: none;\n  transition: border-color 0.25s ease, background-color 0.25s ease;\n}\n.ds-circle-option:hover { border-color: #77776e; background: #e1e7e3; }\n.ds-circle-option:active { border-color: #9e2b25; }\n.ds-circle-option:focus-within { outline: 2px solid #09461d; outline-offset: 2px; }\n.ds-circle-radio { position: absolute; opacity: 0; width: 0; height: 0; }\n.ds-circle-label::before {\n  content: '○';\n  display: inline-block;\n  font-size: 1.3rem;\n  line-height: 1;\n  margin-right: 0.5rem;\n  color: #77776e;\n  vertical-align: middle;\n  transition: color 0.25s ease;\n}\n.ds-circle-radio:checked + .ds-circle-label::before { content: '◉'; color: #9e2b25; }\n.ds-circle-radio:checked ~ .ds-circle-label { font-weight: 600; }\n.ds-circle-option:has(.ds-circle-radio:checked) { border-color: #9e2b25; background: #fdf4f3; }"
+      "css": ".ds-circle-options {\n  display: flex;\n  flex-direction: column;\n  gap: 0.75rem;\n  margin: 1.25rem 0;\n}\n.ds-circle-option {\n  position: relative;\n  display: flex;\n  align-items: flex-start;\n  gap: 0.75rem;\n  min-height: 2.25rem;\n  padding: 0.6rem 0.9rem;\n  border: 1.5px solid #cfcdc2;\n  border-radius: 4px;\n  background: #fffdf4;\n  color: #2b2b26;\n  font-family: 'Cormorant Infant', Georgia, serif;\n  cursor: pointer;\n  user-select: none;\n  transition: border-color 0.25s ease, background-color 0.25s ease;\n}\n.ds-circle-option:hover { border-color: #74746b; background: #e1e7e3; }\n.ds-circle-option:active { border-color: #9e2b25; }\n.ds-circle-option:has(.ds-circle-radio:focus-visible) { outline: 2px solid #09461d; outline-offset: 2px; }\n.ds-circle-radio { position: absolute; opacity: 0; width: 0; height: 0; }\n.ds-circle-label::before {\n  content: '○';\n  display: inline-block;\n  font-size: 1.3rem;\n  line-height: 1;\n  margin-right: 0.5rem;\n  color: #74746b;\n  vertical-align: middle;\n  transition: color 0.25s ease;\n}\n.ds-circle-radio:checked + .ds-circle-label::before { content: '◉'; color: #9e2b25; }\n.ds-circle-radio:checked ~ .ds-circle-label { font-weight: 600; }\n.ds-circle-option:has(.ds-circle-radio:checked) { border-color: #9e2b25; background: #fdf4f3; }"
     },
     {
       "name": "Author Card",
@@ -440,7 +440,7 @@
       },
       {
         "name": "The Dark-Footer Recede Rule",
-        "body": "The footer sitemap is deliberately dimmed to #6d7670 (not mint-green) so it recedes into dark-green; hover returns links to off-white with an underline. Footer external links are off-white as a documented readability exception to the green-external-link rule.",
+        "body": "The footer sitemap is deliberately dimmed to #768079 (not mint-green) so it recedes into dark-green while remaining AA-readable; hover returns links to off-white with an underline. Footer external links are off-white as a documented readability exception to the green-external-link rule.",
         "section": "colors"
       },
       {
@@ -465,7 +465,7 @@
       },
       {
         "name": "The Token-Knob Rule",
-        "body": "Density lives in the `:root` tokens (`--container-max`, `--document-max`, `--gutter`, `--section-pad-block`, `--tap-target`, `--logo-height`, `--author-image-size`, `--hero-image-size`, `--mascot-size`) and `--c-panel-w` for comic size. Change tokens, not one-off `clamp()` values scattered through components.",
+        "body": "Density lives in the `:root` tokens (`--container-max`, `--document-max`, `--gutter`, `--section-pad-block`, `--tap-target`, `--logo-height`, `--author-gap`, `--author-image-size`, `--hero-image-size`, `--mascot-size`) and `--c-panel-w` for comic size. Change tokens, not one-off `clamp()` values scattered through components.",
         "section": "layout"
       },
       {
@@ -494,13 +494,13 @@
       "**Do** use gadfly-green (#09461d) for headings, primary buttons, body links, focus outlines, and editorial accents; use green-hover (#0a5523) for hover on primary actions and links.",
       "**Do** set reading surfaces on off-white (#fffdf4) with ink (#2b2b26) body text and ink-soft (#55554e) for secondary copy; use mint-green (#e1e7e3) for the newsletter band, secondary hovers, and loading placeholders.",
       "**Do** frame the cream sheet with a gadfly-green masthead and dark-green footer; separate content with whitespace and 1px/1.5px hairlines rather than cards or shadows.",
-      "**Do** keep desktop compact by editing the `:root` tokens (`--container-max` 68rem, `--document-max` 52rem, `--gutter`, `--section-pad-block`, `--tap-target` 2.25rem, `--logo-height`, image-size tokens) and `--c-panel-w` (18rem) for comics, not one-off clamps.",
+      "**Do** keep desktop compact by editing the `:root` tokens (`--container-max` 68rem, `--document-max` 52rem, `--gutter`, `--section-pad-block`, `--tap-target` 2.25rem, `--logo-height`, `--author-gap`, image-size tokens) and `--c-panel-w` (18rem) for comics, not one-off clamps.",
       "**Do** restore roomier touch and narrow-screen values only in `@media (max-width: 767px), (pointer: coarse)` (2.75rem tap targets, wider gutters, 1.5rem section padding, larger wordmark) and the min-width blocks in §14 of `css/style.css`; keep the `(min-width: 1024px) and (pointer: fine)` inline-nav query in sync with `js/main.js`.",
       "**Do** use 4px radii on buttons, inputs, cards, photos, and comic panels; reserve full circles for 48px lightbox controls (44px at ≤600px).",
       "**Do** keep every comic panel uncropped at `height: auto`, sharing `--c-panel-w`; lead issue panels are 30rem, the first panel of ordinary issues is 22rem at ≥64rem, and panels go 100% at ≤480px.",
       "**Do** keep the comics jump-nav on one line and horizontally scrollable on small screens, and preserve the lightbox grammar: paper overlay, 48px circular controls, 2px focus outlines, Escape/arrow keys, body scroll lock, and focus return.",
       "**Do** preserve `width`/`height` attributes on images, the wordmark's `translateY(0.3rem)` optical nudge, the `.author-group-photo` spacing wrapper, and `env(safe-area-inset-*)` padding on header, footer, newsletter, and lightboxes.",
-      "**Do** keep external links in main content gadfly-green; footer links stay off-white/mint and the footer sitemap stays #6d7670 as documented readability exceptions."
+      "**Do** keep external links in main content gadfly-green; footer links stay off-white/mint and the footer sitemap stays #768079 as documented readability exceptions."
     ],
     "donts": [
       "**Don't** introduce red, blue, purple, or any non-green colour; other greens (sage #5d8a6b, mint #e1e7e3, dark-green #0b130c) are allowed, and Gadfly red (#9e2b25, #7c211c, #fdf4f3) stays quarantined to the consent form's selected options and submit button.",
@@ -518,6 +518,7 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "45f1e6e0b3fcd836a1616be95871dfb390eeb44a2471acaf99ef8701e2b7157b"
+    "digest": "8f94694ed39375c6d3b4f47be7d4c232de42f441df1262cf712dbb0083a11bde"
   }
 }
+

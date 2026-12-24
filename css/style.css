@@ -57,7 +57,7 @@
     --mint-green: #e1e7e3;
     --ink: #2b2b26;
     --ink-soft: #55554e;
-    --ink-faint: #77776e;
+    --ink-faint: #74746b;
     --line: #cfcdc2;
     --accent-red: #9e2b25;      /* the Gadfly red, softened */
     --accent-red-dark: #7c211c;
@@ -83,6 +83,7 @@
     --section-pad: var(--section-pad-block) var(--gutter);
     --tap-target: 2.25rem;
     --logo-height: clamp(2.75rem, 3.7vw, 3.4rem);
+    --author-gap: clamp(0.625rem, 1.75vw, 1.125rem);
     --author-image-size: clamp(5.5rem, 14vw, 7rem);
     --hero-image-size: clamp(5rem, 16vw, 7.5rem);
     --mascot-size: 5rem;
@@ -103,10 +104,18 @@
 html {
     height: 100%;
     background-color: var(--dark-green);
+    scrollbar-color: var(--gadfly-green) var(--off-white);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     visibility: visible !important;
     opacity: 1 !important;
+}
+
+/* Selection uses the mint tone so it stays visible on both the cream
+   reading sheet and the green header/footer chrome. */
+::selection {
+    background-color: var(--mint-green);
+    color: var(--dark-green);
 }
 
 body {
@@ -143,6 +152,13 @@ h1, h2, h3, h4 {
     font-weight: 600;
     line-height: 1.25;
     color: var(--gadfly-green);
+    /* Keep multi-line headings evenly shaped. */
+    text-wrap: balance;
+}
+
+/* Let paragraphs and list items avoid lonely last-line stragglers. */
+p, li, blockquote {
+    text-wrap: pretty;
 }
 
 input, textarea, select, button {
@@ -154,6 +170,7 @@ input, textarea, select, button {
 input, textarea {
     background-color: var(--off-white);
     color: var(--ink);
+    caret-color: var(--gadfly-green);
 }
 
 ::placeholder {
@@ -395,14 +412,6 @@ main {
     margin-bottom: 1rem;
 }
 
-/* Text elements fill the centered container — no separate max-width */
-.content-section > p,
-.content-section > .timeline-item,
-.content-section > .faq-item {
-    max-width: none;
-    width: 100%;
-}
-
 .content-section p:last-child {
     margin-bottom: 0;
 }
@@ -489,7 +498,7 @@ main {
 .author-card {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: clamp(0.625rem, 1.75vw, 1.125rem);
+    gap: var(--author-gap);
     align-items: start;
     padding: 0.875rem 0;
     border-top: 1px solid var(--line);
@@ -518,6 +527,13 @@ main {
 
 .author-info p {
     margin: 0;
+}
+
+/* Author names are quiet links; underline on hover gives them a clear
+   affordance without adding colour or decoration. */
+.author-info h2 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
 }
 
 .author-role {
@@ -619,9 +635,10 @@ main {
     font-style: italic;
 }
 
+/* Keep the coming-soon card muted through ink tones rather than a parent
+   opacity stack, which would drop its title and date below AA contrast. */
 .issue-card.coming-soon {
     cursor: default;
-    opacity: 0.7;
 }
 
 .issue-card.coming-soon:hover {
@@ -692,7 +709,6 @@ main {
 .contact-form textarea:focus,
 .newsletter-signup input[type="email"]:focus,
 .embeddable-buttondown-form input[type="email"]:focus {
-    outline: none;
     border-color: var(--gadfly-green);
 }
 
@@ -719,6 +735,7 @@ main {
 
 .contact-method a:hover {
     text-decoration: underline;
+    text-underline-offset: 0.16em;
 }
 
 /* Newsletter */
@@ -767,7 +784,7 @@ main {
     margin: clamp(0.75rem, 2vw, 1.5rem) auto;
     padding:
         clamp(1.25rem, 2.5vw, 2rem)
-        clamp(0.75rem, 2vw, 2rem);
+        var(--gutter);
     background-color: var(--off-white);
     line-height: 1.65;
 }
@@ -1093,15 +1110,16 @@ footer {
 .footer-sitemap li:not(:last-child)::after {
     content: "·";
     margin: 0 0.6rem;
-    color: #6d7670;
+    color: #768079;
 }
 
 /* Darker grey than mint so the index recedes into the dark-green
-   footer background (human request: keep it subtle). Hover keeps the
-   off-white/bright treatment so the links stay discoverable.
+   footer background (human request: keep it subtle), while #768079
+   still clears 4.5:1 contrast on #0b130c. Hover keeps the off-white/
+   bright treatment so the links stay discoverable.
    Sitemap text dimming done by Qwen 3.6 (Q35B-P) */
 .footer-sitemap a {
-    color: #6d7670;
+    color: #768079;
     text-decoration: none;
     transition: color var(--transition);
 }
@@ -1212,6 +1230,13 @@ footer {
 .circle-option:hover {
     border-color: var(--ink-faint);
     background: var(--mint-green);
+}
+
+/* The native radio is visually hidden, so its focus ring must sit on the
+   visible option card instead of the zero-sized input. */
+.circle-option:has(input:focus-visible) {
+    outline: 2px solid var(--gadfly-green);
+    outline-offset: 2px;
 }
 
 .circle-option input[type="radio"] {
@@ -1400,3 +1425,4 @@ footer {
         transition-duration: 0.01ms !important;
     }
 }
+

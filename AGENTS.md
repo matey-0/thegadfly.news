@@ -1,4 +1,4 @@
-<!-- Restructure and copyedit done by Claude Sonnet 5.5. Rule content is unchanged from the human-written original; only grouping, wording and typos were touched. -->
+<!-- Restructure and copyedit done by Claude Sonnet 5.5. Rule content is unchanged from the human-written original; only grouping, wording and typos were touched. Reading-column token references updated by DeepSeek V4.1 Flash 1214 Free. -->
 
 # thegadfly.news
 
@@ -43,7 +43,7 @@ Satirical school newspaper. Jekyll static site on GitHub Pages (no custom plugin
 The site is slim on desktop and roomier on small screens and touch. Desktop is the primary target; small screens are the accommodation, not the other way round. When in doubt, make it smaller and tighter, then check the phone case.
 
 ### Tokens
-- Density lives in the `:root` tokens in `css/style.css`: `--container-max` (68rem), `--document-max` (52rem), `--gutter`, `--section-pad-block`, `--tap-target`, `--logo-height`, `--author-image-size`, `--hero-image-size`, `--mascot-size`.
+- Density lives in the `:root` tokens in `css/style.css`: `--container-max` (68rem), `--document-max` (52rem), `--measure` (68ch), `--gutter`, `--section-pad-block`, `--tap-target`, `--logo-height`, `--author-gap`, `--author-image-size`, `--hero-image-size`, `--mascot-size`.
 - Change tokens, not one-off `clamp()` values scattered through components.
 - Comics panel size is one knob: `--c-panel-w` in `css/comics.css`.
 
@@ -63,10 +63,11 @@ The site is slim on desktop and roomier on small screens and touch. Desktop is t
 ### Layout
 - Hairlines only, used sparingly. No double rules and no stripes per section. Group with whitespace, not lines.
 - Sticky sub-navs are one line and horizontally scrollable on small screens, never a tall wrapped sticky block.
-- Author bios: photo size comes from `--author-image-size`; the bio/photo gap comes from the `.author-card` grid gap. The group photo's wrapper needs `.author-group-photo` for spacing to apply.
+- Author bios: photo size comes from `--author-image-size`; the bio/photo gap comes from `--author-gap` on the `.author-card` grid gap. The group photo's wrapper needs `.author-group-photo` for spacing to apply.
 - The wordmark image carries a small `translateY` optical nudge because it sits high in its viewBox. Don't compensate with header padding instead.
 - Images keep their `width`/`height` attributes.
 
 ### Checks
 - After CSS changes, `jekyll build` must pass. Eyeball ~380px, ~768px and ≥1024px widths, plus a coarse-pointer check if tap targets moved.
 - `nix develop -c <cmd>` does **not** run the command, because the flake hook `exec`s fish. Run commands inside the shell instead.
+
