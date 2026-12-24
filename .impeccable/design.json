@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T20:12:50Z",
+  "title": "Design System: The Gadfly",
+  "attribution": "Documentation done by DeepSeek V4.1 Flash 1214 Free",
+  "extensions": {
+    "colorMeta": {
+      "gadfly-green": {
+        "role": "primary",
+        "displayName": "Gadfly Green",
+        "canonical": "#09461d",
+        "tonalRamp": [
+          "#030f05",
+          "#0d2d15",
+          "#1f4d2a",
+          "#396f44",
+          "#5a9165",
+          "#83b38a",
+          "#b0d4b5",
+          "#e1f5e3"
+        ]
+      },
+      "green-hover": {
+        "role": "primary",
+        "displayName": "Green Hover",
+        "canonical": "#0a5523",
+        "tonalRamp": [
+          "#010f04",
+          "#062e11",
+          "#164f25",
+          "#2f713e",
+          "#52945f",
+          "#7cb585",
+          "#acd6b1",
+          "#def6e1"
+        ]
+      },
+      "dark-green": {
+        "role": "primary",
+        "displayName": "Dark Green",
+        "canonical": "#0b130c",
+        "tonalRamp": [
+          "#090c0a",
+          "#212722",
+          "#3c443d",
+          "#5a645b",
+          "#7b867c",
+          "#9fa89f",
+          "#c4cbc5",
+          "#ecf0ec"
+        ]
+      },
+      "mint-green": {
+        "role": "secondary",
+        "displayName": "Mint Green",
+        "canonical": "#e1e7e3",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#232624",
+          "#3f4340",
+          "#5e635f",
+          "#7e8480",
+          "#a2a6a3",
+          "#c6cac8",
+          "#edefee"
+        ]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Sage",
+        "canonical": "#5d8a6b",
+        "tonalRamp": [
+          "#040e07",
+          "#122b1b",
+          "#274b33",
+          "#416d4f",
+          "#628e70",
+          "#89b094",
+          "#b4d2bc",
+          "#e3f4e7"
+        ]
+      },
+      "accent-red": {
+        "role": "tertiary",
+        "displayName": "Gadfly Red",
+        "canonical": "#9e2b25",
+        "tonalRamp": [
+          "#1d0201",
+          "#490807",
+          "#781916",
+          "#a5352d",
+          "#cc594e",
+          "#ec8377",
+          "#ffb3a9",
+          "#ffe9e5"
+        ]
+      },
+      "accent-red-dark": {
+        "role": "tertiary",
+        "displayName": "Gadfly Red Dark",
+        "canonical": "#7c211c",
+        "tonalRamp": [
+          "#1a0403",
+          "#44110d",
+          "#71251f",
+          "#9b4038",
+          "#c16258",
+          "#e18a7f",
+          "#f9b6ad",
+          "#ffe9e5"
+        ]
+      },
+      "accent-red-tint": {
+        "role": "tertiary",
+        "displayName": "Gadfly Red Tint",
+        "canonical": "#fdf4f3",
+        "tonalRamp": [
+          "#0d0b0a",
+          "#282423",
+          "#464040",
+          "#675f5e",
+          "#88807f",
+          "#aaa3a2",
+          "#cdc8c7",
+          "#f1eeed"
+        ]
+      },
+      "off-white": {
+        "role": "neutral",
+        "displayName": "Off-White Paper",
+        "canonical": "#fffdf4",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#43423c",
+          "#63615a",
+          "#84827b",
+          "#a7a59e",
+          "#cac9c4",
+          "#efeeeb"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#2b2b26",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252522",
+          "#42423e",
+          "#62625c",
+          "#83837d",
+          "#a5a5a0",
+          "#c9c9c5",
+          "#eeefec"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#55554e",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252521",
+          "#42423d",
+          "#62625b",
+          "#83837b",
+          "#a5a59f",
+          "#c9c9c4",
+          "#efefec"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Ink Faint",
+        "canonical": "#77776e",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252521",
+          "#42423b",
+          "#626259",
+          "#83837a",
+          "#a6a69d",
+          "#c9cac3",
+          "#efefeb"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#cfcdc2",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262520",
+          "#44423a",
+          "#636158",
+          "#848379",
+          "#a7a59c",
+          "#cac9c2",
+          "#efeeeb"
+        ]
+      },
+      "sitemap-grey": {
+        "role": "neutral",
+        "displayName": "Sitemap Grey",
+        "canonical": "#6d7670",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#222623",
+          "#3d443f",
+          "#5b645e",
+          "#7c857f",
+          "#9fa7a2",
+          "#c5cbc7",
+          "#ecefed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Comics and Extras page heroes; modest by design on reading pages."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles, including the homepage hero and ruled document h1."
+      },
+      "title": {
+        "displayName": "Section Title",
+        "purpose": "Section headings, timeline and FAQ entries, and card titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs, lists, and reading copy in Cormorant Infant, 1rem / 1.6 (1.65 on document pages)."
+      },
+      "label": {
+        "displayName": "UI Label",
+        "purpose": "Buttons, inline nav links, and compact footer controls in Cormorant Garamond 600."
+      }
+    },
+    "shadows": [
+      {
+        "name": "wordmark-drop",
+        "value": "drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45))",
+        "purpose": "Header wordmark image on gadfly-green chrome."
+      },
+      {
+        "name": "burger-drop",
+        "value": "drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4))",
+        "purpose": "Mobile hamburger icon image."
+      },
+      {
+        "name": "comic-lift",
+        "value": "0 12px 28px rgba(11, 19, 12, 0.18)",
+        "purpose": "Hover shadow on comic panels, paired with translateY(-3px) only under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "bug-drop",
+        "value": "drop-shadow(0 4px 5px rgba(11, 19, 12, 0.3))",
+        "purpose": "Extras bug minigame sprite."
+      },
+      {
+        "name": "swatter-head",
+        "value": "0 4px 10px rgba(11, 19, 12, 0.25)",
+        "purpose": "Extras swatter head."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-base",
+        "value": "0.25s ease",
+        "purpose": "Links, buttons, borders, inputs, and the collapsing mobile nav (--transition)."
+      },
+      {
+        "name": "nav-collapse",
+        "value": "grid-template-rows 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s",
+        "purpose": "Mobile nav row opens from 0fr to 1fr; visibility delays until after the close transition."
+      },
+      {
+        "name": "comic-panel-lift",
+        "value": "transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease",
+        "purpose": "Comic panel hover lift and shadow, gated by prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "extras-buzz",
+        "value": "x-buzz 6s ease-in-out infinite",
+        "purpose": "Idle flight of the extras bug; disabled under reduced motion."
+      },
+      {
+        "name": "extras-fast-buzz",
+        "value": "x-fast-buzz 0.5s ease-in-out infinite alternate",
+        "purpose": "Erratic mode for the extras bug; disabled under reduced motion."
+      },
+      {
+        "name": "extras-shake",
+        "value": "x-shake 0.18s linear",
+        "purpose": "Page shake after a successful swat; disabled under reduced motion."
+      },
+      {
+        "name": "swat-hit",
+        "value": "swat-hit 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards",
+        "purpose": "Swatter wind-up, whack, rebound, fade."
+      },
+      {
+        "name": "swat-miss",
+        "value": "swat-miss 0.7s ease-in-out forwards",
+        "purpose": "Swatter overswing and whiff."
+      },
+      {
+        "name": "splat-fade",
+        "value": "opacity 30s ease 2s",
+        "purpose": "Splat lingers then sinks to 0.28 opacity as a permanent stain."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "small-phone",
+        "value": "480px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "touch-narrow",
+        "value": "767px"
+      },
+      {
+        "name": "tablet",
+        "value": "768px"
+      },
+      {
+        "name": "inline-nav-fine-pointer",
+        "value": "1024px"
+      },
+      {
+        "name": "comics-wide",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action: gadfly-green fill, cream label, 4px radius; hover and active deepen to green-hover.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Subscribe</button>",
+      "css": ".ds-btn-primary {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 2.25rem;\n  padding: 0.45rem 1.1rem;\n  background-color: #09461d;\n  color: #fffdf4;\n  border: none;\n  border-radius: 4px;\n  font-family: 'Cormorant Garamond', Georgia, serif;\n  font-weight: 600;\n  font-size: 0.95rem;\n  line-height: 1.2;\n  text-align: center;\n  text-decoration: none;\n  cursor: pointer;\n  transition: background-color 0.25s ease, color 0.25s ease;\n}\n.ds-btn-primary:hover { background-color: #0a5523; }\n.ds-btn-primary:active { background-color: #0a5523; }\n.ds-btn-primary:focus-visible { outline: 2px solid #09461d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outline secondary action on paper: transparent fill, 1.5px gadfly-green border and label; hover fills mint-green.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Read Something That Does Exist</button>",
+      "css": ".ds-btn-secondary {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 2.25rem;\n  padding: 0.45rem 1.1rem;\n  background-color: transparent;\n  color: #09461d;\n  border: 1.5px solid #09461d;\n  border-radius: 4px;\n  font-family: 'Cormorant Garamond', Georgia, serif;\n  font-weight: 600;\n  font-size: 0.95rem;\n  line-height: 1.2;\n  text-align: center;\n  text-decoration: none;\n  cursor: pointer;\n  transition: background-color 0.25s ease, color 0.25s ease;\n}\n.ds-btn-secondary:hover { background-color: #e1e7e3; color: #09461d; }\n.ds-btn-secondary:active { background-color: #e1e7e3; color: #09461d; }\n.ds-btn-secondary:focus-visible { outline: 2px solid #09461d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Header CTA",
+      "kind": "button",
+      "refersTo": "header-cta",
+      "description": "Inverted cream masthead CTA for the latest issue; full width on mobile, auto width from 768px; hover tints mint-green.",
+      "html": "<div class=\"ds-masthead\">\n  <a class=\"ds-cta-button\" href=\"#top\">Read The Latest Issue</a>\n</div>",
+      "css": ".ds-masthead {\n  background: #09461d;\n  padding: 1rem 1.75rem;\n}\n.ds-cta-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 2.25rem;\n  padding: 0.45rem 1.1rem;\n  background-color: #fffdf4;\n  color: #09461d;\n  border: none;\n  border-radius: 4px;\n  font-family: 'Cormorant Garamond', Georgia, serif;\n  font-weight: 600;\n  font-size: 0.95rem;\n  line-height: 1.2;\n  text-align: center;\n  text-decoration: none;\n  white-space: nowrap;\n  cursor: pointer;\n  transition: background-color 0.25s ease, color 0.25s ease;\n}\n.ds-cta-button:hover { background-color: #e1e7e3; }\n.ds-cta-button:active { background-color: #e1e7e3; }\n.ds-cta-button:focus-visible { outline: 2px solid #fffdf4; outline-offset: 2px; }"
+    },
+    {
+      "name": "Footer Jump To Top",
+      "kind": "button",
+      "refersTo": "footer-jump",
+      "description": "Compact ghost button in the dark-green footer; low-profile border and mint label; hover brightens to off-white.",
+      "html": "<div class=\"ds-footer-strip\">\n  <a class=\"ds-footer-jump\" href=\"#top\">Jump To Top</a>\n</div>",
+      "css": ".ds-footer-strip {\n  background: #0b130c;\n  padding: 0.875rem 1.75rem;\n}\n.ds-footer-jump {\n  display: inline-flex;\n  align-items: center;\n  margin: 0;\n  padding: 0.35rem 0.7rem;\n  background: transparent;\n  color: #e1e7e3;\n  border: 1px solid rgba(225, 231, 227, 0.3);\n  border-radius: 4px;\n  font-family: 'Cormorant Garamond', Georgia, serif;\n  font-weight: 600;\n  font-size: 0.8rem;\n  letter-spacing: 0.04em;\n  line-height: 1.4;\n  text-decoration: none;\n  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;\n}\n.ds-footer-jump:hover { color: #fffdf4; border-color: rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.06); }\n.ds-footer-jump:active { color: #fffdf4; border-color: rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.06); }\n.ds-footer-jump:focus-visible { outline: 2px solid #fffdf4; outline-offset: 2px; }"
+    },
+    {
+      "name": "Issue Card",
+      "kind": "card",
+      "description": "Archive cover card: 8.5/11 thumbnail over a compact caption block with hairline border; border warms to gadfly-green on hover.",
+      "html": "<a class=\"ds-issue-card\" href=\"#top\">\n  <div class=\"ds-issue-thumb\" aria-hidden=\"true\"></div>\n  <div class=\"ds-issue-info\">\n    <h2>Issue #9</h2>\n    <p class=\"ds-issue-date\">May 2026</p>\n  </div>\n</a>",
+      "css": ".ds-issue-card {\n  display: block;\n  width: 12rem;\n  background: #fffdf4;\n  border: 1px solid #cfcdc2;\n  border-radius: 4px;\n  overflow: hidden;\n  color: inherit;\n  text-decoration: none;\n  font-family: 'Cormorant Infant', Georgia, serif;\n  transition: border-color 0.25s ease;\n}\n.ds-issue-card:hover { border-color: #09461d; }\n.ds-issue-card:active { border-color: #09461d; }\n.ds-issue-card:focus-visible { outline: 2px solid #09461d; outline-offset: 2px; }\n.ds-issue-thumb {\n  display: block;\n  width: 100%;\n  aspect-ratio: 8.5 / 11;\n  background: #e1e7e3;\n  border-bottom: 1px solid #cfcdc2;\n}\n.ds-issue-info { padding: 0.5rem 0.75rem; }\n.ds-issue-info h2 {\n  margin: 0 0 0.25rem;\n  color: #09461d;\n  font-family: 'Cormorant Garamond', Georgia, serif;\n  font-size: 1.05rem;\n  font-weight: 600;\n  line-height: 1.25;\n}\n.ds-issue-date {\n  margin: 0;\n  color: #55554e;\n  font-size: 0.85rem;\n  font-style: italic;\n}"
+    },
+    {
+      "name": "Email Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Email capture field in the mint newsletter band: off-white field, 1.5px gadfly-green border, 4px radius, 16px floor for iOS.",
+      "html": "<div class=\"ds-newsletter\">\n  <input class=\"ds-email-input\" type=\"email\" placeholder=\"Enter your email\" aria-label=\"Email\">\n</div>",
+      "css": ".ds-newsletter {\n  background: #e1e7e3;\n  border-top: 1px solid #cfcdc2;\n  padding: 1.5rem 1.75rem;\n}\n.ds-email-input {\n  display: block;\n  width: 100%;\n  min-height: 2.25rem;\n  padding: 0.5rem 0.75rem;\n  background-color: #fffdf4;\n  color: #2b2b26;\n  border: 1.5px solid #09461d;\n  border-radius: 4px;\n  font-family: 'Cormorant Infant', Georgia, serif;\n  font-size: max(1rem, 16px);\n  transition: border-color 0.25s ease;\n}\n.ds-email-input::placeholder { color: #77776e; opacity: 1; }\n.ds-email-input:hover { border-color: #09461d; }\n.ds-email-input:focus { outline: none; border-color: #09461d; }\n.ds-email-input:focus-visible { outline: 2px solid #09461d; outline-offset: 2px; }\n.ds-email-input:active { border-color: #09461d; }"
+    },
+    {
+      "name": "Consent Circle Option",
+      "kind": "custom",
+      "description": "Consent form circle-able option: paper card with 1.5px line border; checked state uses Gadfly red border, tint, and filled marker.",
+      "html": "<div class=\"ds-circle-options\">\n  <label class=\"ds-circle-option\">\n    <input class=\"ds-circle-radio\" type=\"radio\" name=\"ds-media\" checked>\n    <span class=\"ds-circle-label\">Article</span>\n  </label>\n  <label class=\"ds-circle-option\">\n    <input class=\"ds-circle-radio\" type=\"radio\" name=\"ds-media\">\n    <span class=\"ds-circle-label\">Photograph</span>\n  </label>\n</div>",
+      "css": ".ds-circle-options {\n  display: flex;\n  flex-direction: column;\n  gap: 0.75rem;\n  margin: 1.25rem 0;\n}\n.ds-circle-option {\n  position: relative;\n  display: flex;\n  align-items: flex-start;\n  gap: 0.75rem;\n  min-height: 2.25rem;\n  padding: 0.6rem 0.9rem;\n  border: 1.5px solid #cfcdc2;\n  border-radius: 4px;\n  background: #fffdf4;\n  color: #2b2b26;\n  font-family: 'Cormorant Infant', Georgia, serif;\n  cursor: pointer;\n  user-select: none;\n  transition: border-color 0.25s ease, background-color 0.25s ease;\n}\n.ds-circle-option:hover { border-color: #77776e; background: #e1e7e3; }\n.ds-circle-option:active { border-color: #9e2b25; }\n.ds-circle-option:focus-within { outline: 2px solid #09461d; outline-offset: 2px; }\n.ds-circle-radio { position: absolute; opacity: 0; width: 0; height: 0; }\n.ds-circle-label::before {\n  content: '○';\n  display: inline-block;\n  font-size: 1.3rem;\n  line-height: 1;\n  margin-right: 0.5rem;\n  color: #77776e;\n  vertical-align: middle;\n  transition: color 0.25s ease;\n}\n.ds-circle-radio:checked + .ds-circle-label::before { content: '◉'; color: #9e2b25; }\n.ds-circle-radio:checked ~ .ds-circle-label { font-weight: 600; }\n.ds-circle-option:has(.ds-circle-radio:checked) { border-color: #9e2b25; background: #fdf4f3; }"
+    },
+    {
+      "name": "Author Card",
+      "kind": "card",
+      "description": "Author directory row: square portrait at left, role in soft italic, hairline top divider; stacks centered at 600px and below.",
+      "html": "<div class=\"ds-author-card\">\n  <div class=\"ds-author-image\" aria-hidden=\"true\"></div>\n  <div class=\"ds-author-info\">\n    <h2>Oskar Deneau</h2>\n    <p class=\"ds-author-role\">Writer</p>\n    <p>Oskar Deneau is an investigator of sorts; he spends his time pursuing things he likely can't achieve.</p>\n  </div>\n</div>",
+      "css": ".ds-author-card {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  gap: 1.125rem;\n  align-items: start;\n  padding: 0.875rem 0;\n  border-top: 1px solid #cfcdc2;\n  color: #2b2b26;\n  font-family: 'Cormorant Infant', Georgia, serif;\n}\n.ds-author-image {\n  width: 7rem;\n  height: 7rem;\n  aspect-ratio: 1;\n  border-radius: 4px;\n  background: #e1e7e3;\n}\n.ds-author-info { min-width: 0; }\n.ds-author-info h2 {\n  margin: 0 0 0.5rem;\n  color: #09461d;\n  font-family: 'Cormorant Garamond', Georgia, serif;\n  font-size: 1.5em;\n  font-weight: 600;\n  line-height: 1.25;\n}\n.ds-author-role { margin: 0 0 0.5rem; color: #55554e; font-size: 0.9rem; font-style: italic; }\n.ds-author-info p:not(.ds-author-role) { margin: 0; }\n.ds-author-card:hover { border-color: #cfcdc2; }\n@media (max-width: 600px) {\n  .ds-author-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }\n  .ds-author-info p { margin-inline: auto; }\n}"
+    },
+    {
+      "name": "Comic Panel",
+      "kind": "card",
+      "description": "White-matted comic figure at the single --c-panel-w width; height follows artwork, sage hover border, optional lift; caption in soft italic.",
+      "html": "<figure class=\"ds-comic-panel\">\n  <a class=\"ds-comic-link\" href=\"#top\" aria-label=\"View Generational Fall-Off from Issue 9 full screen\">\n    <div class=\"ds-comic-art\" role=\"img\" aria-label=\"Generational Fall-Off — comic from Issue 9\"></div>\n  </a>\n  <figcaption class=\"ds-comic-caption\">\n    <strong>Generational Fall-Off</strong>\n    <span class=\"ds-comic-artist\">by Amina Ahmed</span>\n  </figcaption>\n</figure>",
+      "css": ".ds-comic-panel {\n  width: min(100%, 18rem);\n  margin: 0;\n  padding: 8px 8px 10px;\n  background: #ffffff;\n  border: 1.5px solid rgba(11, 19, 12, 0.16);\n  border-radius: 4px;\n  font-family: 'Cormorant Infant', Georgia, serif;\n  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;\n}\n.ds-comic-panel:hover, .ds-comic-panel:focus-within { border-color: #5d8a6b; }\n.ds-comic-panel:active { border-color: #5d8a6b; }\n@media (prefers-reduced-motion: no-preference) {\n  .ds-comic-panel:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(11, 19, 12, 0.18); }\n}\n.ds-comic-link { display: block; cursor: zoom-in; text-decoration: none; border-radius: 4px; }\n.ds-comic-link:focus-visible { outline: 2px solid #5d8a6b; outline-offset: 3px; }\n.ds-comic-art {\n  display: block;\n  width: 100%;\n  aspect-ratio: 1 / 1;\n  background: #e1e7e3;\n  border: 1px solid rgba(11, 19, 12, 0.1);\n  border-radius: 4px;\n}\n.ds-comic-caption {\n  margin: 0.5rem 0.2rem 0.1rem;\n  color: #55554e;\n  font-size: 0.95rem;\n  line-height: 1.35;\n  text-align: center;\n}\n.ds-comic-caption strong {\n  color: #09461d;\n  font-family: 'Cormorant Garamond', Georgia, serif;\n  font-style: normal;\n  font-weight: 600;\n}\n.ds-comic-artist { display: block; font-style: italic; font-size: 0.88em; }"
+    },
+    {
+      "name": "Lightbox Control",
+      "kind": "custom",
+      "description": "Circular paper lightbox buttons (48px; 44px on small screens) with 1.5px border; prev/next/close with sage hover and focus ring.",
+      "html": "<div class=\"ds-lightbox-controls\">\n  <button class=\"ds-lb-btn\" type=\"button\" aria-label=\"Previous comic\">‹</button>\n  <button class=\"ds-lb-btn\" type=\"button\" aria-label=\"Next comic\">›</button>\n  <button class=\"ds-lb-btn\" type=\"button\" aria-label=\"Close viewer\">×</button>\n</div>",
+      "css": ".ds-lightbox-controls {\n  display: flex;\n  align-items: center;\n  gap: 1rem;\n  padding: 1.5rem 1.75rem;\n  background: #fffdf4;\n  border: 1.5px solid rgba(11, 19, 12, 0.3);\n  border-radius: 4px;\n}\n.ds-lb-btn {\n  width: 48px;\n  height: 48px;\n  border: 1.5px solid rgba(11, 19, 12, 0.3);\n  border-radius: 50%;\n  background: rgba(255, 253, 244, 0.9);\n  color: #09461d;\n  font-family: 'Cormorant Garamond', Georgia, serif;\n  font-size: 1.6rem;\n  line-height: 1;\n  cursor: pointer;\n  transition: border-color 0.25s ease, background-color 0.25s ease;\n}\n.ds-lb-btn:hover { border-color: #5d8a6b; background: #e1e7e3; }\n.ds-lb-btn:active { border-color: #5d8a6b; background: #e1e7e3; }\n.ds-lb-btn:focus-visible {\n  border-color: #5d8a6b;\n  background: #e1e7e3;\n  outline: 2px solid #5d8a6b;\n  outline-offset: 2px;\n}\n@media (max-width: 600px) {\n  .ds-lb-btn { width: 44px; height: 44px; }\n}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Print-Room Broadsheet",
+    "overview": "The Gadfly's site reads like a school newsroom broadsheet set in green ink on warm cream stock: a deep gadfly-green masthead and dark-green footer frame a single off-white reading sheet, Cormorant serifs carry every heading, label, and line of body text, and hairline rules separate content where cards and shadows would normally go. Density is the house style. Desktop is the primary target and stays compact—small controls, slim gutters, and section padding that sits between 1rem and 1.75rem—while narrow screens and coarse pointers are the accommodation, loosening gutters, tap targets, and the wordmark height back up to thumb-friendly sizes.\n\nThe tone is deadpan editorial, not corporate: the layout is orderly and archival (issue grid, timeline, FAQ, document pages), while the comics, extras, and group-picture pages keep their own paper-scoped skins that inherit the same tokens and lightbox grammar. Motion is sparse—a 0.25s ease for links, buttons, and the collapsing nav, plus handmade liveliness confined to the extras bug-swatting minigame—and every interactive surface exposes a 2px gadfly-green focus outline (off-white on the dark header and footer).\n\nConfirmed rejections: saturated secondary colour, pill buttons, card-stacked dashboards, glass or blur decoration, heavy ambient shadows, decorative icons, and departing from the Cormorant pair. The one deliberate exception to the green-only colour rule is the consent form, which uses a restrained Gadfly red for selected options and the submit button.",
+    "keyCharacteristics": [
+      "Deep gadfly-green chrome (#09461d) over warm off-white paper (#fffdf4), with mint-green (#e1e7e3) as the only secondary surface tint.",
+      "Cormorant Garamond for display, headings, and UI labels; Cormorant Infant for body copy and form controls; both self-hosted, with no sans-serif or monospace voice.",
+      "Compact desktop-first density; touch and narrow screens restore 2.75rem tap targets, wider gutters, and a larger wordmark through token overrides in `@media (max-width: 767px), (pointer: coarse)`.",
+      "Flat tonal layering and 1px/1.5px hairlines; shadows are reserved for the wordmark and burger icons, the comic panel hover lift, and the extras play area.",
+      "4px corner radius everywhere, with full circles reserved for 48px lightbox controls (44px at ≤600px).",
+      "Human-written copy and real assets only: agents never write user-facing text, generate or edit images, or touch PDFs."
+    ],
+    "rules": [
+      {
+        "name": "The Green-Ink Rule",
+        "body": "Colour is gadfly-green and neutrals first; other greens (mint #e1e7e3, sage #5d8a6b, dark-green #0b130c) may join it. The only non-green accent is Gadfly red (#9e2b25, #7c211c, #fdf4f3), quarantined to the consent form.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cream Sheet Rule",
+        "body": "Main reading content sits on an off-white sheet (#fffdf4) framed by gadfly-green header chrome and a dark-green footer. No gradients, glass, or coloured panels on the reading surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark-Footer Recede Rule",
+        "body": "The footer sitemap is deliberately dimmed to #6d7670 (not mint-green) so it recedes into dark-green; hover returns links to off-white with an underline. Footer external links are off-white as a documented readability exception to the green-external-link rule.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Cormorant Rule",
+        "body": "Only Cormorant Garamond (display, headings, nav, buttons) and Cormorant Infant (body, forms) are used. Never add a sans-serif or monospace face, and never replace the self-hosted fonts.",
+        "section": "typography"
+      },
+      {
+        "name": "The Italic Aside Rule",
+        "body": "Italics mark the secondary voice—intro tagline, dates, roles, captions, meta lines, empty states, form apologies—usually in Cormorant Infant at ink-soft, while display italics are reserved for the coming-soon placeholder.",
+        "section": "typography"
+      },
+      {
+        "name": "The Compact Display Rule",
+        "body": "Display sizes stay modest on reading pages (hero ≈2.25rem, section headings ≈1.15–1.5rem). Larger display type appears only on the dedicated Comics and Extras heroes and the 404 code.",
+        "section": "typography"
+      },
+      {
+        "name": "The Compact-by-Default Rule",
+        "body": "Desktop is tight by default; touch and narrow screens get roomier values only through the `@media (max-width: 767px), (pointer: coarse)` token override and the min-width blocks in §14 of `css/style.css`. Don't invent new breakpoints; let `clamp()` cover the in-between.",
+        "section": "layout"
+      },
+      {
+        "name": "The Token-Knob Rule",
+        "body": "Density lives in the `:root` tokens (`--container-max`, `--document-max`, `--gutter`, `--section-pad-block`, `--tap-target`, `--logo-height`, `--author-image-size`, `--hero-image-size`, `--mascot-size`) and `--c-panel-w` for comic size. Change tokens, not one-off `clamp()` values scattered through components.",
+        "section": "layout"
+      },
+      {
+        "name": "The Wordmark Nudge Rule",
+        "body": "The header wordmark image carries `transform: translateY(0.3rem)` because its ink sits high in the viewBox. Keep the optical nudge; do not compensate with header padding.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Reading Surface Rule",
+        "body": "No shadow, blur, or gradient on reading surfaces; shadows appear only on wordmark/burger icon drops, the comic panel hover lift, and the extras bug/swatter play area.",
+        "section": "elevation"
+      },
+      {
+        "name": "The 4px and Circles Rule",
+        "body": "Every rounded corner is 4px unless the element is a circular lightbox control (48px, or 44px on small screens). No intermediate radii, no pills.",
+        "section": "shapes"
+      },
+      {
+        "name": "The No-Crop Comics Rule",
+        "body": "Comic art is never cropped or forced into a fixed aspect ratio; panels share a width and the height follows the artwork. Author portraits and issue covers are the only media allowed to cover-crop.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep body text in Cormorant Infant and headings, buttons, and navigation in Cormorant Garamond, using the self-hosted woff2 files with `Georgia, serif` fallback.",
+      "**Do** use gadfly-green (#09461d) for headings, primary buttons, body links, focus outlines, and editorial accents; use green-hover (#0a5523) for hover on primary actions and links.",
+      "**Do** set reading surfaces on off-white (#fffdf4) with ink (#2b2b26) body text and ink-soft (#55554e) for secondary copy; use mint-green (#e1e7e3) for the newsletter band, secondary hovers, and loading placeholders.",
+      "**Do** frame the cream sheet with a gadfly-green masthead and dark-green footer; separate content with whitespace and 1px/1.5px hairlines rather than cards or shadows.",
+      "**Do** keep desktop compact by editing the `:root` tokens (`--container-max` 68rem, `--document-max` 52rem, `--gutter`, `--section-pad-block`, `--tap-target` 2.25rem, `--logo-height`, image-size tokens) and `--c-panel-w` (18rem) for comics, not one-off clamps.",
+      "**Do** restore roomier touch and narrow-screen values only in `@media (max-width: 767px), (pointer: coarse)` (2.75rem tap targets, wider gutters, 1.5rem section padding, larger wordmark) and the min-width blocks in §14 of `css/style.css`; keep the `(min-width: 1024px) and (pointer: fine)` inline-nav query in sync with `js/main.js`.",
+      "**Do** use 4px radii on buttons, inputs, cards, photos, and comic panels; reserve full circles for 48px lightbox controls (44px at ≤600px).",
+      "**Do** keep every comic panel uncropped at `height: auto`, sharing `--c-panel-w`; lead issue panels are 30rem, the first panel of ordinary issues is 22rem at ≥64rem, and panels go 100% at ≤480px.",
+      "**Do** keep the comics jump-nav on one line and horizontally scrollable on small screens, and preserve the lightbox grammar: paper overlay, 48px circular controls, 2px focus outlines, Escape/arrow keys, body scroll lock, and focus return.",
+      "**Do** preserve `width`/`height` attributes on images, the wordmark's `translateY(0.3rem)` optical nudge, the `.author-group-photo` spacing wrapper, and `env(safe-area-inset-*)` padding on header, footer, newsletter, and lightboxes.",
+      "**Do** keep external links in main content gadfly-green; footer links stay off-white/mint and the footer sitemap stays #6d7670 as documented readability exceptions."
+    ],
+    "donts": [
+      "**Don't** introduce red, blue, purple, or any non-green colour; other greens (sage #5d8a6b, mint #e1e7e3, dark-green #0b130c) are allowed, and Gadfly red (#9e2b25, #7c211c, #fdf4f3) stays quarantined to the consent form's selected options and submit button.",
+      "**Don't** use gradients on reading surfaces, glass or blur decoration, or ambient shadows; shadows appear only on the wordmark and burger drop-shadows, the comics hover lift (`translateY(-3px)` with `0 12px 28px rgba(11, 19, 12, 0.18)`), and the extras bug/swatter.",
+      "**Don't** replace or add fonts, and don't set UI labels or body copy in sans-serif or monospace.",
+      "**Don't** use pill buttons, rounded corners above 4px, or nested card-in-card layouts.",
+      "**Don't** invent new breakpoints or sprinkle one-off `clamp()` values through components; adjust the existing token knobs instead.",
+      "**Don't** crop comic artwork or force comic panels into fixed aspect ratios; images keep natural ratios except square author photos (`aspect-ratio: 1`, `object-fit: cover`) and 8.5/11 issue thumbnails.",
+      "**Don't** add decorative kickers, eyebrow labels, numbered section markers, emoji, or ornamental icons; headings stand alone.",
+      "**Don't** write or rewrite user-facing copy, generate or edit images, or edit PDFs; use `TODO: copy` placeholders for new text, including headlines, buttons, alt text, titles, and meta descriptions.",
+      "**Don't** add inline CSS or inline JS in new code; put styles in `css/` and scripts in `js/` with vanilla JS only, and leave the known existing inline JS on comics, extras, group pictures, and consent pages alone (do not refactor or copy the pattern).",
+      "**Don't** touch Buttondown, Web3Forms, or hCaptcha configuration and markup, or the consent form wording."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "45f1e6e0b3fcd836a1616be95871dfb390eeb44a2471acaf99ef8701e2b7157b"
+  }
+}
