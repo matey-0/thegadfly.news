@@ -104,7 +104,7 @@ components:
     rounded: "{rounded.sm}"
     padding: "0.5rem 0.75rem"
 ---
-<!-- Documentation, polish pass (extras and comics), and reading-width revision done by DeepSeek V4.1 Flash 1214 Free -->
+<!-- Documentation, polish pass (extras, comics, and footer), and reading-width revision done by DeepSeek V4.1 Flash 1214 Free -->
 
 # Design System: The Gadfly
 
@@ -172,7 +172,7 @@ Text selection uses mint-green with dark-green text so the highlight stays visib
 - **Headline** (Cormorant Garamond 600, `clamp(1.75rem, 4vw, 2.25rem)` homepage hero; `clamp(1.5rem, 3.5vw, 2rem)` document h1; line-height 1.25): Page titles. Document h1 is centred with a 2px gadfly-green bottom border and 0.75rem bottom padding.
 - **Title / Section Heading** (Cormorant Garamond 600, `clamp(1.15rem, 2.5vw, 1.5rem)`, line-height 1.25; h3 1.15rem in ink): Homepage sections, document sections, timeline entries, and FAQ questions; issue-card h2 is 1.05rem and comic issue h2 is `clamp(1.3rem, 3.5vw, 1.7rem)` at weight 700.
 - **Body** (Cormorant Infant 400, 1rem, line-height 1.6; document pages 1.65; measure `--measure: 68ch` for the hero intro): Article and page copy, lists, and paragraphs, primarily in ink (#2b2b26); intro tagline is italic, `clamp(1rem, 2vw, 1.125rem)`, in ink-soft and centered. Headings use `text-wrap: balance`; paragraphs, list items, and blockquotes use `text-wrap: pretty` to avoid lonely last-line stragglers.
-- **Label / UI** (Cormorant Garamond 600, 0.95rem, line-height 1.2): Buttons, inline nav links at ≥1024px, and form-adjacent controls. Mobile nav links are `clamp(1.1rem, 3vw, 1.3rem)`. Footer Jump To Top is 0.8rem with 0.04em tracking; footer sitemap is 0.78rem; footer body is 0.85rem.
+- **Label / UI** (Cormorant Garamond 600, 0.95rem, line-height 1.2): Buttons, inline nav links at ≥1024px, and form-adjacent controls. Mobile nav links are `clamp(1.1rem, 3vw, 1.3rem)`. Footer Jump To Top is 0.8rem with 0.04em tracking; footer contact links are 0.85rem; footer sitemap is 0.78rem with 0.02em tracking; footer body is 0.85rem.
 - **Caption / Meta** (Cormorant Infant 400 italic, 0.85rem–0.95rem, ink-soft): Dates, author roles, comic captions (`0.95rem`, line-height 1.4), comic lightbox captions (max 60ch), form apologies, blockquotes, empty states, and footnote text (`0.9rem`, opacity 0.75). The comic lightbox counter is 0.85rem with 0.12em tracking and tabular numerals.
 - **Form controls** (Cormorant Infant, `max(1rem, 16px)`): Inputs, textareas, selects, and buttons inherit the body face; the 16px floor stops iOS Safari zooming focused fields. The consent signature field uses `'Brush Script MT', 'Segoe Script', cursive` at 1.3rem.
 
@@ -192,8 +192,8 @@ Spacing follows a 0.25rem base rhythm: 0.35rem–0.5rem inside controls, 0.75rem
 Breakpoints and density switches:
 - `@media (min-width: 768px)`: header areas become `"logo cta burger"` with gap `0.75rem 1.5rem`; header CTA goes auto-width and right-aligned; issue grid minimum rises from 9rem to 12rem.
 - `@media (min-width: 1024px) and (pointer: fine)`: inline nav replaces the burger. Header areas become `"logo nav cta"` with `1.5rem` gap; burger hidden; nav becomes a static transparent row with 0.95rem links, 0.45rem 0.75rem padding, and 4px radius; hover background `rgba(255, 255, 255, 0.08)`. Keep this query in sync with the `matchMedia` check in `js/main.js`.
-- `@media (max-width: 767px), (pointer: coarse)`: token overrides restore `--tap-target: 2.75rem`, `--gutter: clamp(1.25rem, 4vw, 1.75rem)`, `--section-pad-block: 1.5rem`, and `--logo-height: clamp(3rem, 13vw, 3.75rem)`.
-- `@media (max-width: 600px)`: footer stacks centred; author cards become one centered column; comics lightbox image caps at 60vh/60dvh, its controls shrink to 44px and the close button tucks closer to the corner; group-picture lightbox title/metadata unaffected.
+- `@media (max-width: 767px), (pointer: coarse)`: token overrides restore `--tap-target: 2.75rem`, `--gutter: clamp(1.25rem, 4vw, 1.75rem)`, `--section-pad-block: 1.5rem`, and `--logo-height: clamp(3rem, 13vw, 3.75rem)`; the footer stacks centred and drops its sitemap dot separators.
+- `@media (max-width: 600px)`: author cards become one centered column; comics lightbox image caps at 60vh/60dvh, its controls shrink to 44px and the close button tucks closer to the corner; group-picture lightbox title/metadata unaffected.
 - `@media (max-width: 480px)`: contact and consent submit buttons go full width; comics sets `--c-panel-w: 100%`.
 - Comics-only `@media (min-width: 64rem)`: the first comic panel of an ordinary (non-lead) issue widens to 22rem. The comics jump-nav stays one nowrap line at every width; at ≤767px it aligns to the start and scrolls horizontally with hidden scrollbars, auto-centring the active issue chip.
 - Safe-area insets (`env(safe-area-inset-*)`) pad the header, footer, newsletter band, and lightboxes.
@@ -264,11 +264,11 @@ Desktop inline nav (≥1024px and `pointer: fine`): static, transparent, block d
 ### Footer
 A dark, quiet colophon in dark-green (#0b130c) with mint text, off-white links, a compact ghost jump button, and a dimmed full sitemap.
 
-`footer`: flex column, `gap: 0.6rem`, padding `0.875rem max(var(--gutter), env(safe-area-inset-right, 0px)) calc(0.875rem + env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px))`, background dark-green, color mint-green, font-size 0.85rem. `.footer-main`: flex wrap, space-between, `gap: 0.6rem 2rem`. `.footer-copy`: margin 0, line-height 1.4, mint-green at opacity 0.8. `.footer-links`: flex wrap, `gap: 0.35rem 0.9rem`; links off-white, no underline, transition color; hover mint-green with underline and `text-underline-offset: 0.2em`; `.footer-sep` mint at opacity 0.4.
+`footer`: flex column, `gap: 0.6rem`, padding `0.875rem max(var(--gutter), env(safe-area-inset-right, 0px)) calc(0.875rem + env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px))`, background dark-green, color mint-green, font-size 0.85rem. `.footer-main`: grid `minmax(0, 1fr) auto minmax(0, 1fr)`, align-items center, `gap: 0.6rem 1.5rem`, keeping the contact links centred on the page between the unequal side items. `.footer-copy`: start-aligned, margin 0, italic, line-height 1.4, mint-green at opacity 0.8. `.footer-links`: centre-aligned flex wrap, `gap: 0.35rem 0.8rem`, margin 0, Cormorant Garamond 600, line-height 1.4; links off-white, no underline, transition color; hover and focus-visible mint-green with underline and `text-underline-offset: 0.2em`; `.footer-sep` mint at opacity 0.4, weight 400.
 
-`.footer-jump`: compact ghost control, not a full-size button: inline-flex centered, transparent background, mint-green text, `border: 1px solid rgba(225, 231, 227, 0.3)`, 4px radius, `padding: 0.35rem 0.7rem`, Cormorant Garamond 600 0.8rem with `letter-spacing: 0.04em`, line-height 1.4; hover off-white text, border `rgba(255, 255, 255, 0.55)`, background `rgba(255, 255, 255, 0.06)`.
+`.footer-jump`: compact ghost control, not a full-size button: end-aligned inline-flex centered, `min-height: var(--tap-target)`, transparent background, mint-green text, `border: 1px solid rgba(225, 231, 227, 0.4)` (clears 3:1 on dark-green), 4px radius, `padding: 0.35rem 0.7rem`, Cormorant Garamond 600 0.8rem with `letter-spacing: 0.04em`, line-height 1.4; hover and active off-white text, border `rgba(255, 255, 255, 0.55)`, background `rgba(255, 255, 255, 0.06)`.
 
-`.footer-sitemap`: `border-top: 1px solid rgba(255, 255, 255, 0.12)`, padding-top 0.6rem; list flex wrap centered, 0.78rem; dot separators "·" in #768079 with 0.6rem inline margin; links #768079, no underline, transition color; hover off-white plus underline and 0.2em offset. At ≤600px footer centres with 0.5rem gaps and `padding-block: 1rem calc(1rem + env(safe-area-inset-bottom, 0px))`.
+`.footer-sitemap`: `border-top: 1px solid rgba(255, 255, 255, 0.12)`, padding-top 0.6rem, Cormorant Garamond 600 with `letter-spacing: 0.02em`. List is 0.78rem, centred inline flow with `line-height: 2` and `text-wrap: balance` so wrapped lines stay balanced instead of stranding one link; `li` are inline and nowrap; dot separators "·" in #768079 with 0.55rem inline margin; links #768079, no underline, transition color; hover and focus-visible off-white plus underline and 0.2em offset. At `(max-width: 767px), (pointer: coarse)` the footer stacks centred with 0.6rem gaps and `padding-block: 1rem calc(1rem + env(safe-area-inset-bottom, 0px))`; `.footer-main` becomes a centred flex column with 0.5rem gap; sitemap dots hide and items take 1rem inline margin so wrapped rows stay clean.
 
 ### Issue Cards
 A compact catalogue of paper covers separated by borders, not shadows.

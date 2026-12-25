@@ -1018,33 +1018,43 @@ footer {
     font-size: 0.85rem;
 }
 
+/* Equal side tracks keep the contact links centred on the page instead
+   of drifting with the unequal widths of the copyright and jump button.
+   The stacked layout in section 14 drops back to a centred flex column. */
 .footer-main {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem 2rem;
+    gap: 0.6rem 1.5rem;
 }
 
+/* Copyright is the quiet colophon line, so it takes the italic aside voice. */
 .footer-copy {
+    justify-self: start;
     margin: 0;
+    font-style: italic;
     line-height: 1.4;
     color: var(--mint-green);
     opacity: 0.8;
 }
 
+/* Contact links share the display-label voice of the header nav. */
 .footer-links {
+    justify-self: center;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem 0.9rem;
+    gap: 0.35rem 0.8rem;
     margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
     line-height: 1.4;
 }
 
 .footer-sep {
     color: var(--mint-green);
     opacity: 0.4;
+    font-weight: 400;
     user-select: none;
 }
 
@@ -1054,21 +1064,28 @@ footer {
     transition: color var(--transition);
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-links a:focus-visible {
     color: var(--mint-green);
     text-decoration: underline;
     text-underline-offset: 0.2em;
 }
 
-/* Compact ghost button, deliberately not a full-size button */
+/* Compact ghost button, deliberately not a full-size button. It still
+   meets the tap-target token so it stays comfortable on touch screens;
+   the border clears 3:1 against the footer so the outline remains legible
+   as a control cue. */
 .footer-jump {
+    justify-self: end;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-height: var(--tap-target);
     margin: 0;
     padding: 0.35rem 0.7rem;
     background: transparent;
     color: var(--mint-green);
-    border: 1px solid rgba(225, 231, 227, 0.3);
+    border: 1px solid rgba(225, 231, 227, 0.4);
     border-radius: var(--radius-sm);
     font-family: var(--font-display);
     font-weight: 600;
@@ -1079,37 +1096,45 @@ footer {
     transition: color var(--transition), border-color var(--transition), background-color var(--transition);
 }
 
-.footer-jump:hover {
+.footer-jump:hover,
+.footer-jump:active {
     color: var(--off-white);
     border-color: rgba(255, 255, 255, 0.55);
     background: rgba(255, 255, 255, 0.06);
 }
 
-/* Full index of pages, set small and quiet below the main bar */
+/* Full index of pages, set small and quiet below the main bar. It shares
+   the display-label voice of the footer links and the header nav. */
 .footer-sitemap {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     padding-top: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.02em;
 }
 
+/* Inline links with balanced wrapping keep the index from leaving a
+   single orphan link on a wrapped line. The doubled line-height gives
+   wrapped rows enough separation for comfortable touch targets. */
 .footer-sitemap ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
     margin: 0;
     padding: 0;
     list-style: none;
     font-size: 0.78rem;
+    line-height: 2;
+    text-align: center;
+    text-wrap: balance;
 }
 
 .footer-sitemap li {
-    display: flex;
-    align-items: baseline;
+    display: inline;
+    white-space: nowrap;
 }
 
 /* Separator dots match the dimmed sitemap text (grey, not mint) */
 .footer-sitemap li:not(:last-child)::after {
     content: "·";
-    margin: 0 0.6rem;
+    margin: 0 0.55rem;
     color: #768079;
 }
 
@@ -1124,28 +1149,11 @@ footer {
     transition: color var(--transition);
 }
 
-.footer-sitemap a:hover {
+.footer-sitemap a:hover,
+.footer-sitemap a:focus-visible {
     color: var(--off-white);
     text-decoration: underline;
     text-underline-offset: 0.2em;
-}
-
-@media (max-width: 600px) {
-    footer {
-        text-align: center;
-        gap: 0.5rem;
-        padding-block: 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
-    }
-
-    .footer-main {
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.5rem;
-    }
-
-    .footer-links {
-        justify-content: center;
-    }
 }
 
 /* ----------------------------------------------------------
@@ -1389,6 +1397,36 @@ footer {
         --gutter: clamp(1.25rem, 4vw, 1.75rem);
         --section-pad-block: 1.5rem;
         --logo-height: clamp(3rem, 13vw, 3.75rem);
+    }
+
+    /* Stack the footer at the same density switch as the rest of the
+       sheet. This avoids a cramped three-column row in the gap above
+       600px, keeps the jump control thumb-sized, and lets the sitemap
+       drop its dot separators where wrapped lines would strand them. */
+    footer {
+        text-align: center;
+        gap: 0.6rem;
+        padding-block: 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .footer-main {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .footer-links {
+        justify-content: center;
+    }
+
+    .footer-sitemap li:not(:last-child)::after {
+        content: none;
+    }
+
+    .footer-sitemap li:not(:last-child) {
+        margin-right: 1rem;
     }
 }
 
