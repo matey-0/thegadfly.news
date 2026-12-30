@@ -81,7 +81,6 @@
     max-width: 100%;
     margin: 0;
     padding: 0.4rem var(--gutter, 1.5rem);
-    border-bottom: 1px solid var(--c-line);
     background: var(--c-paper);
 }
 
@@ -173,10 +172,10 @@
 .comics .c-panel {
     width: min(100%, var(--c-panel-w));
     margin: 0;                               /* figure default */
-    background: #fff;
+    background: var(--c-paper);
     border: 1px solid transparent;
     border-radius: var(--c-radius-md);
-    padding: 8px 8px 10px;                   /* slim white mat */
+    padding: 8px 8px 10px;
     transition: border-color var(--c-transition),
                 transform 0.3s var(--c-ease-out),
                 box-shadow 0.3s var(--c-ease-out);
@@ -310,7 +309,7 @@
     max-height: 72dvh;
     border: 1px solid var(--c-line);
     border-radius: var(--c-radius-md);
-    background: #fff;
+    background: var(--c-paper);
     transform: scale(0.985);
     transition: transform 0.32s var(--c-ease-out);
 }
@@ -465,3 +464,4 @@
         transform: none;
     }
 }
+

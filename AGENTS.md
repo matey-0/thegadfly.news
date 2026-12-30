@@ -1,4 +1,4 @@
-<!-- Restructure and copyedit done by Claude Sonnet 5.5. Rule content is unchanged from the human-written original; only grouping, wording and typos were touched. Reading-column token references updated by DeepSeek V4.1 Flash 1214 Free. -->
+<!-- Restructure and copyedit done by Claude Sonnet 5.5. Rule content is unchanged from the human-written original; only grouping, wording and typos were touched. Reading-column token references updated by DeepSeek V4.1 Flash 1214 Free. Anti-UI, line-free, colour, and layout preferences updated by Gemini Neon. -->
 
 # thegadfly.news
 
@@ -9,7 +9,7 @@ Satirical school newspaper. Jekyll static site on GitHub Pages (no custom plugin
 ### Code
 - No inline CSS or JS in new code. Styles go in `css/`, scripts in `js/`.
 - Existing inline JS on the comics, extras, group pictures and consent pages is known. Don't refactor it and don't copy the pattern.
-- Vanilla JS only, no libraries. The only intended scripts are the burger menu and the Vim keybinds. Prefer HTML/CSS; add JS only when CSS can't do it.
+- Vanilla JS only, no libraries. Prefer HTML/CSS; add JS only when CSS can't do it (e.g., burger menu, Vim keybinds, procedural history arrows in `js/history-arrows.js`, and playful anti-UI interactions in `js/play.js`).
 - Leave two newlines at the end of every file unless that breaks functionality.
 - Leave detailed comments in code, especially where the code reflects a human-driven design decision. Each comment should explain how the code serves the prompt or design goal.
 
@@ -30,7 +30,8 @@ Satirical school newspaper. Jekyll static site on GitHub Pages (no custom plugin
 
 ### Links and colour
 - All external links must be gadfly-green (as defined in the CSS), unless stated otherwise (e.g. in the footer) for readability or style reasons. There must never be any unstyled links anywhere.
-- When colour is used, it must be gadfly-green and no other colour. Black, white, cream, grey, etc. don't count as "colours" for this rule and are allowed; red, blue, purple, etc. are not. Other shades of green are allowed in special cases.
+- When colour is used, it must be gadfly-green and no other colour. Black, cream, grey, etc. don't count as "colours" for this rule and are allowed; red, blue, purple, etc. are not. Other shades of green are allowed in special cases.
+- Avoid pure white (`#fff`) wherever possible; use warm cream (`var(--off-white)`, `#fffdf4`) so elements don't look like chalky white-on-cream.
 
 ### Attribution
 - Whenever an AI agent writes copy it must add a comment in the form "Copy/Documentation/etc done by MODEL NAME".
@@ -58,12 +59,17 @@ The site is slim on desktop and roomier on small screens and touch. Desktop is t
 ### Type and controls
 - Base type is 1rem / 1.6.
 - Display type is smaller than instinct suggests: hero ≈ 2.25rem, section headings ≈ 1.15–1.5rem. Headings stay Cormorant.
-- Buttons are small: `min-height: var(--tap-target)` (2.25rem on desktop, 2.75rem on touch). The footer Jump To Top is a small ghost button, not a full button.
+- Buttons are small: `min-height: var(--tap-target)` (2.25rem on desktop, 2.75rem on touch). The footer Jump To Top is an inverted-cream tilted button in the asymmetric colophon (and dodges desktop hover twice).
 
-### Layout
-- Hairlines only, used sparingly. No double rules and no stripes per section. Group with whitespace, not lines.
+### Anti-UI, layout, and interactivity
+- **Embrace "anti-UI" & playfulness:** Traditionally "bad" or mildly mischievous UI is welcome when it serves the satire—for example, an unpausable spinning FAQ oval on desktop, a dodging Jump To Top button, skittish/clickable mascots, loose-letterpress headings, pokeable author portraits, and click-to-reroll history arrows. Make as much of the site interactive and fun as possible without breaking archive/PDF access or keyboard/touch use.
+- **No decorative grey divider lines:** Never add grey hairline dividers (no FAQ circle tracks, no hero rules, no section/author/FAQ/extras/footer/newsletter grey stripes). Guide the eye with whitespace, alignment, and surface shifts instead. Functional green-tinted outlines are fine where boundaries actually help (e.g., archive issue cards, form inputs).
+- **Break up grid-locked symmetry:** Prefer mismatched, asymmetric, and offset layouts over rigid uniform grids (staggered history boxes, swirling oval FAQ with counter-clockwise central mascot on desktop and stepped FAQ on mobile/tablet, tilted desk-scattered issue cards, alternating left/right author cards, staggered borderless group photos, indented extras items).
+- **Full-width prose:** Editorial copy sections (such as "About The Gadfly" and author bios) span the full container width rather than sitting left-skewed in a narrow column.
+- **History arrows:** Thick solid gadfly-green ink paths (never dotted), smooth turns with generous minimum turning radius, free to loop/cross over themselves and roam through open space, never clipping under/through boxes, targeting both sides and tops of boxes, with arrowheads arriving squarely at 70°–110° to the target box edge. No little circles next to history titles.
+- **Author bios:** Photo size comes from `--author-image-size`; the bio/photo gap comes from `--author-gap` on the `.author-card` grid gap. On `≥768px`, even cards flip the portrait to the right and right-align the author's name, role title, and bio text beside it. The group photo's wrapper needs `.author-group-photo` for spacing to apply, and group photos stay borderless on cream stock.
+- **Footer:** Asymmetric dark-green editorial colophon with no sitemap—oversized staggered contact links on the left, dodging Jump To Top and clickable mascot + copyright on the right.
 - Sticky sub-navs are one line and horizontally scrollable on small screens, never a tall wrapped sticky block.
-- Author bios: photo size comes from `--author-image-size`; the bio/photo gap comes from `--author-gap` on the `.author-card` grid gap. The group photo's wrapper needs `.author-group-photo` for spacing to apply.
 - The wordmark image carries a small `translateY` optical nudge because it sits high in its viewBox. Don't compensate with header padding instead.
 - Images keep their `width`/`height` attributes.
 

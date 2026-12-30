@@ -85,11 +85,11 @@ components:
   header-cta-hover:
     backgroundColor: "{colors.mint-green}"
   footer-jump:
-    backgroundColor: "transparent"
-    textColor: "{colors.mint-green}"
+    backgroundColor: "{colors.off-white}"
+    textColor: "{colors.dark-green}"
     typography: "{typography.label}"
     rounded: "{rounded.sm}"
-    padding: "0.35rem 0.7rem"
+    padding: "0.45rem 1rem"
   consent-submit:
     backgroundColor: "{colors.accent-red}"
     textColor: "{colors.off-white}"
@@ -104,25 +104,26 @@ components:
     rounded: "{rounded.sm}"
     padding: "0.5rem 0.75rem"
 ---
-<!-- Documentation, polish pass (extras, comics, and footer), and reading-width revision done by DeepSeek V4.1 Flash 1214 Free -->
+<!-- Documentation, polish pass (extras, comics, and footer), and reading-width revision done by DeepSeek V4.1 Flash 1214 Free. Anti-UI, line-free, asymmetric layout, procedural arrows, swirling FAQ, and colophon footer revisions documented by Gemini Neon. -->
 
 # Design System: The Gadfly
 
 ## Overview
 
-**Creative North Star: "The Print-Room Broadsheet"**
+**Creative North Star: "The Unruly Print-Room Broadsheet (Anti-UI)"**
 
-The Gadfly's site reads like a school newsroom broadsheet set in green ink on warm cream stock: a deep gadfly-green masthead and dark-green footer frame a single off-white reading sheet, Cormorant serifs carry every heading, label, and line of body text, and hairline rules separate content where cards and shadows would normally go. Density is the house style. Desktop is the primary target and stays compact—small controls, slim gutters, and section padding that sits between 1rem and 1.75rem—while narrow screens and coarse pointers are the accommodation, loosening gutters, tap targets, and the wordmark height back up to thumb-friendly sizes.
+The Gadfly's site reads like a student-run satirical broadsheet set in green ink on warm cream stock—deliberately embracing playful **"anti-UI"** over polite corporate polish. A deep gadfly-green masthead and asymmetric dark-green colophon footer frame a cream reading sheet (`#fffdf4`), Cormorant serifs carry every heading, label, and line of body copy, and **whitespace, asymmetry, and offset layouts** guide the eye instead of grey divider lines or rigid grids. Pure white (`#fff`) is avoided wherever possible so nothing feels like chalky white-on-cream.
 
-The tone is deadpan editorial, not corporate: the layout is orderly and archival (issue grid, timeline, FAQ, document pages), while the comics, extras, and group-picture pages keep their own paper-scoped skins that inherit the same tokens and lightbox grammar. Motion is sparse—a 0.25s ease for links, buttons, and the collapsing nav, plus handmade liveliness confined to the extras bug-swatting minigame—and every interactive surface exposes a 2px gadfly-green focus outline (off-white on the dark header and footer).
+Desktop is the primary target and stays compact—small controls, slim gutters, and full-width editorial prose—while narrow screens and coarse pointers loosen gutters, tap targets, and the wordmark height back up to thumb-friendly sizes. Instead of static templates, the site is packed with mischievous, tactile interactions: an unpausable swirling FAQ oval with a counter-clockwise spinning mascot in the center, procedurally generated solid-ink history arrows that loop smoothly and land squarely at box edges (rerolling when "Our History" is clicked), a skittish clickable mascot, loose-letterpress headings, a footer Jump To Top button that dodges desktop hover twice, pokeable author portraits, a stubborn shaking "Coming Soon" card, and the extras bug-swatting minigame.
 
-Confirmed rejections: saturated secondary colour, pill buttons, card-stacked dashboards, glass or blur decoration, heavy ambient shadows, decorative icons, and departing from the Cormorant pair. The one deliberate exception to the green-only colour rule is the consent form, which uses a restrained Gadfly red for selected options and the submit button.
+Confirmed rejections: decorative grey divider lines (`border-top`/`border-bottom` stripes, orbit tracks, footer rules), pure white (`#fff`) backgrounds/mats on cream, rigid uniform grids, generic 3-column or sitemap footers, saturated secondary colour, pill buttons, glass or blur decoration, heavy ambient shadows, decorative icons, and departing from the Cormorant pair. The one deliberate exception to the green-only colour rule is the consent form, which uses a restrained Gadfly red for selected options and the submit button.
 
 **Key Characteristics:**
-- Deep gadfly-green chrome (#09461d) over warm off-white paper (#fffdf4), with mint-green (#e1e7e3) as the only secondary surface tint.
+- Deep gadfly-green chrome (`#09461d`) over warm off-white paper (`#fffdf4`), with mint-green (`#e1e7e3`) as the secondary surface tint; pure `#fff` is avoided.
 - Cormorant Garamond for display, headings, and UI labels; Cormorant Infant for body copy and form controls; both self-hosted, with no sans-serif or monospace voice.
+- Zero decorative grey divider lines anywhere; spacing, offset rhythm, and surface shifts organize content, with subtle green-ink outlines reserved for functional boundaries (archive issue cards, form inputs, hover cues).
+- Deliberate asymmetry and playful anti-UI motion: unpausable desktop FAQ oval + counter-clockwise central mascot, staggered history boxes with thick solid procedural arrows (`js/history-arrows.js`), desk-scattered tilted issue cards, alternating left/right-aligned author rows, borderless staggered group photos, and site-wide playful triggers (`js/play.js`).
 - Compact desktop-first density; touch and narrow screens restore 2.75rem tap targets, wider gutters, and a larger wordmark through token overrides in `@media (max-width: 767px), (pointer: coarse)`.
-- Flat tonal layering and 1px/1.5px hairlines; shadows are reserved for the wordmark and burger icons, the comic panel hover lift, and the extras play area.
 - 4px corner radius everywhere, with full circles reserved for 48px lightbox controls (44px at ≤600px).
 - Human-written copy and real assets only: agents never write user-facing text, generate or edit images, or touch PDFs.
 
@@ -157,9 +158,9 @@ Comics scopes a single quiet hairline on paper: `rgba(11, 19, 12, 0.14)` (`--c-l
 ### Named Rules
 **The Green-Ink Rule.** Colour is gadfly-green and neutrals first; other greens (mint #e1e7e3, sage #5d8a6b, dark-green #0b130c) may join it. The only non-green accent is Gadfly red (#9e2b25, #7c211c, #fdf4f3), quarantined to the consent form.
 
-**The Cream Sheet Rule.** Main reading content sits on an off-white sheet (#fffdf4) framed by gadfly-green header chrome and a dark-green footer. No gradients, glass, or coloured panels on the reading surface.
+**The Cream Sheet & No-Pure-White Rule.** Main reading content sits on warm off-white cream stock (#fffdf4) framed by gadfly-green header chrome and a dark-green colophon footer. Avoid pure white (`#fff`) wherever possible so panels, mats, and cards never clash as chalky white-on-cream. No gradients, glass, or coloured panels on the reading surface.
 
-**The Dark-Footer Recede Rule.** The footer sitemap is deliberately dimmed to #768079 (not mint-green) so it recedes into dark-green while remaining AA-readable; hover returns links to off-white with an underline. Footer external links are off-white as a documented readability exception to the green-external-link rule.
+**The No-Grey-Lines Rule.** Decorative grey divider lines are banned across the site—no hero hairlines, no FAQ orbit tracks or row dividers, no author/extras/newsletter/footer divider stripes, and no sticky-nav bottom lines. Layout, spacing, and surface shifts guide the eye on their own; functional outlines (archive issue cards, form inputs) use subtle gadfly-green ink tints (`rgba(9, 70, 29, 0.26–0.3)`). Footer external links stay off-white/mint as a documented readability exception to the green-external-link rule.
 
 Text selection uses mint-green with dark-green text so the highlight stays visible on both the cream sheet and green chrome; scrollbars pair gadfly-green with off-white, and form carets stay gadfly-green.
 
@@ -262,18 +263,14 @@ Mobile nav: absolutely positioned beneath the header, full width, z-index 1000, 
 Desktop inline nav (≥1024px and `pointer: fine`): static, transparent, block display; list row centered with `gap: 0.25rem`; links 0.95rem, `padding: 0.45rem 0.75rem`, 4px radius; hover background `rgba(255, 255, 255, 0.08)`. Header grid becomes `"logo nav cta"` with `1.5rem` gap; CTA right-aligned auto width.
 
 ### Footer
-A dark, quiet colophon in dark-green (#0b130c) with mint text, off-white links, a compact ghost jump button, and a dimmed full sitemap.
+An asymmetric dark-green editorial colophon in `#0b130c` with no sitemap and no grey divider lines.
 
-`footer`: flex column, `gap: 0.6rem`, padding `0.875rem max(var(--gutter), env(safe-area-inset-right, 0px)) calc(0.875rem + env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px))`, background dark-green, color mint-green, font-size 0.85rem. `.footer-main`: grid `minmax(0, 1fr) auto minmax(0, 1fr)`, align-items center, `gap: 0.6rem 1.5rem`, keeping the contact links centred on the page between the unequal side items. `.footer-copy`: start-aligned, margin 0, italic, line-height 1.4, mint-green at opacity 0.8. `.footer-links`: centre-aligned flex wrap, `gap: 0.35rem 0.8rem`, margin 0, Cormorant Garamond 600, line-height 1.4; links off-white, no underline, transition color; hover and focus-visible mint-green with underline and `text-underline-offset: 0.2em`; `.footer-sep` mint at opacity 0.4, weight 400.
-
-`.footer-jump`: compact ghost control, not a full-size button: end-aligned inline-flex centered, `min-height: var(--tap-target)`, transparent background, mint-green text, `border: 1px solid rgba(225, 231, 227, 0.4)` (clears 3:1 on dark-green), 4px radius, `padding: 0.35rem 0.7rem`, Cormorant Garamond 600 0.8rem with `letter-spacing: 0.04em`, line-height 1.4; hover and active off-white text, border `rgba(255, 255, 255, 0.55)`, background `rgba(255, 255, 255, 0.06)`.
-
-`.footer-sitemap`: `border-top: 1px solid rgba(255, 255, 255, 0.12)`, padding-top 0.6rem, Cormorant Garamond 600 with `letter-spacing: 0.02em`. List is 0.78rem, centred inline flow with `line-height: 2` and `text-wrap: balance` so wrapped lines stay balanced instead of stranding one link; `li` are inline and nowrap; dot separators "·" in #768079 with 0.55rem inline margin; links #768079, no underline, transition color; hover and focus-visible off-white plus underline and 0.2em offset. At `(max-width: 767px), (pointer: coarse)` the footer stacks centred with 0.6rem gaps and `padding-block: 1rem calc(1rem + env(safe-area-inset-bottom, 0px))`; `.footer-main` becomes a centred flex column with 0.5rem gap; sitemap dots hide and items take 1rem inline margin so wrapped rows stay clean.
+`footer`: dark-green (`#0b130c`), padding `clamp(1.75rem, 4.5vw, 2.85rem) var(--gutter) calc(clamp(1.5rem, 3.5vw, 2.25rem) + env(safe-area-inset-bottom, 0px))`, `overflow-x: clip`. `.footer-colophon` caps at `--container-max` (68rem), flex-wrap with `align-items: flex-end; justify-content: space-between; gap: 1.75rem 2.5rem`. On the left, `.footer-contact` stacks oversized Cormorant Garamond links (`.footer-big-link`, `clamp(1.35rem, 3vw, 2.1rem)`): `@the.gadfly.news` in off-white 600 and `thegadfly.team@proton.me` indented right in italic mint-green 400, both tilting gently on hover. On the right, `.footer-aside` stacks the jaunty tilted inverted-cream `.footer-jump` button (`rotate(2deg)`, which dodges desktop mouse hover twice via `--jump-dodge` in `js/play.js` before surrendering) above `.footer-stamp`, which pairs a clickable peeking `.footer-mascot` (`height: 2.8rem`, `rotate(-8deg)`) with italic `.footer-copy` (`© 2026 The Gadfly Team`). At `(max-width: 767px), (pointer: coarse)`, the colophon stacks left-aligned with `.footer-aside` running as a spaced bottom row.
 
 ### Issue Cards
-A compact catalogue of paper covers separated by borders, not shadows.
+Tilted print copies on cream stock with subtle green-ink outlines—never pure white-on-cream.
 
-`.issues-grid`: `grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr))` (12rem from 768px), `gap: clamp(0.75rem, 1.5vw, 1.25rem)`, `margin-top: clamp(1rem, 2.5vw, 1.5rem)`. `.issue-card`: block anchor, off-white background, `1px solid var(--line)`, 4px radius, overflow hidden, no underline, ink colour, transition border-color; hover border-color gadfly-green. `.issue-card.coming-soon`: `cursor: default`; it stays muted through ink-soft title and ink-faint date tones rather than a parent opacity stack so the text keeps AA contrast; hover keeps line border. `.issue-thumbnail`: block, width 100%, `aspect-ratio: 8.5 / 11`, `object-fit: cover`, `border-bottom: 1px solid var(--line)`. `.issue-info`: `padding: 0.5rem 0.75rem`; h2 1.05rem margin `0 0 0.25rem`; `.issue-date` 0.85rem italic ink-soft. `.coming-soon-placeholder`: flex center, width 100%, 8.5/11 aspect ratio, mint-green background, line border-bottom; inner span is Cormorant Garamond 600 italic, `clamp(1rem, 3vw, 1.6rem)`, gadfly-green, letter-spacing 1px; coming-soon h2 uses ink-soft and date ink-faint.
+`.issues-grid`: `grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr))` (12rem and `align-items: start` from 768px), `gap: clamp(0.75rem, 1.5vw, 1.25rem)`. At `≥768px`, cards carry staggered vertical margins (`0–1.1rem`) and desk-scatter angles (`±1.1°–1.6°`) that straighten (`rotate(0deg) translateY(-4px)`) with a soft lift shadow on hover. `.issue-card`: `background: var(--off-white)`, `1px solid rgba(9, 70, 29, 0.26)` border sharpening to `var(--gadfly-green)` on hover, 4px radius. `.issue-thumbnail`: 8.5/11 cover with mint-green loading background and `1px solid rgba(9, 70, 29, 0.16)` bottom rule; first four issues load eagerly. `.issue-card.coming-soon`: `cursor: pointer`, muted ink tones, and triggers a stubborn refusal shake (`.is-shaking`) when clicked via `js/play.js`.
 
 ### Document Pages
 The legal and citation reading sheet: 52rem wide, centred, with a ruled title and generous line-height.
@@ -282,24 +279,24 @@ The legal and citation reading sheet: 52rem wide, centred, with a ruled title an
 
 Body links inside `main` default to gadfly-green with green-hover on hover; `.text-link` and `.text-link.strong` (600) make the colour explicit; `.subtle-link` and its hover inherit colour and remove underline.
 
-### Homepage Hero, Timeline, and FAQ
-The editorial homepage: a centered mascot-and-tagline hero, a green-ruled timeline, and hairline-separated FAQ entries.
+### Homepage Hero, Winding History, and Swirling FAQ
+The anti-UI editorial front page: a lively mascot hero, full-width drop-cap lead, staggered history trail with procedural solid arrows, and an unpausable swirling FAQ oval.
 
-`.hero-section`: text centered, `padding: var(--section-pad)`, off-white background; h1 `clamp(1.75rem, 4vw, 2.25rem)`, margin-bottom 0.5rem; `.hero-mascot`/`.hero-image` height `var(--hero-image-size)` (`clamp(5rem, 16vw, 7.5rem)`), width auto, centered, `margin: 0 auto 1rem`, `object-fit: contain`; `.intro-text` max-width `var(--measure)` (68ch), centered, ink-soft, `clamp(1rem, 2vw, 1.125rem)`, italic.
+`.hero-section`: text centered, off-white background, no bottom hairline rule; `.hero-mascot` is skittish on hover and performs buzz/loop antics on click (`js/play.js`); clicking the hero `<h1>` (or the 404 code) jostles individual letters like loose metal letterpress blocks, resetting every 4th click. `.about-lead`: spans the full container width with a classic Cormorant Garamond green drop cap (`::first-letter`).
 
-`.timeline-item`: `margin-bottom: 1.25rem`, `padding-left: 1.5rem`, `border-left: 3px solid var(--gadfly-green)`; last child margin 0; h3 `margin: 0 0 0.5rem`; p ink-soft, margin 0. `.faq-item`: `margin-bottom: 1.25rem`, `padding-bottom: 1.25rem`, `border-bottom: 1px solid var(--line)`; last child removes border, padding, and margin; h3 `margin: 0 0 0.5rem`; p ink-soft, margin 0.
+`.history-trail`: staggered alternating left/right `.timeline-item` blocks with varied widths and horizontal offsets (`:nth-of-type`), **no little circles next to titles**, and **no grey lines**. `js/history-arrows.js` generates fresh random **thick solid** gadfly-green SVG arrows (`2.5–3.0px` desktop, `2.2–2.6px` mobile) on each load (and on clicking the "Our History" heading): smooth self-crossing loops, wide arcs, and rolling waves that roam open cream pockets, never clip into or under text boxes, enforce a generous minimum turning radius, target both sides and tops of boxes, and arrive squarely within `70°–110°` of the target box edge.
+
+`.faq-list`: On mobile and tablet (`<1024px` or `pointer: coarse`), a stepped alternating left/right flow with varied widths and no grey divider lines. At `≥1024px` and `(pointer: fine)`, a compact, less-obvious **swirling horizontal oval** (`scaleX(1.62)` / inverse-`scaleX` transform math keeping text undistorted and upright) of left-aligned rectangular `.faq-item` cards with transparent backgrounds, uneven angles, slight radius wobble (`0.94×–1.06×`), and tiny tilts (`±1.1°–1.8°`). The oval rotates clockwise (`34s linear infinite`) and **never pauses** on hover/focus (hovered cards squirm `±3.5°`). A `.faq-mascot` sits dead-centre spinning **counter-clockwise** (`18s linear infinite`), hidden on mobile/touch.
 
 ### Author Cards
-A directory of people with square portraits and hairline row dividers.
+An alternating directory of people separated purely by whitespace, with no grey divider lines.
 
-`.authors-grid`: grid, gap 0, `margin-top: clamp(1rem, 2.5vw, 1.5rem)`. `.author-card`: grid `auto minmax(0, 1fr)`, `gap: var(--author-gap)` (`clamp(0.625rem, 1.75vw, 1.125rem)`), align start, `padding: 0.875rem 0`, `border-top: 1px solid var(--line)`; first child has no top border. `.author-image`: square `var(--author-image-size)` (`clamp(5.5rem, 14vw, 7rem)`), `aspect-ratio: 1`, `object-fit: cover`, 4px radius. `.author-info`: min-width 0; h2 `margin: 0 0 0.5rem`; p margin 0; `.author-role` `margin-bottom: 0.5rem !important`, ink-soft, 0.9rem italic; author-name links inherit the heading colour and reveal an underline on hover. At ≤600px the card stacks into one centered column with `text-align: center` and auto inline margins on paragraphs. `.author-group-photo` supplies `margin-top: clamp(2rem, 5vw, 3.5rem)` for the group photo after author lists. `.inline-image`: block, width auto, height auto, max-width 100%, `max-height: 37.5rem`, centered, `object-fit: contain`, 4px radius.
+`.authors-grid`: grid with `gap: clamp(1.25rem, 3vw, 2rem)`. `.author-card`: grid `auto minmax(0, 1fr)` (flipping to `minmax(0, 1fr) auto` with `order: 2` portrait on even cards at `≥768px`), `gap: var(--author-gap)`, no top border. Even cards on `≥768px` right-align the entire `.author-info` column (name, role title, and full-width bio paragraph) beside the right-aligned portrait. `.author-image`: square `var(--author-image-size)`, borderless on mint loading placeholder, tilted `±0.8deg` on desktop (straightening on hover), and spins playfully when clicked (`js/play.js`). `.author-group-photo` sits borderless on cream stock (no white mat) with a subtle hover lift. At ≤600px cards stack centred in one column.
 
 ### Group Pictures and Lightbox
-A grid of issue group photos that opens a paper lightbox to reveal the issue's team.
+Borderless snapshots staggered on cream stock that open a paper lightbox to reveal the issue's team.
 
-`.groupies-section`: max-width `var(--container-max)`, centered, `padding: 0 var(--gutter) clamp(1.5rem, 4vw, 2rem)`; h1 `margin-top: clamp(1rem, 3vw, 1.5rem)`, centered. `.groupies-grid`: grid `repeat(auto-fit, minmax(min(100%, 20rem), 1fr))`, `gap: clamp(1rem, 2vw, 1.5rem)`, max-width 60rem, `margin: clamp(1rem, 2.5vw, 1.5rem) auto 0`. `.groupie-card`: flex column centered, `gap: clamp(0.5rem, 2vw, 0.875rem)`, `padding: 0.875rem 0`, centered text; h2 `clamp(1.1rem, 2.5vw, 1.35rem)`, margin 0; img width 100%, height auto, object-fit cover, 4px radius, `cursor: zoom-in`. `.groupies-section .groupies:focus-visible` uses a 2px gadfly-green outline with 2px offset.
-
-`.g-lightbox`: fixed inset 0, z-index 2000, hidden until `.open`; flex column centered, `gap: clamp(0.8rem, 3vw, 1.2rem)`, off-white background, safe-area padding, overscroll contain; title Cormorant Garamond 600 `clamp(1.25rem, 3.5vw, 1.75rem)` green, centered; subtitle italic ink-soft with `margin: -0.4rem 0 0`; `.g-lb-grid` grid `repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr))`, centered items, `gap: clamp(0.75rem, 3vw, 1.2rem)`, max-width 56.25rem, max-height 65vh/65dvh, padding 0.5rem, `overflow-y: auto`, overscroll contain. `.g-lb-author img` `clamp(6.5rem, 18vw, 9.375rem)` square cover, 4px radius, mint-green loading background; author name Cormorant Garamond 600 green, `margin-top: 0.5rem`. `.g-lb-close`: absolute top/right `calc(1rem + env(safe-area-inset-*))`, 48px circle, `1.5px solid var(--line)`, off-white background, green 1.6rem glyph, cursor pointer, transition border-color/background-color; hover border gadfly-green and mint-green background; focus-visible same plus `outline: 2px solid var(--gadfly-green); outline-offset: 2px`.
+`.groupies-section`: max-width `var(--container-max)`, centered; `.groupies-grid`: 2-column responsive grid (`align-items: start` at `≥768px`, staggering even cards down `1.65rem` with `±0.55deg` tilt). `.groupies` images sit borderless on cream stock (no white mat or resting grey border), straightening and lifting on hover. `.g-lightbox` fades in smoothly (`@keyframes g-lb-in`) on `var(--off-white)` paper with borderless square author portraits and a 48px circular close button.
 
 ### Comics Archive
 The funny pages: a paper-scoped page with a quiet sticky contents row of chips, rule-free issue heads, and white-matted panels whose height follows the artwork.
@@ -345,22 +342,24 @@ Centred error sheets with mascot, oversized code, and button row.
 ## Do's and Don'ts
 
 ### Do:
+- **Do** embrace playful "anti-UI" and interactive personality (unpausable swirling FAQ oval with counter-clockwise central mascot, dodging desktop Jump To Top, skittish/clickable mascots, loose-letterpress headings, pokeable portraits, click-to-reroll history arrows, stubborn shaking Coming Soon card).
 - **Do** keep body text in Cormorant Infant and headings, buttons, and navigation in Cormorant Garamond, using the self-hosted woff2 files with `Georgia, serif` fallback.
-- **Do** use gadfly-green (#09461d) for headings, primary buttons, body links, focus outlines, and editorial accents; use green-hover (#0a5523) for hover on primary actions and links.
-- **Do** set reading surfaces on off-white (#fffdf4) with ink (#2b2b26) body text and ink-soft (#55554e) for secondary copy; use mint-green (#e1e7e3) for the newsletter band, secondary hovers, and loading placeholders.
-- **Do** frame the cream sheet with a gadfly-green masthead and dark-green footer; separate content with whitespace and 1px/1.5px hairlines rather than cards or shadows.
+- **Do** use gadfly-green (#09461d) for headings, primary buttons, body links, focus outlines, procedural history arrows, and editorial accents; keep reading surfaces on warm off-white cream (`#fffdf4`) and avoid pure white (`#fff`) wherever possible.
+- **Do** guide the eye with whitespace, asymmetric/offset layouts, and surface shifts rather than grey divider lines; reserve subtle green-ink outlines for functional boundaries (archive issue cards, form inputs).
+- **Do** let editorial prose ("About The Gadfly", author bios) fill the full container width, and right-align the entire author column (name, role, bio) when an author's portrait is on the right (`≥768px`).
 - **Do** keep desktop compact by editing the `:root` tokens (`--container-max` 68rem, `--document-max` 52rem, `--gutter`, `--section-pad-block`, `--tap-target` 2.25rem, `--logo-height`, `--author-gap`, image-size tokens) and `--c-panel-w` (18rem) for comics, not one-off clamps.
 - **Do** restore roomier touch and narrow-screen values only in `@media (max-width: 767px), (pointer: coarse)` (2.75rem tap targets, wider gutters, 1.5rem section padding, larger wordmark) and the min-width blocks in §14 of `css/style.css`; keep the `(min-width: 1024px) and (pointer: fine)` inline-nav query in sync with `js/main.js`.
-- **Do** use 4px radii on buttons, inputs, cards, photos, and comic panels; reserve full circles for 48px lightbox controls (44px at ≤600px).
-- **Do** keep every comic panel uncropped at `height: auto`, sharing `--c-panel-w`; lead issue panels are 30rem, the first panel of ordinary issues is 22rem at ≥64rem, and panels go 100% at ≤480px.
-- **Do** keep the comics jump-nav on one line (auto-centring the active issue chip when it scrolls on small screens) and preserve the lightbox grammar: paper overlay, 48px circular icon controls in a centred row under the caption, 2px gadfly-green focus outlines, Escape/arrow keys, body scroll lock, preloading, and focus return to the opened panel.
-- **Do** keep the comics page line-light: only the sticky-nav hairline, lightbox image hairline, and circular control borders; no issue-head rules, no panel borders at rest, no dot separators, and no removed focus outlines.
+- **Do** keep every comic panel uncropped at `height: auto`, sharing `--c-panel-w` on warm `var(--c-paper)` cream; keep group photos borderless on cream stock.
+- **Do** keep the footer as an asymmetric dark-green editorial colophon with no sitemap.
 - **Do** preserve `width`/`height` attributes on images, the wordmark's `translateY(0.3rem)` optical nudge, the `.author-group-photo` spacing wrapper, and `env(safe-area-inset-*)` padding on header, footer, newsletter, and lightboxes.
-- **Do** keep external links in main content gadfly-green; footer links stay off-white/mint and the footer sitemap stays #768079 as documented readability exceptions.
 
 ### Don't:
+- **Don't** add decorative grey divider lines anywhere (no FAQ orbit tracks, no hero hairlines, no row dividers between FAQ/authors/extras, no newsletter or footer border lines, no sticky-nav rules).
+- **Don't** use pure white (`#fff`) on cream reading surfaces, mats, or cards.
+- **Don't** add a hover/focus pause to the spinning desktop FAQ oval, add circles next to history titles, make history arrows dotted or let them clip under boxes, or add a sitemap back into the footer.
+- **Don't** force rigid, grid-locked symmetry where staggered/offset asymmetry fits better.
 - **Don't** introduce red, blue, purple, or any non-green colour; other greens (sage #5d8a6b, mint #e1e7e3, dark-green #0b130c) are allowed, and Gadfly red (#9e2b25, #7c211c, #fdf4f3) stays quarantined to the consent form's selected options and submit button.
-- **Don't** use gradients on reading surfaces, glass or blur decoration, or ambient shadows; shadows appear only on the wordmark and burger drop-shadows, the comics hover lift (`translateY(-3px)` with `0 12px 28px rgba(11, 19, 12, 0.18)`, hover-capable pointers only), and the extras bug/swatter.
+- **Don't** use gradients on reading surfaces, glass or blur decoration, or heavy ambient shadows.
 - **Don't** replace or add fonts, and don't set UI labels or body copy in sans-serif or monospace.
 - **Don't** use pill buttons, rounded corners above 4px, or nested card-in-card layouts.
 - **Don't** invent new breakpoints or sprinkle one-off `clamp()` values through components; adjust the existing token knobs instead.

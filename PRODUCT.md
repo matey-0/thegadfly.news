@@ -1,6 +1,7 @@
 # Product
 
 <!-- impeccable:product-schema 1 -->
+<!-- Anti-UI & brand preferences updated by Gemini Neon -->
 
 ## Platform
 
@@ -40,7 +41,9 @@ A student-run satirical paper with a real constitution, democratic governance (s
 - Name: The Gadfly; mascot is a bug character created by the paper's artist (Lianne).
 - Fonts are fixed: Cormorant Infant and Cormorant Garamond.
 - All user-facing copy is human-written; AI must never write or rewrite copy (use `TODO: copy` placeholders).
-- Colour rule: gadfly-green is the only colour accent; no red/blue/purple.
+- Colour rule: gadfly-green is the only colour accent; no red/blue/purple. Avoid pure white (`#fff`) wherever possible in favour of warm cream (`#fffdf4`).
+- Visual craft: embrace playful "anti-UI" (deliberately mischievous, asymmetric, interactive, slightly unruly layouts rather than polished corporate grids), and avoid decorative grey divider lines everywhere.
+- Footer stays minimal and non-generic (asymmetric editorial colophon with no sitemap).
 - Hidden easter-egg pages and their silent-link tags must not be referenced or altered.
 - Buttondown, Web3Forms, hCaptcha markup/config, and consent-page wording are off-limits.
 - `_site/` is generated; `CNAME` is off-limits.
@@ -57,9 +60,10 @@ A student-run satirical paper with a real constitution, democratic governance (s
 
 1. The archive is sacred: every issue, its date, and its PDF must remain reachable and unaltered.
 2. Satire stays human: no AI-written copy anywhere user-facing, ever.
-3. The site serves the paper, not the other way round — chrome recedes, issues lead.
-4. Constraints are commitments: fixed fonts, the green-only palette, and off-limits services are part of the product's identity.
+3. Embrace anti-UI personality: the site should feel handmade, interactive, slightly mischievous, and asymmetric—not like a sterile template.
+4. Constraints are commitments: fixed fonts, the green-only palette (avoiding pure white and grey divider clutter), and off-limits services are part of the product's identity.
 
 ## Accessibility & Inclusion
 
 - Vanilla-JS burger menu with `aria-label`/`aria-expanded`/`aria-controls`; tap-target tokens exist for touch devices. No formal standard established yet. *(Inferred from code; confirm.)*
+

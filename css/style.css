@@ -90,6 +90,7 @@
 
     /* Motion */
     --transition: 0.25s ease;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ----------------------------------------------------------
@@ -105,6 +106,9 @@ html {
     height: 100%;
     background-color: var(--dark-green);
     scrollbar-color: var(--gadfly-green) var(--off-white);
+    /* Smooth scrolling lets "Jump To Top" and anchor links glide gently
+       instead of snapping abruptly; reduced-motion resets this to auto. */
+    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     visibility: visible !important;
@@ -199,7 +203,7 @@ header {
         "logo burger"
         "cta  cta";
     align-items: center;
-    gap: 0.75rem 1rem;
+    gap: 0.55rem 1rem;
     padding:
         calc(0.5rem + env(safe-area-inset-top, 0px))
         max(var(--gutter), env(safe-area-inset-right, 0px))
@@ -217,6 +221,13 @@ header {
 .logo-container a {
     display: inline-block;
     max-width: 100%;
+    transition: opacity var(--transition);
+}
+
+@media (hover: hover) {
+    .logo-container a:hover {
+        opacity: 0.9;
+    }
 }
 
 .logo-container img {
@@ -323,6 +334,12 @@ header {
     color: var(--mint-green);
 }
 
+.main-nav ul li a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+
 /* ----------------------------------------------------------
    4. Buttons (shared)
    ---------------------------------------------------------- */
@@ -348,7 +365,34 @@ header {
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--transition), color var(--transition);
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        transform 0.12s ease;
+}
+
+/* Subtle tactile press and playful hover tilt give controls physical
+   personality rather than rigid flat-button sterility. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .button:hover,
+    .cta-button:hover,
+    .newsletter-signup button:hover,
+    .embeddable-buttondown-form button:hover,
+    .contact-form button:hover {
+        transform: rotate(-1.1deg) translateY(-1px);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .button:active,
+    .cta-button:active,
+    .submit-btn:active,
+    .newsletter-signup button:active,
+    .embeddable-buttondown-form button:active,
+    .contact-form button:active {
+        transform: rotate(0deg) translateY(1px);
+    }
 }
 
 .button:hover,
@@ -418,13 +462,27 @@ main {
 
 .hero-section {
     text-align: center;
-    padding: var(--section-pad);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem) var(--gutter) clamp(1.25rem, 2.5vw, 2rem);
     background-color: var(--off-white);
 }
 
 .hero-section h1 {
     font-size: clamp(1.75rem, 4vw, 2.25rem);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
+}
+
+.hero-section h1.is-playful,
+.error-page .error-code.is-playful {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Individual letter spans allow clicking a display heading to jostle it
+   like unlocked metal letterpress blocks. */
+.play-letter {
+    display: inline-block;
+    transform: translateY(var(--ch-y, 0px)) rotate(var(--ch-rot, 0deg));
+    transition: transform 0.3s var(--ease-out);
 }
 
 .hero-mascot,
@@ -433,8 +491,53 @@ main {
     width: auto;
     height: var(--hero-image-size);
     max-width: 100%;
-    margin: 0 auto 1rem;
+    margin: 0 auto 0.9rem;
     object-fit: contain;
+    transition: transform 0.32s var(--ease-out);
+}
+
+.hero-mascot.is-playful,
+.error-page .error-image.is-playful,
+.footer-mascot.is-playful {
+    cursor: pointer;
+}
+
+/* Skittish hover scoot and click-triggered buzz/loop animations let
+   Lianne's mascot behave like an actual unruly bug on the page. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hero-mascot.is-skittish,
+    .error-page .error-image.is-skittish,
+    .footer-mascot.is-skittish {
+        transform: translate(var(--bug-x, 12px), -4px) rotate(var(--bug-rot, -6deg));
+    }
+}
+
+.hero-mascot.is-buzzing,
+.error-page .error-image.is-buzzing,
+.footer-mascot.is-buzzing {
+    animation: mascot-buzz 0.55s var(--ease-out);
+}
+
+.hero-mascot.is-looping,
+.error-page .error-image.is-looping,
+.footer-mascot.is-looping {
+    animation: mascot-loop 0.9s var(--ease-out);
+}
+
+@keyframes mascot-buzz {
+    0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+    20%  { transform: translate(-14px, -12px) rotate(-18deg) scale(1.08); }
+    45%  { transform: translate(18px, -6px) rotate(22deg) scale(0.95); }
+    70%  { transform: translate(-8px, -10px) rotate(-10deg) scale(1.05); }
+    100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes mascot-loop {
+    0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+    25%  { transform: translate(42px, -28px) rotate(120deg) scale(1.06); }
+    55%  { transform: translate(-36px, -36px) rotate(260deg) scale(0.96); }
+    80%  { transform: translate(10px, -8px) rotate(350deg) scale(1.04); }
+    100% { transform: translate(0, 0) rotate(360deg) scale(1); }
 }
 
 .intro-text {
@@ -446,34 +549,123 @@ main {
     text-align: center;
 }
 
+/* Front-page lead paragraph: spans the full content width so it aligns
+   with the rest of the sheet instead of skewing left, with a classic
+   newspaper drop cap for broadsheet print warmth. */
+.about-lead {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+.about-lead::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 3.1rem;
+    font-weight: 700;
+    line-height: 0.8;
+    padding: 0.08em 0.08em 0 0;
+    color: var(--gadfly-green);
+}
+
+.about-pointer {
+    margin-top: 1.1rem;
+}
+
+.about-pointer a {
+    display: inline-block;
+    transition:
+        color var(--transition),
+        text-decoration-color var(--transition),
+        transform 0.22s var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .about-pointer a:hover {
+        transform: translateX(3px);
+    }
+}
+
 /* ----------------------------------------------------------
    6. Timeline & FAQ
+   History entries sit in a loose, slightly asymmetric trail linked by
+   procedurally generated squiggly SVG arrows (js/history-arrows.js)
+   that weave behind and around the boxes. FAQ items break up the
+   grid-locked two-column block into an offset, stepped editorial flow.
    ---------------------------------------------------------- */
+.history-trail {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin-top: 0.75rem;
+}
+
+.history-arrows {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--gadfly-green);
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* Each milestone box sits cleanly above the arrow canvas with no circle
+   markers next to headings; js/history-arrows.js routes every solid arrow
+   around the boxes so nothing clips underneath. */
 .timeline-item {
-    margin-bottom: 1.25rem;
-    padding-left: 1.5rem;
-    border-left: 3px solid var(--gadfly-green);
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    margin: 0;
+    padding: 0.45rem 0.6rem;
 }
 
-.timeline-item:last-child {
-    margin-bottom: 0;
+.timeline-item:nth-of-type(even) {
+    align-self: flex-end;
 }
 
+.history-section h2.is-rerollable {
+    display: inline-block;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.18s var(--ease-out), color var(--transition);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .history-section h2.is-rerollable:hover {
+        color: var(--green-hover);
+        transform: rotate(-1deg);
+    }
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+}
+
+/* No grey divider stripes between FAQ items—stepped spacing guides the eye. */
 .faq-item {
-    margin-bottom: 1.25rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--line);
+    width: 92%;
 }
 
-.faq-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-    margin-bottom: 0;
+/* Hidden on narrow/touch screens where the FAQ uses the stepped list;
+   appears centred inside the desktop swirling oval (section 14). */
+.faq-mascot {
+    display: none;
+}
+
+.faq-item:nth-of-type(even) {
+    align-self: flex-end;
 }
 
 .timeline-item h3,
 .faq-item h3 {
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.4rem;
 }
 
 .timeline-item p,
@@ -487,25 +679,41 @@ main {
    ---------------------------------------------------------- */
 .authors-grid {
     display: grid;
-    gap: 0;
-    margin-top: clamp(1rem, 2.5vw, 1.5rem);
+    gap: clamp(1.25rem, 3vw, 2rem);
+    margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
 .author-group-photo {
-    margin-top: clamp(2rem, 5vw, 3.5rem);
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
 }
 
+/* Keep the clickable group photo borderless on cream stock—no white mat—
+   with a gentle lift on hover so it still feels clickable. */
+.author-group-photo a {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    transition:
+        transform 0.3s var(--ease-out),
+        box-shadow 0.3s var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .author-group-photo a:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(11, 19, 12, 0.14);
+    }
+}
+
+/* Grouped purely by generous spacing rather than horizontal grey rules. */
 .author-card {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--author-gap);
     align-items: start;
-    padding: 0.875rem 0;
-    border-top: 1px solid var(--line);
-}
-
-.author-card:first-child {
-    border-top: none;
+    padding: 0.5rem 0;
 }
 
 .author-image {
@@ -514,7 +722,22 @@ main {
     height: var(--author-image-size);
     aspect-ratio: 1;
     object-fit: cover;
+    background-color: var(--mint-green);
     border-radius: var(--radius-md);
+}
+
+.author-image.is-playful {
+    cursor: pointer;
+}
+
+.author-image.is-spinning {
+    animation: portrait-spin 0.65s var(--ease-out);
+}
+
+@keyframes portrait-spin {
+    0%   { transform: rotate(0deg) scale(1); }
+    40%  { transform: rotate(210deg) scale(1.08); }
+    100% { transform: rotate(360deg) scale(1); }
 }
 
 .author-info {
@@ -522,7 +745,7 @@ main {
 }
 
 .author-info h2 {
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.4rem;
 }
 
 .author-info p {
@@ -531,9 +754,15 @@ main {
 
 /* Author names are quiet links; underline on hover gives them a clear
    affordance without adding colour or decoration. */
+.author-info h2 a {
+    transition: color var(--transition);
+}
+
 .author-info h2 a:hover {
+    color: var(--green-hover);
     text-decoration: underline;
-    text-underline-offset: 0.16em;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
 }
 
 .author-role {
@@ -596,19 +825,37 @@ main {
     margin-top: clamp(1rem, 2.5vw, 1.5rem);
 }
 
+/* Each issue card sits on matching off-white stock with a subtle green-ink
+   outline so covers read cleanly against the cream page instead of white-on-cream. */
 .issue-card {
     display: block;
     background: var(--off-white);
-    border: 1px solid var(--line);
+    border: 1px solid rgba(9, 70, 29, 0.26);
     border-radius: var(--radius-sm);
     overflow: hidden;
     text-decoration: none;
     color: inherit;
-    transition: border-color var(--transition);
+    transition:
+        border-color var(--transition),
+        transform 0.3s var(--ease-out),
+        box-shadow 0.3s var(--ease-out);
 }
 
 .issue-card:hover {
     border-color: var(--gadfly-green);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .issue-card:not(.coming-soon):hover {
+        transform: rotate(0deg) translateY(-4px);
+        box-shadow: 0 12px 26px rgba(11, 19, 12, 0.16);
+    }
+}
+
+.issue-card:not(.coming-soon):hover .issue-info h2 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
 }
 
 .issue-thumbnail {
@@ -616,11 +863,14 @@ main {
     width: 100%;
     aspect-ratio: 8.5 / 11;
     object-fit: cover;
-    border-bottom: 1px solid var(--line);
+    /* Mint placeholder prevents blank cream holes while large cover
+       WebPs decode asynchronously. */
+    background-color: var(--mint-green);
+    border-bottom: 1px solid rgba(9, 70, 29, 0.16);
 }
 
 .issue-info {
-    padding: 0.5rem 0.75rem;
+    padding: 0.55rem 0.75rem 0.65rem;
 }
 
 .issue-info h2 {
@@ -636,13 +886,26 @@ main {
 }
 
 /* Keep the coming-soon card muted through ink tones rather than a parent
-   opacity stack, which would drop its title and date below AA contrast. */
+   opacity stack; clicking it triggers a playful refusal shake via play.js. */
 .issue-card.coming-soon {
-    cursor: default;
+    cursor: pointer;
+    border-color: rgba(9, 70, 29, 0.18);
 }
 
 .issue-card.coming-soon:hover {
-    border-color: var(--line);
+    border-color: rgba(9, 70, 29, 0.28);
+}
+
+.issue-card.coming-soon.is-shaking {
+    animation: stubborn-shake 0.42s ease;
+}
+
+@keyframes stubborn-shake {
+    0%, 100% { translate: 0 0; }
+    20%      { translate: -6px 0; }
+    40%      { translate: 6px 0; }
+    60%      { translate: -4px 0; }
+    80%      { translate: 3px 0; }
 }
 
 .coming-soon-placeholder {
@@ -652,7 +915,7 @@ main {
     width: 100%;
     aspect-ratio: 8.5 / 11;
     background: var(--mint-green);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid rgba(9, 70, 29, 0.16);
 }
 
 .coming-soon-placeholder span {
@@ -695,7 +958,7 @@ main {
 .embeddable-buttondown-form input[type="email"] {
     width: 100%;
     padding: 0.5rem 0.75rem;
-    border: 1.5px solid var(--line);
+    border: 1.5px solid rgba(9, 70, 29, 0.3);
     border-radius: var(--radius-sm);
     transition: border-color var(--transition);
 }
@@ -705,10 +968,21 @@ main {
     min-height: var(--tap-target);
 }
 
+.contact-form input:hover,
+.contact-form textarea:hover,
+.newsletter-signup input[type="email"]:hover,
+.embeddable-buttondown-form input[type="email"]:hover,
+.consent-form .field-group input:hover,
+.consent-form .field-group select:hover {
+    border-color: rgba(9, 70, 29, 0.6);
+}
+
 .contact-form input:focus,
 .contact-form textarea:focus,
 .newsletter-signup input[type="email"]:focus,
-.embeddable-buttondown-form input[type="email"]:focus {
+.embeddable-buttondown-form input[type="email"]:focus,
+.consent-form .field-group input:focus,
+.consent-form .field-group select:focus {
     border-color: var(--gadfly-green);
 }
 
@@ -738,7 +1012,7 @@ main {
     text-underline-offset: 0.16em;
 }
 
-/* Newsletter */
+/* Newsletter — separated naturally by the cream-to-mint shift, no grey rule. */
 .newsletter-signup {
     width: 100%;
     margin: 0;
@@ -747,7 +1021,6 @@ main {
         var(--gutter)
         calc(clamp(1rem, 3vw, 1.5rem) + env(safe-area-inset-bottom, 0px));
     background-color: var(--mint-green);
-    border-top: 1px solid var(--line);
     text-align: center;
 }
 
@@ -856,17 +1129,20 @@ main {
 }
 
 blockquote {
-    margin: 1.25rem 0;
-    padding-left: clamp(0.75rem, 3vw, 1rem);
-    border-left: 3px solid var(--line);
+    margin: 1.35rem 0;
+    padding: 0.2rem 0 0.2rem clamp(0.85rem, 3vw, 1.25rem);
+    border-left: 2px solid var(--gadfly-green);
     color: var(--ink-soft);
+    font-style: italic;
 }
 
-/* 9b. Markdown document pages (no section wrappers) */
+/* 9b. Markdown document pages (no section wrappers)
+   More space above each heading than below it keeps every article
+   visually bound to its own prose rather than floating midway. */
 .document-page > h2 {
     font-size: clamp(1.15rem, 2.5vw, 1.5rem);
-    margin: 1.5rem 0 0.75rem;
-    padding-bottom: 0.35rem;
+    margin: 1.9rem 0 0.7rem;
+    padding-bottom: 0.25rem;
 }
 
 .document-page > h2:first-of-type {
@@ -926,25 +1202,28 @@ blockquote {
     text-decoration: none;
 }
 
-/* Plain body links (e.g. markdown pages) default to green */
-main a:not([class]) {
-    color: var(--gadfly-green);
-}
-
-main a:not([class]):hover {
-    color: var(--green-hover);
-}
-
+/* Plain body links (e.g. markdown pages) default to green with a fine
+   editorial hairline underline that deepens on hover instead of harsh
+   default browser underlines cutting across descenders. */
+main a:not([class]),
 .text-link {
     color: var(--gadfly-green);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: rgba(9, 70, 29, 0.38);
+    text-decoration-skip-ink: auto;
+    transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+main a:not([class]):hover,
+.text-link:hover {
+    color: var(--green-hover);
+    text-decoration-color: currentColor;
 }
 
 .text-link.strong {
     font-weight: 600;
-}
-
-.text-link:hover {
-    color: var(--green-hover);
 }
 
 .x-footnote {
@@ -985,6 +1264,7 @@ main a:not([class]):hover {
     max-width: 100%;
     margin: 0 auto 2rem;
     object-fit: contain;
+    transition: transform 0.32s var(--ease-out);
 }
 
 .error-page .error-lead {
@@ -1003,157 +1283,139 @@ main a:not([class]):hover {
 
 /* ----------------------------------------------------------
    12. Footer
+   Asymmetric editorial colophon: bold stacked display links on
+   the left, a jaunty dodging Jump To Top button and peeking
+   Gadfly mascot + copyright stamp offset on the right. No
+   sitemap, no generic 3-column bar, and no grey divider lines.
    ---------------------------------------------------------- */
 footer {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
     padding:
-        0.875rem
+        clamp(1.75rem, 4.5vw, 2.85rem)
         max(var(--gutter), env(safe-area-inset-right, 0px))
-        calc(0.875rem + env(safe-area-inset-bottom, 0px))
+        calc(clamp(1.5rem, 3.5vw, 2.25rem) + env(safe-area-inset-bottom, 0px))
         max(var(--gutter), env(safe-area-inset-left, 0px));
     background-color: var(--dark-green);
     color: var(--mint-green);
-    font-size: 0.85rem;
+    overflow-x: clip;
 }
 
-/* Equal side tracks keep the contact links centred on the page instead
-   of drifting with the unequal widths of the copyright and jump button.
-   The stacked layout in section 14 drops back to a centred flex column. */
-.footer-main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    gap: 0.6rem 1.5rem;
-}
-
-/* Copyright is the quiet colophon line, so it takes the italic aside voice. */
-.footer-copy {
-    justify-self: start;
-    margin: 0;
-    font-style: italic;
-    line-height: 1.4;
-    color: var(--mint-green);
-    opacity: 0.8;
-}
-
-/* Contact links share the display-label voice of the header nav. */
-.footer-links {
-    justify-self: center;
+.footer-colophon {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem 0.8rem;
-    margin: 0;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.75rem 2.5rem;
+    max-width: var(--container-max);
+    margin: 0 auto;
+}
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+}
+
+/* Oversized Cormorant Garamond links carry the footer like a real zine
+   colophon rather than tiny boilerplate text. */
+.footer-big-link {
+    display: inline-block;
+    color: var(--off-white);
     font-family: var(--font-display);
     font-weight: 600;
-    line-height: 1.4;
-}
-
-.footer-sep {
-    color: var(--mint-green);
-    opacity: 0.4;
-    font-weight: 400;
-    user-select: none;
-}
-
-.footer-links a {
-    color: var(--off-white);
+    font-size: clamp(1.35rem, 3vw, 2.1rem);
+    line-height: 1.15;
+    letter-spacing: 0.01em;
     text-decoration: none;
-    transition: color var(--transition);
+    transition: color var(--transition), transform 0.24s var(--ease-out);
 }
 
-.footer-links a:hover,
-.footer-links a:focus-visible {
+.footer-big-link:nth-child(2) {
+    margin-left: clamp(0.6rem, 2.5vw, 1.75rem);
+    font-style: italic;
+    font-weight: 400;
     color: var(--mint-green);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .footer-big-link:hover {
+        color: var(--off-white);
+        transform: translateX(4px) rotate(-0.8deg);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+    }
+}
+
+.footer-big-link:focus-visible {
+    color: var(--off-white);
     text-decoration: underline;
     text-underline-offset: 0.2em;
 }
 
-/* Compact ghost button, deliberately not a full-size button. It still
-   meets the tap-target token so it stays comfortable on touch screens;
-   the border clears 3:1 against the footer so the outline remains legible
-   as a control cue. */
+.footer-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.25rem;
+    margin-left: auto;
+}
+
+/* Jaunty, inverted-cream button that cheekily dodges the mouse twice on
+   desktop via --jump-dodge (set in js/play.js) before surrendering. */
 .footer-jump {
-    justify-self: end;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: var(--tap-target);
     margin: 0;
-    padding: 0.35rem 0.7rem;
-    background: transparent;
-    color: var(--mint-green);
-    border: 1px solid rgba(225, 231, 227, 0.4);
+    padding: 0.45rem 1rem;
+    background: var(--off-white);
+    color: var(--dark-green);
+    border: none;
     border-radius: var(--radius-sm);
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    line-height: 1.4;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
     text-decoration: none;
-    transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+    transform: translateX(var(--jump-dodge, 0px)) rotate(2deg);
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        transform 0.28s var(--ease-out);
 }
 
 .footer-jump:hover,
 .footer-jump:active {
-    color: var(--off-white);
-    border-color: rgba(255, 255, 255, 0.55);
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--mint-green);
+    color: var(--gadfly-green);
 }
 
-/* Full index of pages, set small and quiet below the main bar. It shares
-   the display-label voice of the footer links and the header nav. */
-.footer-sitemap {
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    padding-top: 0.6rem;
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: 0.02em;
+.footer-stamp {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
 }
 
-/* Inline links with balanced wrapping keep the index from leaving a
-   single orphan link on a wrapped line. The doubled line-height gives
-   wrapped rows enough separation for comfortable touch targets. */
-.footer-sitemap ul {
+/* Little mascot tucked into the colophon; clickable via js/play.js. */
+.footer-mascot {
+    display: block;
+    width: auto;
+    height: 2.8rem;
+    object-fit: contain;
+    transform: rotate(-8deg);
+    transition: transform 0.3s var(--ease-out);
+}
+
+.footer-copy {
     margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 0.78rem;
-    line-height: 2;
-    text-align: center;
-    text-wrap: balance;
-}
-
-.footer-sitemap li {
-    display: inline;
-    white-space: nowrap;
-}
-
-/* Separator dots match the dimmed sitemap text (grey, not mint) */
-.footer-sitemap li:not(:last-child)::after {
-    content: "·";
-    margin: 0 0.55rem;
-    color: #768079;
-}
-
-/* Darker grey than mint so the index recedes into the dark-green
-   footer background (human request: keep it subtle), while #768079
-   still clears 4.5:1 contrast on #0b130c. Hover keeps the off-white/
-   bright treatment so the links stay discoverable.
-   Sitemap text dimming done by Qwen 3.6 (Q35B-P) */
-.footer-sitemap a {
-    color: #768079;
-    text-decoration: none;
-    transition: color var(--transition);
-}
-
-.footer-sitemap a:hover,
-.footer-sitemap a:focus-visible {
-    color: var(--off-white);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--mint-green);
+    opacity: 0.85;
 }
 
 /* ----------------------------------------------------------
@@ -1333,6 +1595,122 @@ footer {
 
     .issues-grid {
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+        align-items: start;
+    }
+
+    /* Break up the rigid grid feel on the issue table with playful desk
+       staggers and mismatched print angles that square up on hover. */
+    .issue-card:nth-child(4n + 2) {
+        margin-top: 0.85rem;
+        transform: rotate(1.4deg);
+    }
+
+    .issue-card:nth-child(4n + 3) {
+        margin-top: 0.25rem;
+        transform: rotate(-1.6deg);
+    }
+
+    .issue-card:nth-child(4n + 4) {
+        margin-top: 1.1rem;
+        transform: rotate(1.1deg);
+    }
+
+    .issue-card:nth-child(4n + 1) {
+        transform: rotate(-1.2deg);
+    }
+
+    /* Alternate author portrait sides on desktop; right-aligned photos
+       right-align the entire author column (name, role, and bio text). */
+    .author-card:nth-child(even) {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .author-card:nth-child(even) .author-image {
+        order: 2;
+        transform: rotate(0.8deg);
+    }
+
+    .author-card:nth-child(even) .author-info {
+        text-align: right;
+    }
+
+    .author-card:nth-child(odd) .author-image {
+        transform: rotate(-0.8deg);
+    }
+
+    .author-image {
+        transition: transform 0.28s var(--ease-out);
+    }
+
+    .author-card:hover .author-image {
+        transform: rotate(0deg);
+    }
+
+    /* Asymmetric, staggered history trail: varied widths, generous vertical
+       breathing room, and horizontal offsets give js/history-arrows.js wide
+       open cream pockets for long, sweeping solid arrows and loops. */
+    .history-trail {
+        gap: 3.1rem;
+    }
+
+    .timeline-item {
+        width: 47%;
+        padding: 0.45rem 0.65rem;
+    }
+
+    .timeline-item:nth-of-type(4n + 1) {
+        align-self: flex-start;
+        width: 46%;
+    }
+
+    .timeline-item:nth-of-type(4n + 2) {
+        align-self: flex-end;
+        width: 47%;
+        margin-right: 1%;
+    }
+
+    .timeline-item:nth-of-type(4n + 3) {
+        align-self: flex-start;
+        width: 45%;
+        margin-left: 5%;
+    }
+
+    .timeline-item:nth-of-type(4n) {
+        align-self: flex-end;
+        width: 46%;
+        margin-right: 4%;
+    }
+
+    /* Offset, staggered FAQ flow for tablet—grouped purely with space. */
+    .faq-list {
+        gap: 1.25rem;
+    }
+
+    .faq-item {
+        width: 54%;
+    }
+
+    .faq-item:nth-of-type(4n + 1) {
+        align-self: flex-start;
+        width: 52%;
+    }
+
+    .faq-item:nth-of-type(4n + 2) {
+        align-self: flex-end;
+        width: 50%;
+        margin-right: 2%;
+    }
+
+    .faq-item:nth-of-type(4n + 3) {
+        align-self: flex-start;
+        width: 54%;
+        margin-left: 7%;
+    }
+
+    .faq-item:nth-of-type(4n) {
+        align-self: flex-end;
+        width: 48%;
+        margin-right: 6%;
     }
 }
 
@@ -1363,7 +1741,7 @@ footer {
     .main-nav ul {
         flex-direction: row;
         justify-content: center;
-        gap: 0.25rem;
+        gap: 0.35rem;
         width: auto;
         overflow: visible;
         padding: 0;
@@ -1378,15 +1756,171 @@ footer {
         padding: 0;
     }
 
+    /* Editorial hairline underline replaces the translucent pill-box hover,
+       keeping the green masthead crisp like a printed broadsheet nav. */
     .main-nav ul li a {
+        position: relative;
         min-height: 0;
         padding: 0.45rem 0.75rem;
         font-size: 0.95rem;
         border-radius: var(--radius-sm);
     }
 
+    .main-nav ul li a::after {
+        content: "";
+        position: absolute;
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 0.22rem;
+        height: 1px;
+        background-color: var(--mint-green);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.22s var(--ease-out), background-color var(--transition);
+    }
+
     .main-nav ul li a:hover {
-        background-color: rgba(255, 255, 255, 0.08);
+        color: var(--off-white);
+    }
+
+    .main-nav ul li a:hover::after {
+        transform: scaleX(1);
+    }
+
+    .main-nav ul li a[aria-current="page"] {
+        text-decoration: none;
+    }
+
+    .main-nav ul li a[aria-current="page"]::after {
+        background-color: var(--off-white);
+        transform: scaleX(1);
+    }
+
+    /* Anti-UI desktop FAQ swirling oval: tighter, less-obvious round orbit
+       (horizontal ellipse via exact scaleX / inverse-scaleX transform math
+       so text stays 100% undistorted and upright) with rectangular cards,
+       slightly mismatched per-card radii & angles, and NO hover pause. */
+    .faq-list {
+        --faq-rx-scale: 1.62;
+        --faq-rx-inv: 0.617284;
+        --faq-base-r: clamp(12.25rem, 16.5vw, 14.25rem);
+        --faq-card-w: clamp(13.5rem, 17.5vw, 15.5rem);
+        position: relative;
+        display: block;
+        width: 100%;
+        height: calc(var(--faq-base-r) * 2 + 10.5rem);
+        margin: 0.5rem auto 0;
+    }
+
+    .faq-item,
+    .faq-item:nth-of-type(4n + 1),
+    .faq-item:nth-of-type(4n + 2),
+    .faq-item:nth-of-type(4n + 3),
+    .faq-item:nth-of-type(4n) {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: var(--faq-card-w);
+        margin: 0;
+        padding: 0.45rem 0.65rem;
+        background-color: transparent;
+        border-radius: var(--radius-sm);
+        text-align: left;
+        transform:
+            translate(-50%, -50%)
+            scaleX(var(--faq-rx-scale))
+            rotate(var(--faq-angle, 0deg))
+            translateY(calc(var(--faq-base-r) * var(--faq-r-mult, 1) * -1))
+            rotate(calc(var(--faq-angle, 0deg) * -1))
+            scaleX(var(--faq-rx-inv))
+            rotate(var(--faq-tilt, 0deg));
+        animation: faq-orbit 34s linear infinite;
+        will-change: transform;
+    }
+
+    /* Mascot anchored dead-centre in the FAQ oval, spinning relentlessly
+       counter-clockwise against the clockwise-orbiting questions. */
+    .faq-mascot {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        height: clamp(6rem, 11vw, 8.25rem);
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+        transform: translate(-50%, -50%);
+        animation: faq-mascot-spin 18s linear infinite;
+        pointer-events: none;
+        will-change: transform;
+    }
+
+    /* Uneven angles, slight radius wobble, and tiny tilts break up the
+       predictable compass circle into an organic swirling cluster. */
+    .faq-item:nth-of-type(1) { --faq-angle: 2deg;   --faq-r-mult: 0.96; --faq-tilt: -1.4deg; }
+    .faq-item:nth-of-type(2) { --faq-angle: 43deg;  --faq-r-mult: 1.04; --faq-tilt: 1.8deg; }
+    .faq-item:nth-of-type(3) { --faq-angle: 91deg;  --faq-r-mult: 0.94; --faq-tilt: -1.1deg; }
+    .faq-item:nth-of-type(4) { --faq-angle: 138deg; --faq-r-mult: 1.06; --faq-tilt: 1.5deg; }
+    .faq-item:nth-of-type(5) { --faq-angle: 184deg; --faq-r-mult: 0.97; --faq-tilt: -1.7deg; }
+    .faq-item:nth-of-type(6) { --faq-angle: 226deg; --faq-r-mult: 1.03; --faq-tilt: 1.2deg; }
+    .faq-item:nth-of-type(7) { --faq-angle: 274deg; --faq-r-mult: 0.95; --faq-tilt: -1.5deg; }
+    .faq-item:nth-of-type(8) { --faq-angle: 317deg; --faq-r-mult: 1.05; --faq-tilt: 1.4deg; }
+
+    .faq-item h3,
+    .faq-item p {
+        transition: transform 0.22s var(--ease-out);
+    }
+
+    .faq-item:nth-of-type(odd):hover h3,
+    .faq-item:nth-of-type(odd):hover p {
+        transform: rotate(3.5deg);
+    }
+
+    .faq-item:nth-of-type(even):hover h3,
+    .faq-item:nth-of-type(even):hover p {
+        transform: rotate(-3.5deg);
+    }
+
+    .faq-item h3 {
+        margin-bottom: 0.25rem;
+        font-size: 1.02rem;
+    }
+
+    .faq-item p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+}
+
+@keyframes faq-mascot-spin {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(-360deg);
+    }
+}
+
+@keyframes faq-orbit {
+    from {
+        transform:
+            translate(-50%, -50%)
+            scaleX(var(--faq-rx-scale))
+            rotate(var(--faq-angle, 0deg))
+            translateY(calc(var(--faq-base-r) * var(--faq-r-mult, 1) * -1))
+            rotate(calc(var(--faq-angle, 0deg) * -1))
+            scaleX(var(--faq-rx-inv))
+            rotate(var(--faq-tilt, 0deg));
+    }
+    to {
+        transform:
+            translate(-50%, -50%)
+            scaleX(var(--faq-rx-scale))
+            rotate(calc(var(--faq-angle, 0deg) + 360deg))
+            translateY(calc(var(--faq-base-r) * var(--faq-r-mult, 1) * -1))
+            rotate(calc((var(--faq-angle, 0deg) + 360deg) * -1))
+            scaleX(var(--faq-rx-inv))
+            rotate(var(--faq-tilt, 0deg));
     }
 }
 
@@ -1399,34 +1933,20 @@ footer {
         --logo-height: clamp(3rem, 13vw, 3.75rem);
     }
 
-    /* Stack the footer at the same density switch as the rest of the
-       sheet. This avoids a cramped three-column row in the gap above
-       600px, keeps the jump control thumb-sized, and lets the sitemap
-       drop its dot separators where wrapped lines would strand them. */
-    footer {
-        text-align: center;
-        gap: 0.6rem;
-        padding-block: 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
-    }
-
-    .footer-main {
-        display: flex;
+    .footer-colophon {
         flex-direction: column;
-        justify-content: center;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .footer-aside {
+        width: 100%;
+        flex-direction: row-reverse;
         align-items: center;
-        gap: 0.5rem;
-    }
-
-    .footer-links {
-        justify-content: center;
-    }
-
-    .footer-sitemap li:not(:last-child)::after {
-        content: none;
-    }
-
-    .footer-sitemap li:not(:last-child) {
-        margin-right: 1rem;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-left: 0;
     }
 }
 

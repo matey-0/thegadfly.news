@@ -63,14 +63,10 @@
 }
 
 /* ---------- manifesto / docs blocks ---------- */
+/* Grouped purely by generous vertical whitespace—no grey divider rules. */
 .extras .x-doc {
     margin: 0;
-    padding: clamp(0.9rem, 3vw, 1.1rem) 0;
-    border-top: 1px solid rgba(11, 19, 12, 0.18);
-}
-
-.extras .x-doc:first-child {
-    border-top: none;
+    padding: clamp(0.9rem, 3vw, 1.15rem) 0;
 }
 
 .extras .x-doc h2 {
@@ -98,6 +94,19 @@
 .extras .x-doc a:hover {
     color: var(--x-ink);
     text-decoration: underline;
+}
+
+/* Subtle asymmetric indent on wider screens breaks up the rigid list
+   alignment while keeping every item comfortably within the section. */
+@media (min-width: 768px) {
+    .extras .x-doc:nth-child(even) {
+        margin-left: clamp(1.25rem, 4.5vw, 3.25rem);
+    }
+
+    .extras .x-doc:nth-child(3n) {
+        margin-left: clamp(0.6rem, 2vw, 1.5rem);
+        margin-right: clamp(0.6rem, 2vw, 1.5rem);
+    }
 }
 
 /* ---------- bug minigame ---------- */

@@ -4,34 +4,44 @@
    Follows the comics-page lightbox pattern & site variables.
    ========================================================== */
 
-/* Frame each group photo like a real newsroom print on cream stock so
-   clicking to reveal the issue's team feels unmistakably tactile. */
+/* Borderless group photos directly on cream stock—no white mat or grey
+   border; gentle lift on hover hints they open the issue's author reveal. */
 .groupies-section .groupies {
     cursor: zoom-in;
-    background: #fff;
-    padding: 6px;
-    border: 1px solid var(--line, #cfcdc2);
+    background: var(--mint-green, #e1e7e3);
     transition:
-        border-color var(--transition, 0.25s ease),
         transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (hover: hover) {
-    .groupies-section .groupies:hover {
-        border-color: var(--gadfly-green, #09461d);
+/* Break the locked two-column grid on wider screens with a gentle vertical
+   stagger and sub-degree print tilt, like real snapshots on a desk. */
+@media (min-width: 768px) {
+    .groupies-grid {
+        align-items: start;
+    }
+
+    .groupie-card:nth-child(even) {
+        margin-top: 1.65rem;
+    }
+
+    .groupie-card:nth-child(odd) .groupies {
+        transform: rotate(-0.55deg);
+    }
+
+    .groupie-card:nth-child(even) .groupies {
+        transform: rotate(0.55deg);
     }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .groupies-section .groupies:hover {
-        transform: translateY(-3px);
+        transform: rotate(0deg) translateY(-3px);
         box-shadow: 0 10px 24px rgba(11, 19, 12, 0.14);
     }
 }
 
 .groupies-section .groupies:focus-visible {
-    border-color: var(--gadfly-green, #09461d);
     outline: 2px solid var(--gadfly-green, #09461d);
     outline-offset: 2px;
 }
@@ -112,7 +122,6 @@
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;
-    border: 1px solid var(--line, #cfcdc2);
     border-radius: var(--radius-md, 4px);
     background: var(--mint-green, #e1e7e3);   /* placeholder while loading */
 }
@@ -170,5 +179,4 @@
         transition: none;
     }
 }
-
 
