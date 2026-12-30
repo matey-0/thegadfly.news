@@ -10,10 +10,12 @@
     </button>
     <nav class="main-nav" id="main-nav">
         <ul>
-            <li><a href="{{ "/pages/thegadfly" | relative_url }}">Read The Gadfly</a></li>
-            <li><a href="{{ "/pages/aboutauthors" | relative_url }}">About the Authors</a></li>
-            <li><a href="{{ "/pages/contact" | relative_url }}">Contact Us</a></li>
-            <li><a href="{{ "/pages/extras" | relative_url }}">Extras</a></li>
+            <li><a href="{{ "/pages/thegadfly" | relative_url }}"{% if page.url contains '/pages/thegadfly' %} aria-current="page"{% endif %}>Read The Gadfly</a></li>
+            <li><a href="{{ "/pages/aboutauthors" | relative_url }}"{% if page.url contains '/pages/aboutauthors' %} aria-current="page"{% endif %}>About the Authors</a></li>
+            <li><a href="{{ "/pages/contact" | relative_url }}"{% if page.url contains '/pages/contact' %} aria-current="page"{% endif %}>Contact Us</a></li>
+            <li><a href="{{ "/pages/extras" | relative_url }}"{% if page.url contains '/pages/extras' %} aria-current="page"{% endif %}>Extras</a></li>
         </ul>
     </nav>
 </header>
+
+

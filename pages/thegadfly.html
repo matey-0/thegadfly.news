@@ -20,7 +20,7 @@ title: Read The Gadfly
         </div>
         {% else %}
         <a href="{{ issue.file | relative_url }}" class="issue-card">
-            <img src="{{ issue.thumbnail | relative_url }}" alt="Issue {{ issue.number }} Cover" class="issue-thumbnail" loading="lazy" decoding="async">
+            <img src="{{ issue.thumbnail | relative_url }}" alt="Issue {{ issue.number }} Cover" class="issue-thumbnail" width="850" height="1100" decoding="async"{% if forloop.index > 4 %} loading="lazy"{% else %} loading="eager" fetchpriority="high"{% endif %}>
             <div class="issue-info">
                 <h2>Issue #{{ issue.number }}</h2>
                 <p class="issue-date">{{ issue.date }}</p>
@@ -30,3 +30,5 @@ title: Read The Gadfly
         {% endfor %}
     </div>
 </section>
+
+

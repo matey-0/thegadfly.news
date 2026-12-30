@@ -4,11 +4,34 @@
    Follows the comics-page lightbox pattern & site variables.
    ========================================================== */
 
+/* Frame each group photo like a real newsroom print on cream stock so
+   clicking to reveal the issue's team feels unmistakably tactile. */
 .groupies-section .groupies {
     cursor: zoom-in;
+    background: #fff;
+    padding: 6px;
+    border: 1px solid var(--line, #cfcdc2);
+    transition:
+        border-color var(--transition, 0.25s ease),
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+    .groupies-section .groupies:hover {
+        border-color: var(--gadfly-green, #09461d);
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .groupies-section .groupies:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(11, 19, 12, 0.14);
+    }
 }
 
 .groupies-section .groupies:focus-visible {
+    border-color: var(--gadfly-green, #09461d);
     outline: 2px solid var(--gadfly-green, #09461d);
     outline-offset: 2px;
 }
@@ -34,6 +57,18 @@
 
 .g-lightbox.open {
     display: flex;
+    animation: g-lb-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes g-lb-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 .g-lb-title {
@@ -77,6 +112,7 @@
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;
+    border: 1px solid var(--line, #cfcdc2);
     border-radius: var(--radius-md, 4px);
     background: var(--mint-green, #e1e7e3);   /* placeholder while loading */
 }
@@ -104,12 +140,17 @@
     cursor: pointer;
     transition:
         border-color var(--transition, 0.25s ease),
-        background-color var(--transition, 0.25s ease);
+        background-color var(--transition, 0.25s ease),
+        transform 0.15s ease;
 }
 
 .g-lb-close:hover {
     border-color: var(--gadfly-green, #09461d);
     background: var(--mint-green, #e1e7e3);
+}
+
+.g-lb-close:active {
+    transform: scale(0.94);
 }
 
 .g-lb-close:focus-visible {
@@ -118,3 +159,16 @@
     outline: 2px solid var(--gadfly-green, #09461d);
     outline-offset: 2px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .g-lightbox.open {
+        animation: none;
+    }
+
+    .groupies-section .groupies,
+    .g-lb-close {
+        transition: none;
+    }
+}
+
+
