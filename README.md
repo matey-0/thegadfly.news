@@ -17,6 +17,6 @@ Resources used:
 * Email subscription - Buttondown (free tier) 
 * Form - Web3Forms (free tier) 
 * Captcha - hCaptcha
-* AI tools used - Primarily OpenCode w/ Inkling 2 Small via NVIDIA API & Qwen 4 35b a3b via (local) Ollama
+* AI tools - Google Antigravity
 
 [![License: MIT]()](https://github.com/matey-0/thegadfly.news/blob/main/LICENSE)
