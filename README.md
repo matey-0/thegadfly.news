@@ -6,7 +6,7 @@
 
 This is the website for my satirical school newspaper: The Gadfly.   
 
-A simple mostly-static website using Jekyll, with minimal amounts of vanilla JavaScript. Originally coded mostly by myself with AI assistance in places. December 6, 2026 refactor/major edits were done with the assistance of several models via OpenCode. Of course, the content itself is certified No-AI; that means the issues and website contents are human-written. I ensure all user-facing text is entirely human written, and that all user-facing UI is at the very least heavily influenced by myself. 
+A simple website using Jekyll. Originally coded mostly by myself with AI assistance in places. December 6, 2026 refactor/major edits were done with the assistance of several models via OpenCode. December 30 major edits were done using Google Antigravity. Of course, the content itself is certified No-AI; that means the issues and website contents are human-written. I ensure all user-facing text is entirely human written, and that all user-facing UI is at the very least heavily influenced by myself. 
 
 Resources used:
 * Hosting - GitHub Pages
