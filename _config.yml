@@ -1,10 +1,33 @@
 title: The Gadfly
+description: "The Gadfly is Laurel Heights' best, worst, and only satire newspaper."
+lang: en-CA
 repository: matey-0/thegadfly.news
 permalink: /:categories/:title/
 
 baseurl: ""
-url: "https://thegadfly.news/"
+# No trailing slash so Jekyll's absolute_url and Liquid concatenation never
+# emit double-slash URLs in canonical tags, sitemaps, feeds, or JSON-LD.
+url: "https://thegadfly.news"
 
+# Keep developer docs, Nix config, and working source files out of the
+# published site so crawlers and LLMs only index public Gadfly pages.
+exclude:
+  - AGENTS.md
+  - DESIGN.md
+  - PRODUCT.md
+  - README.md
+  - LICENSE
+  - flake.nix
+  - flake.lock
+  - opencode.json
+  - skills-lock.json
+  - assets/AUTHORING.md
+  - assets/mockup for history section of homepage.png
+  - assets/issues/affinity
+
+# Custom feed.xml (built from _data/issues.yml) replaces jekyll-feed's empty
+# post-only feed.
 plugins:
-  - jekyll-feed
   - jekyll-seo-tag
+
+

@@ -1,0 +1,112 @@
+---
+layout: null
+permalink: /llms-full.txt
+---
+{%- comment -%}
+Full-context Markdown companion to /llms.txt for LLMs and AI search engines.
+Assembles verbatim human-written site content plus live Jekyll data from
+_data/issues.yml, _data/comics.yml, and document pages.
+Structural LLM SEO template created by Gemini Neon.
+{%- endcomment -%}
+# {{ site.title }}
+
+> {{ site.description }}
+
+- Canonical URL: {{ '/' | absolute_url }}
+- School: Laurel Heights Secondary School (LHSS), Waterloo, Ontario
+- Email: thegadfly.team@proton.me
+- Instagram: https://instagram.com/the.gadfly.news
+- Newsletter: https://buttondown.com/thegadfly
+- Source Code: https://github.com/matey-0/thegadfly.news
+- Directory Index: {{ '/llms.txt' | absolute_url }}
+
+---
+
+## About The Gadfly
+
+The Gadfly is the worst (and only) satire newspaper at LHSS. Before you stop reading, just know that we also hate the idea. The reason we're special is because we publish lies (see: satire). If you're a grefegenkalent admin, just know that we're super official; we have a constitution that in no way satirises you!
+
+---
+
+## Frequently Asked Questions
+
+### Please leave
+No. Did you know that The Gadfly is LHSS's worst satire newspaper...
+
+### Why does it look like 'The Badfly'?
+You're probably just bad at reading.
+
+### How have you not been suspended yet?
+We have!
+
+### Why the name 'The Gadfly'?
+The name Gadfly was chosen because we wanted to call ourselves something more pompous than 'Outcast'. We landed on the term that Socrates used when on trial for his life, having been accused of corrupting the youth.
+
+### How often do you publish?
+We try to publish new issues monthly. Check out our archive ({{ '/pages/thegadfly/' | absolute_url }}) to read past issues.
+
+### How can I support The Gadfly?
+Get in touch ({{ '/pages/contact/' | absolute_url }}); we'd love some money.
+
+### Are you affiliated with the school?
+Technically.
+
+### Who's the little bug guy?
+That's our mascot, The Gadfly, created by our unpaid artist: Lianne.
+
+---
+
+## Issue Archive ({{ '/pages/thegadfly/' | absolute_url }})
+
+{% for issue in site.data.issues -%}
+{% if issue.coming_soon -%}
+- **Issue #{{ issue.number }}** ({{ issue.date }}): Coming Soon
+{% else -%}
+- **Issue #{{ issue.number }}** ({{ issue.date }}): {{ issue.file | absolute_url }}
+{% endif -%}
+{% endfor %}
+
+---
+
+## About the Authors ({{ '/pages/aboutauthors/' | absolute_url }})
+
+### Mateo Grgić
+- Role: Co-Founder, Writer, Steering Committee, Editor, Layout/Publishing, Finances, Website
+- Instagram: https://www.instagram.com/mateo.grgicc/
+- Bio: Mateo Grgić lay dying in a field. And as he lay dying, he thought back on the years before, to try and sum up his life for himself, to a jury of himself standing before himself, as only himself. Wind battered his face, and tears stained his overcoat. His favourite colour used to be neon green, but now he has none—one must wonder if that meant anything. He was fond of a certain energy drink, back then. He ran, cycled, read, and wrote. As he lay dying, he thought back on many things. But one thing he didn’t dwell on was his then-failed, once-satire newspaper: The Gadfly—because that’d be silly.
+
+### Amina Ahmed
+- Role: Co-Founder, Writer, Steering Committee, Secretary, Graffitist
+- Instagram: https://www.instagram.com/h.ahm030724/
+- Bio: Amina Ahmed is a presumed class of 2027 graduate, known for bringing an air of seriousness and sincerity to every conversation. Amina’s life has been characterised as a series of mistakes and missteps; the most recent iteration being The Gadfly. A frequent abuser of lax DEI and immigration laws, Amina frequently creates projects like The Gadfly to spread propaganda and sow division amongst the people.
+
+### Lianne Elkadri
+- Role: Co-Founder, Writer, Steering Committee, Holder of the Secret Knowledge
+- Instagram: https://www.instagram.com/lianne_elkadri/
+- Bio: You look in the mirror. It’s who they call Lianne Elkadri. Looking at this reflection, you haphazardly put together a surface level analysis of yourself, based on what is perceived of you by others. Your favourite colour is blue, or, perhaps it was green, it doesn’t really matter. Your hobbies appeared to have been collecting vinyls, playing video games, and writing, all of which you deduce from the objects strewn about the floor behind you. You shift your gaze to the window and look up at where the sun used to be, providing life to all. But that was in the past. Or was it ever there to begin with, you have no way to tell. In the fabrication of infinite universes within your own mind while existing outside of reality, who’s to say what is truly real and what is fiction.
+
+### Oskar Deneau
+- Role: Writer
+- Instagram: https://www.instagram.com/oskar.deneau/
+- Bio: Oskar Deneau is an investigator of sorts; he spends his time pursuing things he likely can't achieve. Once hailed as leader and king by his subjects, he was recently overthrown, and has landed a job here at The Gadfly. He is said to be a nuisance at many social gatherings and is reportedly banned from most parking lots. In his free time he enjoys art, music, tea, and selling your data online.
+
+---
+
+## Comics Archive ({{ '/pages/comics/' | absolute_url }})
+
+{% for entry in site.data.comics -%}
+### {{ entry.issue }}{% if entry.date %} ({{ entry.date }}){% endif %}
+{% for comic in entry.comics -%}
+- **{{ comic.title | strip }}** by {{ comic.artist | strip }}: {{ comic.file | absolute_url }}
+{% endfor %}
+{% endfor %}
+
+{% for p in site.pages -%}
+{% if p.layout == 'document' %}
+---
+
+<!-- Source: {{ p.url | replace: 'index.html', '' | absolute_url }} -->
+{{ p.content | strip }}
+{% endif -%}
+{% endfor %}
+

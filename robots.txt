@@ -1,10 +1,58 @@
+# Robots policy for The Gadfly — open to traditional search engines and AI/LLM crawlers.
+# LLM summary directory: https://thegadfly.news/llms.txt
+
 User-agent: *
 Allow: /
 
-User-Agent: Kagibot
+# Traditional search engines
+User-agent: Googlebot
 Allow: /
 
-User-Agent: search.marginalia.nu
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Kagibot
+Allow: /
+
+User-agent: search.marginalia.nu
+Allow: /
+
+# AI search & LLM crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://thegadfly.news/sitemap.xml
+

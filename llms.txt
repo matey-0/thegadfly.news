@@ -1,0 +1,59 @@
+---
+layout: null
+permalink: /llms.txt
+---
+{%- comment -%}
+Dynamic llmstxt.org directory for LLMs and AI search engines.
+Pulls live issue, comic, and document metadata directly from Jekyll data and
+human-written page metadata so it stays synchronized automatically.
+Structural LLM SEO template created by Gemini Neon.
+{%- endcomment -%}
+# {{ site.title }}
+
+> {{ site.description }}
+
+- Website: {{ '/' | absolute_url }}
+- School: Laurel Heights Secondary School (LHSS), Waterloo, Ontario
+- Contact: thegadfly.team@proton.me
+- Instagram: https://instagram.com/the.gadfly.news
+- Newsletter: https://buttondown.com/thegadfly
+- Source Code: https://github.com/matey-0/thegadfly.news
+- Full Context (Markdown): {{ '/llms-full.txt' | absolute_url }}
+- XML Sitemap: {{ '/sitemap.xml' | absolute_url }}
+- Atom Feed: {{ '/feed.xml' | absolute_url }}
+
+## Main Pages
+
+- [Home]({{ '/' | absolute_url }}): {{ site.description }} Includes About The Gadfly, Our History timeline, and Frequently Asked Questions.
+- [Read The Gadfly]({{ '/pages/thegadfly/' | absolute_url }}): Browse all issues of The Gadfly. Click any issue to read online or download (if you dare...)!
+- [About the Authors]({{ '/pages/aboutauthors/' | absolute_url }}): Staff bios and roles for Mateo Grgić, Amina Ahmed, Lianne Elkadri, and Oskar Deneau.
+- [Extras]({{ '/pages/extras/' | absolute_url }}): Index of governance documents, guides, comics, newsletter archives, and website source code.
+- [Comics]({{ '/pages/comics/' | absolute_url }}): An archive of all previous Gadfly comics, have some fun!
+- [Group Pictures]({{ '/pages/group-pictures/' | absolute_url }}): Previous Group Photos from Issues #1–#10.
+- [Contact Us!]({{ '/pages/contact/' | absolute_url }}): Have feedback? A question for Harper? Love us? Just hate our guts? Reach out!
+
+## Issues (PDF Archive)
+
+- [Latest Issue (PDF)]({{ '/assets/issues/latest.pdf' | absolute_url }})
+{% for issue in site.data.issues -%}
+{% if issue.coming_soon -%}
+- Issue #{{ issue.number }} ({{ issue.date }}): Coming Soon
+{% else -%}
+- [Issue #{{ issue.number }} ({{ issue.date }})]({{ issue.file | absolute_url }}): PDF issue of The Gadfly
+{% endif -%}
+{% endfor %}
+
+## Governance & Editorial Documents
+
+{% for p in site.pages -%}
+{% if p.layout == 'document' -%}
+- [{{ p.title }}]({{ p.url | replace: 'index.html', '' | absolute_url }}){% if p.description %}: {{ p.description }}{% endif %}
+{% endif -%}
+{% endfor %}
+
+## Optional
+
+- [Consent Form]({{ '/pages/consent/' | absolute_url }}): The following form is to be signed in the event of your name or likeness' feature in The Gadfly.
+- [Previous Buttondown Newsletters](https://buttondown.com/thegadfly/archive): Read the archives of our previous Buttondown newsletters.
+- [Full Site Text for LLMs]({{ '/llms-full.txt' | absolute_url }}): Single-file Markdown compilation of About, FAQ, Authors, Issues, Comics, Articles of Agreement, and Citation Guide.
+

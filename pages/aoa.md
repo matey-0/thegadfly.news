@@ -1,6 +1,9 @@
 ---
 layout: document
 title: Articles of Agreement
+description: "The Gadfly is a satirical newspaper driven by the underlying principles of democracy and student-driven action—it is a paper that needs no introduction."
+parent_title: Extras
+parent_url: /pages/extras/
 ---
 
 # Articles of Agreement for The Gadfly
@@ -24,3 +27,5 @@ Independence is an important aspect of The Gadfly, as it lets its Gadflies explo
 
 ## V. Democratic Systems
 The Gadfly strives for unanimity in its Gadflies but recognises that, due to differences in opinion, it may not always achieve this. As such, The Gadfly operates under a supermajority democracy; this, in the context of The Gadfly, is defined as a vote where there must reach at least 70% in favour, or the next closest percentage respective to The Gadfly’s current Gadfly-count. As of 2026, with 4 Gadflies, this percentage is 75%. Whenever a problem arises, the Extra-Issue documents will be reviewed by The Steering Committee, and changes will be proposed. Said changes will be voted on by all Gadflies. The Staff Intermediary may review such changes to provide perspective but will not vote on any changes and, as such, is not responsible for any changes that go forward. New rules, changes, and Gadfly-initiates will not go forward without a supermajority vote. A failure to vote will be treated as a ‘nay’. In the event where at least 70% of the group is not present (or the next largest percentage relative to group size), a vote cannot take place. If a vote cannot reasonably take place, The Steering Committee is permitted to introduce temporary measures to solve the issue, which are to be repealed as soon as a vote can reasonably take place, or after forty-eight (48) hours have elapsed since the temporary measures were enacted.
+
+

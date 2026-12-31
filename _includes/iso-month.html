@@ -1,0 +1,24 @@
+{%- comment -%}
+Converts a "Month YYYY" string (as stored in _data/issues.yml and _data/comics.yml)
+into an ISO-8601 YYYY-MM string for Schema.org datePublished and Atom feeds.
+{%- endcomment -%}
+{%- assign _parts = include.date | strip | split: ' ' -%}
+{%- assign _m = _parts[0] -%}
+{%- assign _y = _parts[1] -%}
+{%- case _m -%}
+  {%- when 'January' -%}{%- assign _mn = '01' -%}
+  {%- when 'February' -%}{%- assign _mn = '02' -%}
+  {%- when 'March' -%}{%- assign _mn = '03' -%}
+  {%- when 'April' -%}{%- assign _mn = '04' -%}
+  {%- when 'May' -%}{%- assign _mn = '05' -%}
+  {%- when 'June' -%}{%- assign _mn = '06' -%}
+  {%- when 'July' -%}{%- assign _mn = '07' -%}
+  {%- when 'August' -%}{%- assign _mn = '08' -%}
+  {%- when 'September' -%}{%- assign _mn = '09' -%}
+  {%- when 'October' -%}{%- assign _mn = '10' -%}
+  {%- when 'November' -%}{%- assign _mn = '11' -%}
+  {%- when 'December' -%}{%- assign _mn = '12' -%}
+  {%- else -%}{%- assign _mn = '' -%}
+{%- endcase -%}
+{%- if _y and _mn != '' -%}{{ _y }}-{{ _mn }}{%- endif -%}
+

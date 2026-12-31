@@ -1,0 +1,333 @@
+{%- comment -%}
+Schema.org JSON-LD structured data graph for search engines and LLMs.
+All text fields are derived directly from existing human-written site content and YAML data.
+Structural SEO metadata added by Gemini Neon.
+{%- endcomment -%}
+{%- unless include.is_noindex -%}
+{%- assign site_root = '/' | absolute_url -%}
+{%- assign org_id = site_root | append: '#organization' -%}
+{%- assign website_id = site_root | append: '#website' -%}
+{%- assign webpage_id = include.canonical_url | append: '#webpage' -%}
+{%- assign breadcrumb_id = include.canonical_url | append: '#breadcrumb' -%}
+{%- assign webpage_type = page.schema_type | default: 'WebPage' -%}
+{%- assign full_title = page.title | append: ' | ' | append: site.title -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": {{ org_id | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "url": {{ site_root | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "foundingDate": "2025-09",
+      "email": "mailto:thegadfly.team@proton.me",
+      "logo": {
+        "@type": "ImageObject",
+        "url": {{ '/assets/misc/gadfly.png' | absolute_url | jsonify }},
+        "width": 296,
+        "height": 296
+      },
+      "publishingPrinciples": {{ '/pages/aoa/' | absolute_url | jsonify }},
+      "areaServed": {
+        "@type": "City",
+        "name": "Waterloo",
+        "containedInPlace": {
+          "@type": "AdministrativeArea",
+          "name": "Ontario"
+        }
+      },
+      "sameAs": [
+        "https://instagram.com/the.gadfly.news",
+        "https://github.com/matey-0/thegadfly.news",
+        "https://buttondown.com/thegadfly"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ site_root | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "inLanguage": "en-CA",
+      "publisher": {
+        "@id": {{ org_id | jsonify }}
+      }
+    },
+    {
+      "@type": {{ webpage_type | jsonify }},
+      "@id": {{ webpage_id | jsonify }},
+      "url": {{ include.canonical_url | jsonify }},
+      "name": {{ full_title | jsonify }},
+      "description": {{ include.meta_description | jsonify }},
+      "inLanguage": "en-CA",
+      "isPartOf": {
+        "@id": {{ website_id | jsonify }}
+      },
+      "about": {
+        "@id": {{ org_id | jsonify }}
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": {{ include.meta_image_url | jsonify }}
+      }{% if page.url != '/' %},
+      "breadcrumb": {
+        "@id": {{ breadcrumb_id | jsonify }}
+      }{% endif %}
+    }
+    {%- if page.url != '/' -%},
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ breadcrumb_id | jsonify }},
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ site_root | jsonify }}
+        }{% if page.parent_url and page.parent_title %},
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.parent_title | jsonify }},
+          "item": {{ page.parent_url | absolute_url | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ page.title | jsonify }},
+          "item": {{ include.canonical_url | jsonify }}
+        }{% else %},
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.title | jsonify }},
+          "item": {{ include.canonical_url | jsonify }}
+        }{% endif %}
+      ]
+    }
+    {%- endif -%}
+    {%- if page.url == '/' -%},
+    {
+      "@type": "FAQPage",
+      "@id": {{ site_root | append: '#faq' | jsonify }},
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Please leave",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Did you know that The Gadfly is LHSS's worst satire newspaper..."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does it look like 'The Badfly'?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You're probably just bad at reading."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How have you not been suspended yet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We have!"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why the name 'The Gadfly'?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The name Gadfly was chosen because we wanted to call ourselves something more pompous than 'Outcast'. We landed on the term that Socrates used when on trial for his life, having been accused of corrupting the youth."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often do you publish?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We try to publish new issues monthly. Check out our archive to read past issues."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I support The Gadfly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Get in touch; we'd love some money."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are you affiliated with the school?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Technically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who's the little bug guy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That's our mascot, The Gadfly, created by our unpaid artist: Lianne."
+          }
+        }
+      ]
+    }
+    {%- elsif page.url == '/pages/thegadfly/' -%},
+    {
+      "@type": "Periodical",
+      "@id": {{ include.canonical_url | append: '#periodical' | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "url": {{ include.canonical_url | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "inLanguage": "en-CA",
+      "publisher": {
+        "@id": {{ org_id | jsonify }}
+      },
+      "hasPart": [
+        {%- assign _first_issue = true -%}
+        {%- for issue in site.data.issues -%}
+          {%- unless issue.coming_soon -%}
+            {%- unless _first_issue -%},{%- endunless -%}
+            {%- assign _first_issue = false -%}
+            {%- capture _iso_date -%}{% include iso-month.html date=issue.date %}{%- endcapture -%}
+            {%- assign _iso_date = _iso_date | strip -%}
+            {%- assign _issue_name = 'The Gadfly Issue #' | append: issue.number -%}
+        {
+          "@type": "PublicationIssue",
+          "issueNumber": {{ issue.number }},
+          "name": {{ _issue_name | jsonify }},
+          "url": {{ issue.file | absolute_url | jsonify }},
+          "encodingFormat": "application/pdf"{% if _iso_date != '' %},
+          "datePublished": {{ _iso_date | jsonify }}{% endif %}{% if issue.thumbnail %},
+          "image": {{ issue.thumbnail | absolute_url | jsonify }}{% endif %}
+        }
+          {%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+    {%- elsif page.url == '/pages/aboutauthors/' -%},
+    {
+      "@type": "ItemList",
+      "@id": {{ include.canonical_url | append: '#authors' | jsonify }},
+      "name": "About the Authors",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Person",
+            "name": "Mateo Grgić",
+            "jobTitle": "Co-Founder, Writer, Steering Committee, Editor, Layout/Publishing, Finances, Website",
+            "image": {{ '/assets/author-images/current/mateo.webp' | absolute_url | jsonify }},
+            "sameAs": "https://www.instagram.com/mateo.grgicc/",
+            "worksFor": { "@id": {{ org_id | jsonify }} }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Person",
+            "name": "Amina Ahmed",
+            "jobTitle": "Co-Founder, Writer, Steering Committee, Secretary, Graffitist",
+            "image": {{ '/assets/author-images/current/amina.webp' | absolute_url | jsonify }},
+            "sameAs": "https://www.instagram.com/h.ahm030724/",
+            "worksFor": { "@id": {{ org_id | jsonify }} }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Person",
+            "name": "Lianne Elkadri",
+            "jobTitle": "Co-Founder, Writer, Steering Committee, Holder of the Secret Knowledge",
+            "image": {{ '/assets/author-images/current/lianne.webp' | absolute_url | jsonify }},
+            "sameAs": "https://www.instagram.com/lianne_elkadri/",
+            "worksFor": { "@id": {{ org_id | jsonify }} }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Person",
+            "name": "Oskar Deneau",
+            "jobTitle": "Writer",
+            "image": {{ '/assets/author-images/current/oskar.webp' | absolute_url | jsonify }},
+            "sameAs": "https://www.instagram.com/oskar.deneau/",
+            "worksFor": { "@id": {{ org_id | jsonify }} }
+          }
+        }
+      ]
+    }
+    {%- elsif page.url == '/pages/comics/' -%},
+    {
+      "@type": "ItemList",
+      "@id": {{ include.canonical_url | append: '#comics-list' | jsonify }},
+      "name": "Comics",
+      "itemListElement": [
+        {%- assign _comic_pos = 0 -%}
+        {%- for entry in site.data.comics -%}
+          {%- capture _c_date -%}{% include iso-month.html date=entry.date %}{%- endcapture -%}
+          {%- assign _c_date = _c_date | strip -%}
+          {%- for comic in entry.comics -%}
+            {%- if _comic_pos > 0 -%},{%- endif -%}
+            {%- assign _comic_pos = _comic_pos | plus: 1 -%}
+            {%- assign _c_title = comic.title | strip -%}
+        {
+          "@type": "ListItem",
+          "position": {{ _comic_pos }},
+          "item": {
+            "@type": "VisualArtwork",
+            "name": {{ _c_title | jsonify }},
+            "artform": "Comic",
+            "isPartOf": {{ entry.issue | jsonify }},
+            "creator": {
+              "@type": "Person",
+              "name": {{ comic.artist | strip | jsonify }}
+            },
+            "image": {
+              "@type": "ImageObject",
+              "url": {{ comic.file | absolute_url | jsonify }},
+              "width": {{ comic.width }},
+              "height": {{ comic.height }}
+            }{% if _c_date != '' %},
+            "datePublished": {{ _c_date | jsonify }}{% endif %},
+            "publisher": { "@id": {{ org_id | jsonify }} }
+          }
+        }
+          {%- endfor -%}
+        {%- endfor -%}
+      ]
+    }
+    {%- elsif page.layout == 'document' -%},
+    {
+      "@type": "Article",
+      "@id": {{ include.canonical_url | append: '#article' | jsonify }},
+      "headline": {{ page.title | jsonify }},
+      "description": {{ include.meta_description | jsonify }},
+      "inLanguage": "en-CA",
+      "mainEntityOfPage": {
+        "@id": {{ webpage_id | jsonify }}
+      },
+      "author": {
+        "@id": {{ org_id | jsonify }}
+      },
+      "publisher": {
+        "@id": {{ org_id | jsonify }}
+      }
+    }
+    {%- endif %}
+  ]
+}
+</script>
+{%- endunless -%}
+

@@ -1,6 +1,9 @@
 ---
 layout: document
 title: Citation Guide
+description: "The Gadfly has its own citation style. Learn how to cite like a Gadfly today!"
+parent_title: Extras
+parent_url: /pages/extras/
 ---
 
 # *The Gadfly* Citation Guide - 1st (and only) Edition
@@ -35,3 +38,5 @@ title: Citation Guide
 - Italicise.
 - Use title when title is given.
 - Captions should be used when no title is available. Captions should be short descriptions of the media. 1 short sentence max. Be concise.
+
+

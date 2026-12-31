@@ -1,123 +1,38 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
 <?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%}
+Dynamic XML sitemap built natively by Jekyll (replaces the old static GitHub
+Actions scan that listed _includes/, _layouts/, 404.html, and wrong .html paths).
+Structural SEO template created by Gemini Neon.
+{%- endcomment -%}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url>
-<loc>https://thegadfly.news/</loc>
-<lastmod>2026-12-30T01:10:50-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/404.html</loc>
-<lastmod>2026-12-06T19:15:18-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/_includes/comic-panel.html</loc>
-<lastmod>2026-12-06T21:34:42-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/_includes/footer-full.html</loc>
-<lastmod>2026-12-07T00:37:23-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/_includes/footer.html</loc>
-<lastmod>2026-12-30T01:10:50-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/_includes/header.html</loc>
-<lastmod>2026-12-30T01:10:50-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/_layouts/coming-soon.html</loc>
-<lastmod>2026-12-06T21:10:36-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/_layouts/default.html</loc>
-<lastmod>2026-12-30T01:10:50-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/_layouts/document.html</loc>
-<lastmod>2026-12-06T21:10:36-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/pages/aboutauthors.html</loc>
-<lastmod>2026-12-30T01:10:50-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/pages/comics.html</loc>
-<lastmod>2026-12-24T16:34:37-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/pages/consent.html</loc>
-<lastmod>2026-12-06T19:15:18-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/pages/contact.html</loc>
-<lastmod>2026-12-06T19:15:18-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/pages/extras.html</loc>
-<lastmod>2026-12-24T16:34:37-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/pages/fuck.html</loc>
-<lastmod>2026-08-30T21:58:36-04:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/pages/group-pictures.html</loc>
-<lastmod>2026-12-30T00:01:08-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/pages/thebackcast.html</loc>
-<lastmod>2026-12-06T19:15:18-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/pages/thegadfly.html</loc>
-<lastmod>2026-12-30T01:10:50-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/assets/issues/latest.pdf</loc>
-<lastmod>2026-08-27T22:25:13-04:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/assets/issues/The-Backcast/issue1.pdf</loc>
-<lastmod>2026-12-11T12:56:42-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/assets/issues/The-Backcast/issue2.pdf</loc>
-<lastmod>2026-12-11T12:56:42-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/assets/issues/The-Gadfly/issue-1.pdf</loc>
-<lastmod>2026-02-26T23:13:59-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/assets/issues/The-Gadfly/issue-2.pdf</loc>
-<lastmod>2026-02-26T23:13:59-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/assets/issues/The-Gadfly/issue-3.pdf</loc>
-<lastmod>2026-02-26T23:13:59-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/assets/issues/The-Gadfly/issue-4.pdf</loc>
-<lastmod>2026-02-26T23:13:59-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/assets/issues/The-Gadfly/issue-5.pdf</loc>
-<lastmod>2026-02-26T23:13:59-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/assets/issues/The-Gadfly/issue-6.pdf</loc>
-<lastmod>2026-02-26T23:31:40-05:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/assets/issues/The-Gadfly/issue-7.pdf</loc>
-<lastmod>2026-04-10T20:04:39-04:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/assets/issues/The-Gadfly/issue-8.pdf</loc>
-<lastmod>2026-08-27T22:25:13-04:00</lastmod>
-</url>
-<url>
-<loc>https://thegadfly.news/assets/issues/The-Gadfly/issue-9.pdf</loc>
-<lastmod>2026-08-27T22:25:13-04:00</lastmod>
-</url>
+{%- for p in site.pages -%}
+  {%- assign _include_page = false -%}
+  {%- if p.sitemap == true or p.layout == 'document' -%}
+    {%- assign _include_page = true -%}
+  {%- endif -%}
+  {%- if p.sitemap == false or p.layout == 'coming-soon' or p.url == '/404.html' or p.robots contains 'noindex' -%}
+    {%- assign _include_page = false -%}
+  {%- endif -%}
+  {%- if _include_page %}
+  <url>
+    <loc>{{ p.url | replace: 'index.html', '' | absolute_url }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+  </url>
+  {%- endif -%}
+{%- endfor -%}
+{%- for issue in site.data.issues -%}
+  {%- unless issue.coming_soon %}
+  {%- capture _iso_date -%}{% include iso-month.html date=issue.date %}{%- endcapture -%}
+  {%- assign _iso_date = _iso_date | strip %}
+  <url>
+    <loc>{{ issue.file | absolute_url }}</loc>{% if _iso_date != '' %}
+    <lastmod>{{ _iso_date }}</lastmod>{% endif %}
+  </url>
+  {%- endunless -%}
+{%- endfor %}
 </urlset>
+
