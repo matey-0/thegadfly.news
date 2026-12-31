@@ -1,4 +1,4 @@
-<!-- Restructure and copyedit done by Claude Sonnet 5.5. Rule content is unchanged from the human-written original; only grouping, wording and typos were touched. Reading-column token references updated by DeepSeek V4.1 Flash 1214 Free. Anti-UI, line-free, colour, and layout preferences updated by Gemini Neon. -->
+<!-- Restructure and copyedit done by Claude Sonnet 5.5. Rule content is unchanged from the human-written original; only grouping, wording and typos were touched. Reading-column token references updated by DeepSeek V4.1 Flash 1214 Free. Anti-UI, line-free, colour, layout, and commit trailer rules updated by Gemini Neon. -->
 
 # thegadfly.news
 
@@ -19,7 +19,7 @@ Satirical school newspaper. Jekyll static site on GitHub Pages (no custom plugin
 - Don't change fonts (Cormorant Infant, Cormorant Garamond).
 
 ## Commits
-- Commit trailer format is exactly `Assisted-by: opencode (MODEL)` as the last line, where MODEL is the model name given to you in your instructions. Never write `<model-name>` or any placeholder literally. If you were not told your model name, ask the user instead of guessing.
+- Commit trailer format is exactly `Assisted-by: TOOL (MODEL)` as the last line, where `TOOL` is the agent/harness you are running in (e.g., `antigravity`, `opencode`) and `MODEL` is the model name given to you in your instructions. Never write `<model-name>` or any placeholder literally. If you were not told your model name, ask the user instead of guessing.
 - Never mention your model name, version, or "done by ..." anywhere else: not in the commit subject or body, and not in CSS comments. The trailer is the only place attribution goes.
 
 ### Off-limits
@@ -76,4 +76,6 @@ The site is slim on desktop and roomier on small screens and touch. Desktop is t
 ### Checks
 - After CSS changes, `jekyll build` must pass. Eyeball ~380px, ~768px and ≥1024px widths, plus a coarse-pointer check if tap targets moved.
 - `nix develop -c <cmd>` does **not** run the command, because the flake hook `exec`s fish. Run commands inside the shell instead.
+
+
 
